@@ -291,7 +291,7 @@ onBeforeUnmount(() => {
         }
         &:hover {
           cursor: pointer;
-          color: var(--snd-accent-primary-hover);
+          color: var(--snd-links-hover);
           .table-header-icon {
             display: block;
           }
