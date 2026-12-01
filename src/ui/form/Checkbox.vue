@@ -91,6 +91,7 @@ const validate = () => {
         background-size: 60% 60%;
         background-color: var(--snd-input);
         cursor: pointer;
+        transition: background linear .2s, background-color linear .2s, color linear .2s, border-color linear .2s, fill linear .2s, stroke linear .2s;
       }
     }
     &:not(:disabled):not(:checked) + label:hover::before {

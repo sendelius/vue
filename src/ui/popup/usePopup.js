@@ -4,6 +4,9 @@ const visible = ref(false)
 const type = ref('popup')
 const title = ref('')
 const content = ref('')
+const component = ref(null)
+const componentProps = ref({})
+
 const confirmText = ref('Подтвердить')
 const cancelText = ref('Отменить')
 const confirmVariant = ref('')
@@ -15,7 +18,10 @@ let resolvePromise = null
 const popupOpen = (options = {}) => {
     title.value = options.title ?? ''
     content.value = options.content ?? ''
+    component.value = options.component ?? null
+    componentProps.value = options.componentProps ?? {}
     type.value = options.type ?? 'popup'
+    showClose.value = options.showClose ?? true
     visible.value = true
     return new Promise((resolve) => {
         resolvePromise = resolve
@@ -24,6 +30,8 @@ const popupOpen = (options = {}) => {
 
 const popupClose = (result = null) => {
     visible.value = false
+    component.value = null
+    componentProps.value = {}
     if (resolvePromise) {
         resolvePromise(result)
         resolvePromise = null
@@ -90,6 +98,8 @@ export const usePopup = () => {
         type,
         title,
         content,
+        component,
+        componentProps,
         confirmText,
         cancelText,
         showClose,

@@ -255,8 +255,8 @@ onBeforeUnmount(() => {
     position: fixed;
     top: 0;
     z-index: 3;
-    background: var(--snd-table-block-bg);
-    box-shadow: var(--snd-shadow-accent-secondary);
+    background: var(--snd-background);
+    box-shadow: 0 5px 5px 0 var(--snd-shadow-primary);
   }
   .table-header-inner {
     height: 35px;

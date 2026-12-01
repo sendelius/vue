@@ -13,6 +13,8 @@ const {
   type,
   title,
   content,
+  component,
+  componentProps,
   confirmText,
   cancelText,
   showClose,
@@ -91,7 +93,10 @@ const onOverlayClick = () => {
               :cancel-variant="cancelVariant"
               @cancel="popupClose(false)"
           />
-          <div v-else class="popup-content" v-html="content"></div>
+          <div v-else class="popup-content">
+            <component v-if="component" :is="component" v-bind="componentProps"/>
+            <template v-else v-html="content"></template>
+          </div>
           <Btn v-if="showClose" class="popup-close" variant="gray" size="small" hover="red" @click="popupClose(false)">
             <svg xmlns="http://www.w3.org/2000/svg"
                  width="16"

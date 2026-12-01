@@ -142,12 +142,12 @@ onBeforeUnmount(() => {
 <style scoped lang="scss">
 .table-wrap {
   overflow-x: auto;
-  margin: 0 -10px;
-  width: calc(100% + 20px);
+  box-shadow: 0 0 10px 0 var(--snd-shadow-tertiary);
+  border-radius: 10px;
+  font-size: 0.933rem;
   .table {
     width: fit-content;
     min-width: 100%;
-    border-top: 1px solid var(--snd-table-border);
   }
 }
 :deep(.table-header),
@@ -160,8 +160,8 @@ onBeforeUnmount(() => {
     top: 0;
     right: 0;
     z-index: 2;
-    background: var(--snd-table-block-bg);
-    box-shadow: var(--snd-shadow-accent-quaternary);
+    background: var(--snd-background);
+    box-shadow: -4px 0 4px 0 var(--snd-shadow-primary);
     width: var(--table-actions-width);
     min-width: var(--table-actions-width);
     max-width: var(--table-actions-width);
@@ -176,8 +176,8 @@ onBeforeUnmount(() => {
     top: 0;
     left: 0;
     z-index: 2;
-    background: var(--snd-table-block-bg);
-    box-shadow: var(--snd-shadow-accent-tertiary);
+    background: var(--snd-background);
+    box-shadow: 4px 0 4px 0 var(--snd-shadow-primary);
     width: var(--table-bulk-width);
     min-width: var(--table-bulk-width);
     max-width: var(--table-bulk-width);

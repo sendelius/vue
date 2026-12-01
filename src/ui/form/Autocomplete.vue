@@ -272,7 +272,7 @@ defineExpose({
   border-radius: 8px;
   background: var(--snd-input);
   font-size: 0.9231rem;
-  box-shadow: var(--snd-shadow-secondary);
+  box-shadow: 0 8px 24px var(--snd-shadow-secondary);
   display: flex;
   flex-direction: column;
   gap: 2px;

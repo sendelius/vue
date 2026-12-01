@@ -180,7 +180,7 @@ onBeforeUnmount(() => {
 
 <style scoped lang="scss">
 .table-footer {
-  background: var(--snd-table-block-bg);
+  background: var(--snd-background);
   position: relative;
   display: flex;
   flex-wrap: wrap;
@@ -197,7 +197,7 @@ onBeforeUnmount(() => {
   }
   .table-footer-actions__left,
   .table-footer-actions__right {
-    height: 35px;
+    height: 60px;
     position: sticky;
     display: flex;
     align-items: center;
@@ -229,7 +229,7 @@ onBeforeUnmount(() => {
     z-index: 3;
     position: fixed;
     bottom: 0;
-    box-shadow: var(--snd-shadow-accent-primary);
+    box-shadow: 0 -2px 2px 0 var(--snd-shadow-primary);
     .table-footer-scroll {
       visibility: visible;
     }

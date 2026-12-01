@@ -38,7 +38,7 @@ onMounted(() => {
   border-radius: 10px;
   padding: 10px 20px;
   font-size: 0.867rem;
-  box-shadow: var(--snd-shadow-primary);
+  box-shadow: 0 12px 32px 0 var(--snd-shadow-primary);
   z-index: 100100;
   :deep(.btn) {
     font-size: 0.867rem;
