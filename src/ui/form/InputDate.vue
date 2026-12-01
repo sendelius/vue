@@ -226,6 +226,9 @@ onMounted(() => {
     --dp-background-color: var(--snd-date-bg);
     --dp-hover-color: var(--snd-date-hover);
   }
+  :global(.dp--menu-wrapper) {
+    z-index: 100600;
+  }
   :global(.dp--action-buttons) {
     gap: 5px;
   }
