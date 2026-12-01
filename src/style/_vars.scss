@@ -16,9 +16,9 @@
     --snd-links: var(--snd-accent-primary);
     --snd-links-hover: var(--snd-accent-primary-hover);
     --snd-scrollbar: var(--snd-scrollbar-light);
-    --snd-shadow-primary: rgba(37, 23, 121, .06);
-    --snd-shadow-secondary: rgba(0, 0, 0, .08);
-    --snd-shadow-tertiary: rgba(29, 79, 145, 0.15);
+    --snd-shadow-primary: rgba(37, 23, 121, 0.06);
+    --snd-shadow-secondary: rgba(0, 0, 0, 0.08);
+    --snd-shadow-tertiary: rgba(0, 0, 0, 0.25);
     --snd-icons: #727aab;
     --snd-icons-active: #111424;
     --snd-block: #ffffff;
@@ -36,8 +36,11 @@
     --snd-input-error: #9c060f;
     --snd-input-label: #d5d8ea;
     --snd-table-border: #b1b4c7;
+    --snd-table-border-main: #d9ddf6;
     --snd-table-items-hover: #dee2fb;
     --snd-table-block-bg: #edf1ff;
+    --snd-date-bg: #edf1ff;
+    --snd-date-hover: #d5d8ea;
   }
   &[data-theme="dark"] {
     --snd-background: #111424;
@@ -50,8 +53,8 @@
     --snd-links-hover: #317de3;
     --snd-scrollbar: var(--snd-scrollbar-dark);
     --snd-shadow-primary: rgba(0, 0, 0, 0.15);
-    --snd-shadow-secondary: rgba(0, 0, 0, .08);
-    --snd-shadow-tertiary: rgba(43, 112, 203, 0.15);
+    --snd-shadow-secondary: rgba(0, 0, 0, 0.08);
+    --snd-shadow-tertiary: rgba(0, 0, 0, 0.25);
     --snd-icons: #8289af;
     --snd-icons-active: #ffffff;
     --snd-block: #122136;
@@ -69,7 +72,10 @@
     --snd-input-error: #e11521;
     --snd-input-label: #223b5e;
     --snd-table-border: #1e3452;
+    --snd-table-border-main: #15253a;
     --snd-table-items-hover: #0b1f3a;
     --snd-table-block-bg: #122136;
+    --snd-date-bg: #122136;
+    --snd-date-hover: #1e3452;
   }
 }

@@ -142,7 +142,7 @@ onBeforeUnmount(() => {
 <style scoped lang="scss">
 .table-wrap {
   overflow-x: auto;
-  box-shadow: 0 0 10px 0 var(--snd-shadow-tertiary);
+  border: 4px solid var(--snd-table-border-main);
   border-radius: 10px;
   font-size: 0.933rem;
   .table {

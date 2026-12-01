@@ -1,5 +1,5 @@
 <script setup>
-import {ref, computed, watch} from "vue"
+import {ref, computed, watch, onMounted} from "vue"
 
 import {VueDatePicker} from '@vuepic/vue-datepicker'
 import '@vuepic/vue-datepicker/dist/main.css'
@@ -29,6 +29,7 @@ const classes = computed(() => [{
 }])
 const textEmpty = ref(false)
 const textChanged = ref(false)
+const theme = ref('light')
 
 const toLocalISOString = (date) => {
   const offset = date.getTimezoneOffset()
@@ -90,6 +91,13 @@ watch(() => props.modelValue, value => {
     }
   }
 }, { immediate: true })
+
+onMounted(() => {
+  const documentTheme = document.documentElement.getAttribute('data-theme')
+  if (documentTheme === 'light' || documentTheme === 'dark') {
+    theme.value = document.documentElement.getAttribute('data-theme') || 'light'
+  }
+})
 </script>
 
 <template>
@@ -106,6 +114,7 @@ watch(() => props.modelValue, value => {
         :locale="ru"
         :teleport="true"
         text-input
+        :dark="theme==='dark'"
         @update:model-value="handleModelUpdate"
         @text-input="handleTextInput"
         @focus="emit('focus', $event)"
@@ -136,7 +145,7 @@ watch(() => props.modelValue, value => {
     color: var(--snd-text-primary);
     border-radius: 8px;
     outline: none;
-    font-size: 0.9231rem;
+    font-size: .8rem;
     padding: 0 26px;
     &:focus {
       border-color: var(--snd-accent-primary);
@@ -166,7 +175,7 @@ watch(() => props.modelValue, value => {
       pointer-events: none;
       align-items: center;
       padding: 0 5px;
-      font-size: 0.9231rem;
+      font-size: .8rem;
       transition: all .5s;
       display: flex;
       position: absolute;
@@ -196,34 +205,38 @@ watch(() => props.modelValue, value => {
     color: var(--snd-input-error);
     text-align: left;
     padding: 0 7px;
-    font-size: 0.8461rem;
-    line-height: 1rem;
+    font-size: 0.733rem;
+    line-height: 0.867rem;
   }
-  :global(.dp--menu-wrapper) {
-    --dp-font-family: var(--font-family), sans-serif;
-    --dp-font-size: 0.9231rem;
-    --dp-preview-font-size: 0.9231rem;
+  :global(.dp--input) {
+    --dp-border-color-hover: var(--snd-input-border);
+  }
+  :global(.dp--theme-light),
+  :global(.dp--theme-dark) {
+    --dp-font-family: var(--snd-font-family), sans-serif;
+    --dp-font-size: 0.933rem;
+    --dp-preview-font-size: 0.933rem;
     --dp-cell-size: 25px;
     --dp-cell-padding: 2px;
     --dp-menu-min-width: 240px;
     --dp-common-padding: 5px;
-  }
-  :global(.dp--theme-light) {
-    --dp-primary-color: var(--color-primary, #2f80ed);
-    --dp-background-color: var(--color-white-blue, #edf1ff);
-    --dp-menu-border-color: var(--color-white-blue, #edf1ff);
-    --dp-hover-color: var(--color-gray-blue-lighter, #d5d8ea);
+    --dp-primary-color: var(--snd-accent-primary);
+    --dp-text-color: var(--snd-text-primary);
+    --dp-secondary-color: var(--snd-text-secondary);
+    --dp-background-color: var(--snd-date-bg);
+    --dp-hover-color: var(--snd-date-hover);
   }
   :global(.dp--action-buttons) {
     gap: 5px;
   }
   :global(.dp--action-buttons .btn) {
-    font-size: 0.9231rem;
+    font-size: 0.933rem;
     font-weight: 500;
   }
   :global(.dp--menu) {
     border-radius: 8px;
-    box-shadow: 0 0 6px var(--color-black-alpha-25, rgba(0, 0, 0, 0.25));
+    border-color: transparent;
+    box-shadow: 0 0 6px var(--snd-shadow-tertiary);
   }
 }
 </style>
