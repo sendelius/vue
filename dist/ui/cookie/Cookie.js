@@ -18,5 +18,5 @@ var f = {
 			_: 1
 		})])) : n("", !0);
 	}
-}, [["__scopeId", "data-v-af5c9b60"]]);
+}, [["__scopeId", "data-v-b1a25326"]]);
 export { p as default };

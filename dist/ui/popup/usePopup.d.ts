@@ -3,6 +3,8 @@ export function usePopup(): {
     type: import('vue').Ref<string, string>;
     title: import('vue').Ref<string, string>;
     content: import('vue').Ref<string, string>;
+    component: import('vue').Ref<any, any>;
+    componentProps: import('vue').Ref<{}, {}>;
     confirmText: import('vue').Ref<string, string>;
     cancelText: import('vue').Ref<string, string>;
     showClose: import('vue').Ref<boolean, boolean>;
