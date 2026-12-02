@@ -65,5 +65,5 @@ var h = [
 			c(t.$slots, "after", {}, void 0, !0)
 		], 2));
 	}
-}, [["__scopeId", "data-v-dc8c9f1f"]]);
+}, [["__scopeId", "data-v-cb874cba"]]);
 export { y as default };

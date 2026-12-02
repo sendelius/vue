@@ -3,10 +3,7 @@ import t from "../btn/Btn.js";
 import { t as n } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import { createBlock as r, createCommentVNode as i, createElementBlock as a, createElementVNode as o, createTextVNode as s, createVNode as c, openBlock as l, renderSlot as u, toDisplayString as d, withCtx as f, withKeys as p } from "vue";
 import '../../TablePagination.css';// src/ui/table/TablePagination.vue
-var m = {
-	key: 0,
-	class: "table-pagination"
-}, h = /*#__PURE__*/ n({
+var m = { class: "table-pagination" }, h = /*#__PURE__*/ n({
 	__name: "TablePagination",
 	props: {
 		pagination: {
@@ -25,7 +22,7 @@ var m = {
 		}, v = (e) => {
 			e.target.select();
 		};
-		return (h, y) => n.pagination && n.pagination.last > 1 ? (l(), a("div", m, [
+		return (h, y) => (l(), a("div", m, [
 			n.pagination.prev ? (l(), r(t, {
 				key: 0,
 				size: "small",
@@ -86,7 +83,7 @@ var m = {
 				], -1)], !0)]),
 				_: 3
 			}, 8, ["to"])) : i("", !0)
-		])) : i("", !0);
+		]));
 	}
-}, [["__scopeId", "data-v-f4ba3d00"]]);
+}, [["__scopeId", "data-v-f46c7a09"]]);
 export { h as default };

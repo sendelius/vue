@@ -150,10 +150,11 @@ var x = {
 				bulk: r.bulk,
 				actions: r.actions,
 				"bulk-actions": r.bulkActions,
-				selected: k.value,
 				"table-wrap": T.value,
 				table: E.value,
 				navigate: r.navigate,
+				selected: k.value,
+				"onUpdate:selected": f[2] ||= (e) => k.value = e,
 				"onUpdate:scrollLeft": j
 			}, {
 				iconPaginationPrev: b(() => [_(l.$slots, "iconPaginationPrev", {}, void 0, !0)]),
@@ -167,12 +168,12 @@ var x = {
 				"bulk",
 				"actions",
 				"bulk-actions",
-				"selected",
 				"table-wrap",
 				"table",
-				"navigate"
+				"navigate",
+				"selected"
 			])
 		], 512)], 4)) : (m(), i("div", x, v(r.textEmpty), 1));
 	}
-}, [["__scopeId", "data-v-e5d699e1"]]);
+}, [["__scopeId", "data-v-f7eed0ab"]]);
 export { S as default };

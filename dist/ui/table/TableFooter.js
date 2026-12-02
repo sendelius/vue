@@ -6,7 +6,10 @@ import '../../TableFooter.css';// src/ui/table/TableFooter.vue
 var y = {
 	key: 0,
 	class: "table-footer-actions__left"
-}, b = { class: "table-footer-actions__right" }, x = /*#__PURE__*/ n({
+}, b = {
+	key: 1,
+	class: "table-footer-actions__right"
+}, x = /*#__PURE__*/ n({
 	__name: "TableFooter",
 	props: {
 		columns: {
@@ -50,7 +53,7 @@ var y = {
 			default: []
 		}
 	},
-	emits: ["update:scroll-left"],
+	emits: ["update:scroll-left", "update:selected"],
 	setup(n, { expose: x, emit: S }) {
 		let C = n, w = S, T = h(null), E = h(null), D = h(!1), O = h({}), k = h({}), A = h({}), j = h(null), M = i(() => [{
 			title: "Действие с выбранными",
@@ -81,7 +84,7 @@ var y = {
 			if (!e) return;
 			let t = C.bulkActions.find((t) => t.value === e);
 			try {
-				typeof t?.action == "function" && await t.action([...C.selected]);
+				typeof t?.action == "function" && (await t.action([...C.selected]), w("update:selected", []));
 			} finally {
 				j.value = null;
 			}
@@ -117,14 +120,14 @@ var y = {
 				"onUpdate:modelValue": l[0] ||= (e) => j.value = e,
 				options: M.value
 			}, null, 8, ["modelValue", "options"])])) : a("", !0),
-			s("div", b, [c(t, {
+			n.pagination && n.pagination.last > 1 ? (m(), o("div", b, [c(t, {
 				pagination: n.pagination,
 				navigate: n.navigate
 			}, {
 				iconPaginationPrev: v(() => [g(i.$slots, "iconPaginationPrev", {}, void 0, !0)]),
 				iconPaginationNext: v(() => [g(i.$slots, "iconPaginationNext", {}, void 0, !0)]),
 				_: 3
-			}, 8, ["pagination", "navigate"])]),
+			}, 8, ["pagination", "navigate"])])) : a("", !0),
 			s("div", {
 				ref_key: "footerScroll",
 				ref: E,
@@ -138,5 +141,5 @@ var y = {
 			style: d(k.value)
 		}, null, 4)], 64));
 	}
-}, [["__scopeId", "data-v-9726ca93"]]);
+}, [["__scopeId", "data-v-a04efd6b"]]);
 export { x as default };

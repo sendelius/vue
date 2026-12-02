@@ -53,6 +53,7 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     syncScroll: (scrollLeft: any) => void;
 }, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
     "update:scroll-left": (...args: any[]) => void;
+    "update:selected": (...args: any[]) => void;
 }, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
     columns: {
         type: ArrayConstructor;
@@ -96,6 +97,7 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     };
 }>> & Readonly<{
     "onUpdate:scroll-left"?: (...args: any[]) => any;
+    "onUpdate:selected"?: (...args: any[]) => any;
 }>, {
     actions: boolean;
     pagination: Record<string, any>;
