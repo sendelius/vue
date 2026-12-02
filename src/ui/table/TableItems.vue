@@ -76,22 +76,29 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div v-for="(item, index) in items" :key="index" class="table-item" :class="{'table-item__selected': selected.includes(item.id)}">
-    <div v-if="bulk" class="table-bulk" @mousedown="startSelection(item)" @mouseenter="handleMouseEnter(item)" @click="handleClick">
-      <Checkbox :model-value="selected" :value="item.id" @update:model-value="emit('update:selected', $event)"/>
-    </div>
-    <div v-for="col in columns" :key="col.key" :class="{'table-row__grow': col.grow}" :style="{ width: col.width + 'px', minWidth: col.width + 'px', maxWidth: col.width + 'px' }">
-      <slot :name="`cell-${col.key}`" :item="item" :value="item[col.key]">
-        {{ cellValue(col, item) }}
-      </slot>
-    </div>
-    <div v-if="actions" class="table-actions">
-      <slot name="actions" :item="item"/>
+  <div class="table-items">
+    <div v-for="(item, index) in items" :key="index" class="table-item" :class="{'table-item__selected': selected.includes(item.id)}">
+      <div v-if="bulk" class="table-bulk" @mousedown="startSelection(item)" @mouseenter="handleMouseEnter(item)" @click="handleClick">
+        <Checkbox :model-value="selected" :value="item.id" @update:model-value="emit('update:selected', $event)"/>
+      </div>
+      <div v-for="col in columns" :key="col.key" :class="{'table-row__grow': col.grow}" :style="{ width: col.width + 'px', minWidth: col.width + 'px', maxWidth: col.width + 'px' }">
+        <slot :name="`cell-${col.key}`" :item="item" :value="item[col.key]">
+          {{ cellValue(col, item) }}
+        </slot>
+      </div>
+      <div v-if="actions" class="table-actions">
+        <slot name="actions" :item="item"/>
+      </div>
     </div>
   </div>
 </template>
 
 <style scoped lang="scss">
+.table-items{
+  border-top: 4px solid var(--snd-table-border-main);
+  border-bottom: 4px solid var(--snd-table-border-main);
+  border-radius: 10px;
+}
 .table-item {
   min-height: 35px;
   display: flex;
@@ -107,16 +114,111 @@ onBeforeUnmount(() => {
     line-height: 1.0769rem;
     word-break: break-word;
     height: auto;
+    min-height: 35px;
+    &:first-child {
+      border-left: 4px solid var(--snd-table-border-main);
+    }
+    &:last-child {
+      border-right: 4px solid var(--snd-table-border-main);
+    }
     &.table-row__grow {
       flex-grow: 1;
     }
+    &.table-bulk,
+    &.table-actions {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--snd-background);
+      flex-shrink: 0;
+      *{
+        visibility: hidden;
+      }
+    }
+    &.table-actions {
+      box-shadow: -10px 0 10px -6px var(--snd-shadow-quaternary);
+      width: var(--table-actions-width);
+      min-width: var(--table-actions-width);
+      max-width: var(--table-actions-width);
+      gap: 6px;
+      margin-left: auto;
+      right: 0;
+    }
+    &.table-bulk {
+      box-shadow: 10px 0 10px -6px var(--snd-shadow-quaternary);
+      width: var(--table-bulk-width);
+      min-width: var(--table-bulk-width);
+      max-width: var(--table-bulk-width);
+      padding: 0;
+      left: 0;
+      .checkbox {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+      }
+    }
   }
-  &.table-item__selected,
+  &:first-child {
+    border-radius: 10px 10px 0 0;
+    margin-top: -4px;
+    & > div {
+      border-top: 4px solid var(--snd-table-border-main);
+      &:first-child {
+        border-top-left-radius: 10px;
+        overflow: hidden;
+      }
+      &:last-child {
+        border-top-right-radius: 10px;
+        overflow: hidden;
+      }
+    }
+  }
+  &:last-child {
+    border-radius: 0 0 10px 10px;
+    margin-bottom: -4px;
+    border-bottom: none;
+    & > div {
+      border-bottom: 4px solid var(--snd-table-border-main);
+      &:first-child {
+        border-bottom-left-radius: 10px;
+        overflow: hidden;
+      }
+      &:last-child {
+        border-bottom-right-radius: 10px;
+        overflow: hidden;
+      }
+    }
+  }
   &:hover {
     background: var(--snd-table-items-hover);
-    .table-bulk,
     .table-actions {
+      box-shadow: -4px 0 4px 0 var(--snd-shadow-primary);
       background: var(--snd-table-items-hover);
+      *{
+        visibility: visible;
+      }
+    }
+    .table-bulk{
+      box-shadow: 4px 0 4px 0 var(--snd-shadow-primary);
+      background: var(--snd-table-items-hover);
+      *{
+        visibility: visible;
+      }
+    }
+  }
+  &.table-item__selected{
+    background: var(--snd-table-items-hover);
+    .table-actions {
+      box-shadow: -4px 0 4px 0 var(--snd-shadow-primary);
+      background: var(--snd-table-items-hover);
+    }
+    .table-bulk{
+      box-shadow: 4px 0 4px 0 var(--snd-shadow-primary);
+      background: var(--snd-table-items-hover);
+      *{
+        visibility: visible;
+      }
     }
   }
 }

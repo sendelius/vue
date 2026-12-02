@@ -33,7 +33,6 @@ const bulkCheckAll = (event) => {
   emit('update:selected', event.target.checked ? props.items.map(item => item.id) : [])
 }
 
-
 const getSortableColumn = (key) => {
   return props.columns.find(
       col => col.key === key && col.sortable
@@ -235,7 +234,7 @@ onBeforeUnmount(() => {
         </div>
         <template>{{ col.title }}</template>
       </div>
-      <div v-if="actions" class="table-actions" :style="actionsStyle">Действия</div>
+      <div v-if="actions" class="table-actions" :style="actionsStyle"></div>
     </div>
   </div>
   <div class="table-header-placeholder" :style="placeholderStyle"/>
@@ -246,7 +245,7 @@ onBeforeUnmount(() => {
   height: 35px;
   min-height: 35px;
   display: flex;
-  border-bottom: 1px solid var(--snd-table-border);
+  border-bottom: 4px solid transparent;
   .table-header-icon {
     display: block;
     color: var(--snd-text-primary);
@@ -256,7 +255,7 @@ onBeforeUnmount(() => {
     top: 0;
     z-index: 3;
     background: var(--snd-background);
-    box-shadow: 0 5px 5px 0 var(--snd-shadow-primary);
+    border-bottom: 4px solid var(--snd-table-border-main);
   }
   .table-header-inner {
     height: 35px;
@@ -272,9 +271,50 @@ onBeforeUnmount(() => {
       align-items: center;
       font-weight: bold;
       padding: 4px 10px;
-      border-bottom: 1px solid var(--snd-table-border);
+      &:first-child {
+        border-left: 4px solid transparent;
+      }
+      &:last-child {
+        border-right: 4px solid transparent;
+      }
       &.table-row__grow {
         flex-grow: 1;
+      }
+      &.table-bulk,
+      &.table-actions {
+        height: 35px;
+        min-height: 35px;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--snd-background);
+        flex-shrink: 0;
+      }
+      &.table-actions {
+        box-shadow: -4px 0 4px 0 var(--snd-shadow-quaternary);
+        width: var(--table-actions-width);
+        min-width: var(--table-actions-width);
+        max-width: var(--table-actions-width);
+        gap: 6px;
+        margin-left: auto;
+        right: 0;
+      }
+      &.table-bulk {
+        box-shadow: 4px 0 4px 0 var(--snd-shadow-quaternary);
+        width: var(--table-bulk-width);
+        min-width: var(--table-bulk-width);
+        max-width: var(--table-bulk-width);
+        padding: 0;
+        left: 0;
+        .checkbox {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+        }
+        * {
+          visibility: hidden;
+        }
       }
       .table-row__sortable {
         display: flex;
@@ -294,6 +334,17 @@ onBeforeUnmount(() => {
           color: var(--snd-links-hover);
           .table-header-icon {
             display: block;
+          }
+        }
+      }
+    }
+  }
+  &:hover {
+    .table-header-inner {
+      & > div {
+        &.table-bulk {
+          * {
+            visibility: visible;
           }
         }
       }

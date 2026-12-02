@@ -2,18 +2,28 @@
 import {onMounted, ref} from "vue"
 
 defineProps({
-  iconSize: {
+  iconDarkSize: {
     type: [String, Number],
     default: 20
+  },
+  iconLightSize: {
+    type: [String, Number],
+    default: 23
   }
 })
 
 const theme = ref('light')
 
 const setTheme = (value) => {
-  theme.value = value
-  document.documentElement.setAttribute('data-theme', value)
-  localStorage.setItem('theme', value)
+  document.body.classList.add('switchTheme')
+  setTimeout(() => {
+    theme.value = value
+    document.documentElement.setAttribute('data-theme', value)
+    localStorage.setItem('theme', value)
+    setTimeout(() => {
+      document.body.classList.remove('switchTheme')
+    }, 300)
+  }, 50)
 }
 
 onMounted(() => {
@@ -28,8 +38,8 @@ onMounted(() => {
   <div class="theme-switcher">
     <button class="theme-switcher__dark" type="button" aria-label="Тёмная тема" :aria-pressed="theme === 'dark'" @click="setTheme('dark')">
       <svg xmlns="http://www.w3.org/2000/svg"
-           :width="iconSize"
-           :height="iconSize"
+           :width="iconDarkSize"
+           :height="iconDarkSize"
            viewBox="0 0 24 24"
            fill="currentColor"
            class="icon icon-moon">
@@ -38,8 +48,8 @@ onMounted(() => {
     </button>
     <button class="theme-switcher__light" type="button" aria-label="Светлая тема" :aria-pressed="theme === 'light'" @click="setTheme('light')">
       <svg xmlns="http://www.w3.org/2000/svg"
-           :width="iconSize"
-           :height="iconSize"
+           :width="iconLightSize"
+           :height="iconLightSize"
            viewBox="0 0 24 24"
            fill="currentColor"
            class="icon icon-sun">
@@ -58,6 +68,14 @@ onMounted(() => {
 </template>
 
 <style scoped lang="scss">
+:global(body.switchTheme),
+:global(body.switchTheme *),
+:global(body.switchTheme *::before),
+:global(body.switchTheme *::after),
+:global(body.switchTheme::before),
+:global(body.switchTheme::after) {
+  transition: background linear .2s, background-color linear .2s, color linear .2s, border-color linear .2s, fill linear .2s, stroke linear .2s, box-shadow linear .2s;
+}
 .theme-switcher {
   display: flex;
   align-items: center;
@@ -74,10 +92,10 @@ onMounted(() => {
     cursor: pointer;
     transition: color .2s, color .2s;
     .icon {
-      color: var(--snd-icons);
+      color: var(--snd-icons-light);
     }
     &:hover .icon {
-      color: var(--snd-accent-primary);
+      color: var(--snd-links-hover);
     }
   }
 }

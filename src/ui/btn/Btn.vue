@@ -128,6 +128,7 @@ const classes = computed(() => [{
       color: var(--snd-text-white);
       background: var(--snd-accent-primary);
       border-color: var(--snd-accent-primary);
+      opacity: 1;
     }
   }
   &.btn-outline.btn-hover-red,
@@ -137,6 +138,7 @@ const classes = computed(() => [{
       color: var(--snd-text-white);
       background: var(--snd-btn-red);
       border-color: var(--snd-btn-red);
+      opacity: 1;
     }
   }
   &.btn-outline.btn-hover-green,
@@ -146,6 +148,7 @@ const classes = computed(() => [{
       color: var(--snd-text-white);
       background: var(--snd-btn-green);
       border-color: var(--snd-btn-green);
+      opacity: 1;
     }
   }
 }

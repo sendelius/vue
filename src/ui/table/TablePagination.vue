@@ -27,7 +27,7 @@ const focusInput = (event) => {
 </script>
 
 <template>
-  <div class="table-pagination" v-if="pagination && pagination.last>1">
+  <div class="table-pagination">
     <Btn size="small" variant="gray" v-if="pagination.prev" :to="getPageUrl(pagination.prev)">
       <slot name="iconPaginationPrev">
         <svg xmlns="http://www.w3.org/2000/svg"

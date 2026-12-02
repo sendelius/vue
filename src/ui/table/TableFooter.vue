@@ -17,7 +17,7 @@ const props = defineProps({
   bulkActions: { type: Array, default: [] },
 })
 
-const emit = defineEmits(['update:scroll-left'])
+const emit = defineEmits(['update:scroll-left', 'update:selected'])
 
 /** @type {import('vue').Ref<HTMLElement|null>} */
 const footer = ref(null)
@@ -105,6 +105,7 @@ watch(selectedBulkOption, async (value) => {
   try {
     if (typeof option?.action === 'function') {
       await option.action([...props.selected])
+      emit('update:selected', [])
     }
   } finally {
     selectedBulkOption.value = null
@@ -161,7 +162,7 @@ onBeforeUnmount(() => {
       </slot>
       <Select v-model="selectedBulkOption" :options="bulkOptions"/>
     </div>
-    <div class="table-footer-actions__right">
+    <div v-if="pagination && pagination.last>1" class="table-footer-actions__right">
       <TablePagination :pagination="pagination" :navigate="navigate">
         <template #iconPaginationPrev>
           <slot name="iconPaginationPrev"/>
@@ -185,11 +186,14 @@ onBeforeUnmount(() => {
   display: flex;
   flex-wrap: wrap;
   width: 100%;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid transparent;
   :deep(.input) {
-    --input-height: 30px;
+    --snd-input-height: 30px;
   }
   :deep(.select) {
-    --select-height: 30px;
+    --snd-select-height: 30px;
   }
   .table-footer-icon {
     display: block;
@@ -197,25 +201,26 @@ onBeforeUnmount(() => {
   }
   .table-footer-actions__left,
   .table-footer-actions__right {
-    height: 60px;
+    height: 42px;
     position: sticky;
     display: flex;
     align-items: center;
     gap: 6px;
   }
   .table-footer-actions__left {
-    left: 0;
+    left: 4px;
     .table-footer-icon {
       margin-left: 9px;
     }
   }
   .table-footer-actions__right {
-    right: 0;
+    right: 4px;
     margin-left: auto;
     justify-content: flex-end;
   }
   .table-footer-scroll {
-    width: 100%;
+    width: calc(100% + 8px);
+    margin: 0 -4px;
     height: 10px;
     overflow-x: auto;
     overflow-y: hidden;
@@ -229,15 +234,20 @@ onBeforeUnmount(() => {
     z-index: 3;
     position: fixed;
     bottom: 0;
-    box-shadow: 0 -2px 2px 0 var(--snd-shadow-primary);
+    border-top: 4px solid var(--snd-table-border-main);
     .table-footer-scroll {
       visibility: visible;
+    }
+    .table-footer-actions__left {
+      left: 0;
+    }
+    .table-footer-actions__right {
+      right: 0;
     }
   }
 }
 .table-footer-placeholder {
   height: 35px;
-  min-height: 35px;
   display: none;
 }
 </style>

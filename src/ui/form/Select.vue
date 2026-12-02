@@ -67,13 +67,14 @@ defineExpose({
 
 <style scoped lang="scss">
 .select {
+  --snd-select-height: var(--snd-input-height);
   position: relative;
   select {
     width: 100%;
     cursor: pointer;
     background: var(--snd-input);
     border: 2px solid var(--snd-input-border);
-    height: var(--snd-input-height);
+    height: var(--snd-select-height);
     color: var(--snd-text-primary);
     padding: 0 5px;
     border-radius: 8px;

@@ -102,8 +102,7 @@ onBeforeUnmount(() => {
           :items="items"
           :bulk="bulk"
           :actions="actions"
-          :selected="selected"
-          @update:selected="selected = $event">
+          v-model:selected="selected">
         <template v-for="col in columns" :key="col.key" #[`cell-${col.key}`]="slotProps">
           <slot :name="`cell-${col.key}`" v-bind="slotProps"/>
         </template>
@@ -119,10 +118,10 @@ onBeforeUnmount(() => {
           :bulk="bulk"
           :actions="actions"
           :bulk-actions="bulkActions"
-          :selected="selected"
           :table-wrap="tableWrap"
           :table="table"
           :navigate="navigate"
+          v-model:selected="selected"
           @update:scroll-left="syncComponentScroll">
         <template #iconPaginationPrev>
           <slot name="iconPaginationPrev"/>
@@ -142,53 +141,10 @@ onBeforeUnmount(() => {
 <style scoped lang="scss">
 .table-wrap {
   overflow-x: auto;
-  border: 4px solid var(--snd-table-border-main);
-  border-radius: 10px;
   font-size: 0.933rem;
   .table {
     width: fit-content;
     min-width: 100%;
-  }
-}
-:deep(.table-header),
-:deep(.table-item) {
-  .table-header-inner > div.table-actions,
-  .table-actions {
-    height: 35px;
-    min-height: 35px;
-    position: sticky;
-    top: 0;
-    right: 0;
-    z-index: 2;
-    background: var(--snd-background);
-    box-shadow: -4px 0 4px 0 var(--snd-shadow-primary);
-    width: var(--table-actions-width);
-    min-width: var(--table-actions-width);
-    max-width: var(--table-actions-width);
-    flex-shrink: 0;
-    gap: 6px;
-  }
-  .table-header-inner > div.table-bulk,
-  .table-bulk {
-    height: 35px;
-    min-height: 35px;
-    position: sticky;
-    top: 0;
-    left: 0;
-    z-index: 2;
-    background: var(--snd-background);
-    box-shadow: 4px 0 4px 0 var(--snd-shadow-primary);
-    width: var(--table-bulk-width);
-    min-width: var(--table-bulk-width);
-    max-width: var(--table-bulk-width);
-    flex-shrink: 0;
-    padding: 0;
-    .checkbox {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-    }
   }
 }
 </style>
