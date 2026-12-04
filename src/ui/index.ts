@@ -27,3 +27,5 @@ export {default as SndThemeSwitcher} from './theme/ThemeSwitcher.vue'
 // preloader
 export {default as SndPreloader} from './preloader/Preloader.vue'
 export {default as preloader} from './preloader'
+// badges
+export {default as SndBadges} from './badges/Badges.vue'

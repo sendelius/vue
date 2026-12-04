@@ -12,7 +12,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background: var(--snd-background);
-  color: var(--snd-text-secondary);
+  color: var(--snd-text-primary);
   &.noScroll {
     overflow: hidden;
   }
@@ -34,7 +34,6 @@ input, button, select, textarea, .btn {
 }
 strong {
   font-weight: 600;
-  color: var(--snd-text-primary);
 }
 a:not(.btn) {
   text-decoration: none;

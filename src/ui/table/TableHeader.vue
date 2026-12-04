@@ -232,7 +232,7 @@ onBeforeUnmount(() => {
             </slot>
           </template>
         </div>
-        <template>{{ col.title }}</template>
+        <template v-else>{{ col.title }}</template>
       </div>
       <div v-if="actions" class="table-actions" :style="actionsStyle"></div>
     </div>

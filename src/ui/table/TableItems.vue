@@ -98,6 +98,7 @@ onBeforeUnmount(() => {
   border-top: 4px solid var(--snd-table-border-main);
   border-bottom: 4px solid var(--snd-table-border-main);
   border-radius: 10px;
+  background: var(--snd-block);
 }
 .table-item {
   min-height: 35px;
@@ -129,14 +130,14 @@ onBeforeUnmount(() => {
       position: sticky;
       top: 0;
       z-index: 2;
-      background: var(--snd-background);
+      background: var(--snd-block);
       flex-shrink: 0;
       *{
         visibility: hidden;
       }
     }
     &.table-actions {
-      box-shadow: -10px 0 10px -6px var(--snd-shadow-quaternary);
+      box-shadow: -10px 0 10px -6px var(--snd-shadow-quinary);
       width: var(--table-actions-width);
       min-width: var(--table-actions-width);
       max-width: var(--table-actions-width);
@@ -145,7 +146,7 @@ onBeforeUnmount(() => {
       right: 0;
     }
     &.table-bulk {
-      box-shadow: 10px 0 10px -6px var(--snd-shadow-quaternary);
+      box-shadow: 10px 0 10px -6px var(--snd-shadow-quinary);
       width: var(--table-bulk-width);
       min-width: var(--table-bulk-width);
       max-width: var(--table-bulk-width);
