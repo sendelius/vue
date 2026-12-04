@@ -55,7 +55,8 @@ var m = { class: "table-pagination" }, h = /*#__PURE__*/ p({
 				min: "1",
 				max: p.pagination.last,
 				onFocus: v,
-				onKeydown: u(_, ["enter"])
+				onKeydown: u(_, ["enter"]),
+				"hide-error": ""
 			}, null, 8, ["modelValue", "max"]),
 			y[4] ||= i(" из ", -1),
 			r("strong", null, c(p.pagination.last), 1),
@@ -85,5 +86,5 @@ var m = { class: "table-pagination" }, h = /*#__PURE__*/ p({
 			}, 8, ["to"])) : t("", !0)
 		]));
 	}
-}, [["__scopeId", "data-v-f46c7a09"]]);
+}, [["__scopeId", "data-v-f4fec2ef"]]);
 export { h as default };

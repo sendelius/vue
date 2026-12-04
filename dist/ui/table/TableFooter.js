@@ -1,15 +1,18 @@
-import { Fragment as e, computed as t, createCommentVNode as n, createElementBlock as r, createElementVNode as i, createVNode as a, nextTick as o, normalizeClass as s, normalizeStyle as c, onBeforeUnmount as l, onMounted as u, openBlock as d, ref as f, renderSlot as p, watch as m, withCtx as h } from "vue";
-import g from "../form/Select.js";
-import _ from "./TablePagination.js";
-import { t as v } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
+import { Fragment as e, computed as t, createBlock as n, createCommentVNode as r, createElementBlock as i, createElementVNode as a, createTextVNode as o, createVNode as s, nextTick as c, normalizeClass as l, normalizeStyle as u, onBeforeUnmount as d, onMounted as f, openBlock as p, ref as m, renderSlot as h, toDisplayString as g, watch as _, withCtx as v } from "vue";
+import y from "../form/Select.js";
+import b from "./TablePagination.js";
+import { t as x } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import '../../TableFooter.css';// src/ui/table/TableFooter.vue
-var y = {
+var S = {
 	key: 0,
 	class: "table-footer-actions__left"
-}, b = {
+}, C = {
 	key: 1,
 	class: "table-footer-actions__right"
-}, x = /*#__PURE__*/ v({
+}, w = {
+	key: 0,
+	class: "table-footer-info"
+}, T = /*#__PURE__*/ x({
 	__name: "TableFooter",
 	props: {
 		columns: {
@@ -54,57 +57,68 @@ var y = {
 		}
 	},
 	emits: ["update:scroll-left", "update:selected"],
-	setup(v, { expose: x, emit: S }) {
-		let C = v, w = S, T = f(null), E = f(null), D = f(!1), O = f({}), k = f({}), A = f({}), j = f(null), M = t(() => [{
+	setup(x, { expose: T, emit: E }) {
+		let D = x, O = E, k = m(null), A = m(null), j = m(!1), M = m({}), N = m({}), P = m({}), F = m(null), I = t(() => [{
 			title: "Действие с выбранными",
 			value: null
-		}, ...C.bulkActions]), N = () => {
-			if (!T.value || !C.tableWrap) return;
-			let e = C.tableWrap.getBoundingClientRect(), t = T.value.offsetHeight, n = window.innerHeight, r = e.bottom, i = e.top;
-			r > n && i < n - t ? D.value || (D.value = !0, k.value = {
+		}, ...D.bulkActions]), L = t(() => {
+			let { total: e, page: t, per_page: n, last: r } = D.pagination;
+			if (!e || !r || !n) return {
+				from: 0,
+				to: 0
+			};
+			let i = Math.min(Math.max(Math.trunc(Number(t) || 1), 1), r);
+			return {
+				from: (i - 1) * n + 1,
+				to: Math.min(i * n, e)
+			};
+		}), R = t(() => L.value.from), z = t(() => L.value.to), B = () => {
+			if (!k.value || !D.tableWrap) return;
+			let e = D.tableWrap.getBoundingClientRect(), t = k.value.offsetHeight, n = window.innerHeight, r = e.bottom, i = e.top;
+			r > n && i < n - t ? j.value || (j.value = !0, N.value = {
 				height: `${t}px`,
 				display: "block"
-			}) : (D.value = !1, O.value = {}, k.value = { display: "none" });
-		}, P = () => {
-			if (!D.value || !C.tableWrap || !C.table) return;
-			let e = C.tableWrap.getBoundingClientRect();
-			O.value = {
-				width: `${C.tableWrap.clientWidth}px`,
+			}) : (j.value = !1, M.value = {}, N.value = { display: "none" });
+		}, V = () => {
+			if (!j.value || !D.tableWrap || !D.table) return;
+			let e = D.tableWrap.getBoundingClientRect();
+			M.value = {
+				width: `${D.tableWrap.clientWidth}px`,
 				left: `${e.left}px`,
 				overflow: "hidden"
-			}, A.value = { width: `${C.table.offsetWidth}px` };
-		}, F = () => {
-			N(), P();
-		}, I = () => {
-			E.value && w("update:scroll-left", E.value.scrollLeft);
+			}, P.value = { width: `${D.table.offsetWidth}px` };
+		}, H = () => {
+			B(), V();
+		}, U = () => {
+			A.value && O("update:scroll-left", A.value.scrollLeft);
 		};
-		x({ syncScroll: (e) => {
-			E.value && E.value.scrollLeft !== e && (E.value.scrollLeft = e);
-		} }), m(j, async (e) => {
+		T({ syncScroll: (e) => {
+			A.value && A.value.scrollLeft !== e && (A.value.scrollLeft = e);
+		} }), _(F, async (e) => {
 			if (!e) return;
-			let t = C.bulkActions.find((t) => t.value === e);
+			let t = D.bulkActions.find((t) => t.value === e);
 			try {
-				typeof t?.action == "function" && (await t.action([...C.selected]), w("update:selected", []));
+				typeof t?.action == "function" && (await t.action([...D.selected]), O("update:selected", []));
 			} finally {
-				j.value = null;
+				F.value = null;
 			}
 		});
-		let L = null;
-		return u(async () => {
-			window.addEventListener("scroll", F), window.addEventListener("resize", F), E.value?.addEventListener("scroll", I), await o(), F(), requestAnimationFrame(() => {
-				F();
-			}), L = new ResizeObserver(() => {
-				F();
-			}), C.tableWrap && L.observe(C.tableWrap);
-		}), l(() => {
-			window.removeEventListener("scroll", F), window.removeEventListener("resize", F), E.value?.removeEventListener("scroll", I), L?.disconnect();
-		}), (t, o) => (d(), r(e, null, [i("div", {
+		let W = null;
+		return f(async () => {
+			window.addEventListener("scroll", H), window.addEventListener("resize", H), A.value?.addEventListener("scroll", U), await c(), H(), requestAnimationFrame(() => {
+				H();
+			}), W = new ResizeObserver(() => {
+				H();
+			}), D.tableWrap && W.observe(D.tableWrap);
+		}), d(() => {
+			window.removeEventListener("scroll", H), window.removeEventListener("resize", H), A.value?.removeEventListener("scroll", U), W?.disconnect();
+		}), (t, c) => (p(), i(e, null, [a("div", {
 			ref_key: "footer",
-			ref: T,
-			class: s(["table-footer", { fixed: D.value }]),
-			style: c(O.value)
+			ref: k,
+			class: l(["table-footer", { fixed: j.value }]),
+			style: u(M.value)
 		}, [
-			v.bulk && v.selected.length ? (d(), r("div", y, [p(t.$slots, "iconFooterActions", {}, () => [o[1] ||= i("svg", {
+			x.bulk && x.selected.length ? (p(), i("div", S, [h(t.$slots, "iconFooterActions", {}, () => [c[1] ||= a("svg", {
 				xmlns: "http://www.w3.org/2000/svg",
 				width: "24",
 				height: "24",
@@ -115,31 +129,32 @@ var y = {
 				"stroke-linecap": "round",
 				"stroke-linejoin": "round",
 				class: "table-footer-icon"
-			}, [i("path", { d: "M6 6v6a3 3 0 0 0 3 3h10l-4 -4m0 8l4 -4" })], -1)], !0), a(g, {
-				modelValue: j.value,
-				"onUpdate:modelValue": o[0] ||= (e) => j.value = e,
-				options: M.value
-			}, null, 8, ["modelValue", "options"])])) : n("", !0),
-			v.pagination && v.pagination.last > 1 ? (d(), r("div", b, [a(_, {
-				pagination: v.pagination,
-				navigate: v.navigate
+			}, [a("path", { d: "M6 6v6a3 3 0 0 0 3 3h10l-4 -4m0 8l4 -4" })], -1)], !0), s(y, {
+				modelValue: F.value,
+				"onUpdate:modelValue": c[0] ||= (e) => F.value = e,
+				options: I.value
+			}, null, 8, ["modelValue", "options"])])) : r("", !0),
+			x.pagination && x.pagination.last > 1 || x.pagination.total ? (p(), i("div", C, [x.pagination.total ? (p(), i("div", w, [o(g(R.value) + "–" + g(z.value) + " из ", 1), a("strong", null, g(x.pagination.total), 1)])) : r("", !0), x.pagination && x.pagination.last > 1 ? (p(), n(b, {
+				key: 1,
+				pagination: x.pagination,
+				navigate: x.navigate
 			}, {
-				iconPaginationPrev: h(() => [p(t.$slots, "iconPaginationPrev", {}, void 0, !0)]),
-				iconPaginationNext: h(() => [p(t.$slots, "iconPaginationNext", {}, void 0, !0)]),
+				iconPaginationPrev: v(() => [h(t.$slots, "iconPaginationPrev", {}, void 0, !0)]),
+				iconPaginationNext: v(() => [h(t.$slots, "iconPaginationNext", {}, void 0, !0)]),
 				_: 3
-			}, 8, ["pagination", "navigate"])])) : n("", !0),
-			i("div", {
+			}, 8, ["pagination", "navigate"])) : r("", !0)])) : r("", !0),
+			a("div", {
 				ref_key: "footerScroll",
-				ref: E,
+				ref: A,
 				class: "table-footer-scroll"
-			}, [i("div", {
+			}, [a("div", {
 				class: "table-footer-scroll-content",
-				style: c(A.value)
+				style: u(P.value)
 			}, null, 4)], 512)
-		], 6), i("div", {
+		], 6), a("div", {
 			class: "table-footer-placeholder",
-			style: c(k.value)
+			style: u(N.value)
 		}, null, 4)], 64));
 	}
-}, [["__scopeId", "data-v-a04efd6b"]]);
-export { x as default };
+}, [["__scopeId", "data-v-bb43d532"]]);
+export { T as default };

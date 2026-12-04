@@ -42,6 +42,10 @@ var p = [
 		autocompleteOff: {
 			type: Boolean,
 			default: !1
+		},
+		hideError: {
+			type: Boolean,
+			default: !1
 		}
 	},
 	emits: [
@@ -84,9 +88,9 @@ var p = [
 				autocomplete: f.autocompleteOff ? "off" : null
 			}, null, 40, p), [[l, C.value]]),
 			f.label ? (a(), n("div", m, c(f.label), 1)) : t("", !0),
-			f.error || x.value ? (a(), n("div", h, c(f.error || x.value), 1)) : t("", !0),
+			!f.hideError && (f.error || x.value) ? (a(), n("div", h, c(f.error || x.value), 1)) : t("", !0),
 			s(e.$slots, "after", {}, void 0, !0)
 		], 2));
 	}
-}, [["__scopeId", "data-v-0793407f"]]);
+}, [["__scopeId", "data-v-5f577b04"]]);
 export { g as default };
