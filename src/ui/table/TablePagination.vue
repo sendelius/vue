@@ -48,7 +48,7 @@ const focusInput = (event) => {
     </Btn>
 
     Страница
-    <Input type="number" v-model="pagination.page" min="1" :max="pagination.last" @focus="focusInput" @keydown.enter="goToPage"/>
+    <Input type="number" v-model="pagination.page" min="1" :max="pagination.last" @focus="focusInput" @keydown.enter="goToPage" hide-error/>
     из <strong>{{ pagination.last }}</strong>
 
     <Btn size="small" variant="gray" v-if="pagination.next" :to="getPageUrl(pagination.next)">
@@ -74,11 +74,13 @@ const focusInput = (event) => {
 
 <style scoped lang="scss">
 .table-pagination {
-  padding: 0 10px;
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--snd-text-primary);
+  color: var(--snd-text-secondary);
+  strong{
+    color: var(--snd-text-primary);
+  }
   :deep(input) {
     text-align: center;
     width: 50px;

@@ -9,6 +9,7 @@ const props = defineProps({
   disabled: { type: Boolean, default: false },
   error: { type: String, default: '' },
   autocompleteOff: { type: Boolean, default: false },
+  hideError: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['update:modelValue', 'focus', 'blur'])
@@ -58,7 +59,7 @@ defineExpose({
         @blur="emit('blur', $event)"
         :autocomplete="autocompleteOff ? 'off' : null"/>
     <div v-if="label" class="label">{{ label }}</div>
-    <div v-if="error || browserError" class="error">{{ error || browserError }}</div>
+    <div v-if="!hideError && (error || browserError)" class="error">{{ error || browserError }}</div>
     <slot name="after"/>
   </div>
 </template>

@@ -29,11 +29,26 @@ const style = ref({})
 const placeholderStyle = ref({})
 const scrollContentStyle = ref({})
 const selectedBulkOption = ref(null)
-
 const bulkOptions = computed(() => [
   { title: 'Действие с выбранными', value: null },
   ...props.bulkActions,
 ])
+const pageRange = computed(() => {
+  const {total, page, per_page, last} = props.pagination
+  if (!total || !last || !per_page) {
+    return {from: 0, to: 0}
+  }
+  const currentPage = Math.min(
+      Math.max(Math.trunc(Number(page) || 1), 1),
+      last
+  )
+  return {
+    from: (currentPage - 1) * per_page + 1,
+    to: Math.min(currentPage * per_page, total),
+  }
+})
+const from = computed(() => pageRange.value.from)
+const to = computed(() => pageRange.value.to)
 
 const fixed = () => {
   if (!footer.value || !props.tableWrap) return
@@ -162,8 +177,11 @@ onBeforeUnmount(() => {
       </slot>
       <Select v-model="selectedBulkOption" :options="bulkOptions"/>
     </div>
-    <div v-if="pagination && pagination.last>1" class="table-footer-actions__right">
-      <TablePagination :pagination="pagination" :navigate="navigate">
+    <div v-if="(pagination && pagination.last>1) || pagination.total" class="table-footer-actions__right">
+      <div class="table-footer-info" v-if="pagination.total">
+        {{ from }}–{{ to }} из <strong>{{ pagination.total }}</strong>
+      </div>
+      <TablePagination v-if="pagination && pagination.last>1" :pagination="pagination" :navigate="navigate">
         <template #iconPaginationPrev>
           <slot name="iconPaginationPrev"/>
         </template>
@@ -217,6 +235,11 @@ onBeforeUnmount(() => {
     right: 4px;
     margin-left: auto;
     justify-content: flex-end;
+    color: var(--snd-text-secondary);
+    gap: 20px;
+    strong{
+      color: var(--snd-text-primary);
+    }
   }
   .table-footer-scroll {
     width: calc(100% + 8px);
