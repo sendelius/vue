@@ -16,11 +16,12 @@ import { n as m, t as h } from "./Popup-mMLKTQi2.js";
 import g from "./ui/table/Table.js";
 import _ from "./ui/theme/ThemeSwitcher.js";
 import { n as v, t as y } from "./Preloader-0akzryJ1.js";
-import b from "axios";
-import { defineStore as x } from "pinia";
-import { ref as S } from "vue";
+import b from "./ui/badges/Badges.js";
+import x from "axios";
+import { defineStore as S } from "pinia";
+import { ref as C } from "vue";
 // src/config/config.js
-var C = {
+var w = {
 	router: null,
 	api: { default: "" },
 	endpoints: {
@@ -46,13 +47,13 @@ var C = {
 		onUnauthorized: null,
 		onLogout: null
 	}
-}, w = (e = {}) => {
-	C = {
-		...C,
+}, T = (e = {}) => {
+	w = {
+		...w,
 		...e
 	};
-}, T = () => C, E = {}, D = () => {
-	let e = T(), t = {
+}, E = () => w, D = {}, O = () => {
+	let e = E(), t = {
 		withCredentials: !0,
 		headers: {
 			"Content-Type": "application/json",
@@ -60,16 +61,16 @@ var C = {
 		}
 	};
 	return Object.entries(e.api).forEach(([e, n]) => {
-		E[e] = b.create({
+		D[e] = x.create({
 			...t,
 			baseURL: n
 		});
-	}), E;
-}, O = (e = "default") => {
-	let t = E[e] || E.default;
+	}), D;
+}, k = (e = "default") => {
+	let t = D[e] || D.default;
 	if (!t) throw Error("@sendelius/vue: API-клиенты не инициализированы. Вызови initApi().");
 	return t;
-}, k = class extends Error {
+}, A = class extends Error {
 	constructor({ status: e = null, data: t = null } = {}) {
 		let n = t?.error, r = {
 			code: n?.code ?? "UNKNOWN_ERROR",
@@ -80,8 +81,8 @@ var C = {
 	}
 };
 // src/api/requests.js
-async function A(e, t, n = {}, r = {}, i = "default") {
-	let a = O(i), o;
+async function j(e, t, n = {}, r = {}, i = "default") {
+	let a = k(i), o;
 	try {
 		o = e === "get" ? await a.get(t, {
 			params: n,
@@ -91,30 +92,30 @@ async function A(e, t, n = {}, r = {}, i = "default") {
 			...r
 		}) : await a[e](t, n, r);
 	} catch (e) {
-		throw e.response?.status === 401 && T().callbacks.onUnauthorized?.(), new k({
+		throw e.response?.status === 401 && E().callbacks.onUnauthorized?.(), new A({
 			status: e.response?.status ?? null,
 			data: e.response?.data ?? null
 		});
 	}
 	let s = o.data;
-	if (s?.status !== "success") throw new k({
+	if (s?.status !== "success") throw new A({
 		status: o.status,
 		data: s
 	});
 	return s;
 }
-function j(e = "default") {
+function M(e = "default") {
 	return {
-		get: (t, n = {}, r = {}) => A("get", t, n, r, e),
-		post: (t, n = {}, r = {}) => A("post", t, n, r, e),
-		put: (t, n = {}, r = {}) => A("put", t, n, r, e),
-		patch: (t, n = {}, r = {}) => A("patch", t, n, r, e),
-		remove: (t, n = {}, r = {}) => A("delete", t, n, r, e),
-		request: (t, n, r = {}, i = {}) => A(t, n, r, i, e)
+		get: (t, n = {}, r = {}) => j("get", t, n, r, e),
+		post: (t, n = {}, r = {}) => j("post", t, n, r, e),
+		put: (t, n = {}, r = {}) => j("put", t, n, r, e),
+		patch: (t, n = {}, r = {}) => j("patch", t, n, r, e),
+		remove: (t, n = {}, r = {}) => j("delete", t, n, r, e),
+		request: (t, n, r = {}, i = {}) => j(t, n, r, i, e)
 	};
 }
 // src/auth/auth.js
-var { get: M, post: N, remove: P } = j("auth"), F = x("auth", {
+var { get: N, post: P, remove: F } = M("auth"), I = S("auth", {
 	state: () => ({
 		user: {},
 		avatar: {
@@ -129,7 +130,7 @@ var { get: M, post: N, remove: P } = j("auth"), F = x("auth", {
 		async init(e = !0) {
 			if (this.isInit && e) return this.isAuth;
 			try {
-				let e = await M(T().endpoints.auth.me);
+				let e = await N(E().endpoints.auth.me);
 				e?.user ? (this.user = e.user, this.avatar = e.user.avatar ?? this.avatar, this.isAuth = !0) : this.clear();
 			} catch {
 				this.clear();
@@ -141,24 +142,24 @@ var { get: M, post: N, remove: P } = j("auth"), F = x("auth", {
 		async login(e, t, n) {
 			n ||= "";
 			try {
-				await N(T().endpoints.auth.login, {
+				await P(E().endpoints.auth.login, {
 					login: e,
 					password: t,
 					captcha: n
 				}), await this.init(!1);
-				let r = T().router;
-				return r && await r.push(T().redirects.afterLogin), !0;
+				let r = E().router;
+				return r && await r.push(E().redirects.afterLogin), !0;
 			} catch (e) {
 				throw e;
 			}
 		},
 		async logout() {
 			try {
-				await P(T().endpoints.auth.logout);
+				await F(E().endpoints.auth.logout);
 			} finally {
-				this.clear(), T().callbacks.onLogout?.();
-				let e = T().router;
-				e && await e.push(T().redirects.afterLogout);
+				this.clear(), E().callbacks.onLogout?.();
+				let e = E().router;
+				e && await e.push(E().redirects.afterLogout);
 			}
 		},
 		clear() {
@@ -170,61 +171,61 @@ var { get: M, post: N, remove: P } = j("auth"), F = x("auth", {
 		}
 	}
 });
-function I() {
-	return F();
+function L() {
+	return I();
 }
 // src/captcha/captcha.js
-var { get: L, post: R } = j("auth");
-async function z() {
-	let e = await B(), t = await H(e.challenge);
-	return V(e.id, t);
-}
+var { get: R, post: z } = M("auth");
 async function B() {
-	return L(T().endpoints.captcha.challenge);
+	let e = await V(), t = await U(e.challenge);
+	return H(e.id, t);
 }
-async function V(e, t) {
-	return (await R(T().endpoints.captcha.verify, {
+async function V() {
+	return R(E().endpoints.captcha.challenge);
+}
+async function H(e, t) {
+	return (await z(E().endpoints.captcha.verify, {
 		id: e,
 		nonce: t
 	}))?.token;
 }
-async function H(e) {
+async function U(e) {
 	let t = "0".repeat(4), n = 0;
 	for (;;) {
-		if ((await U(`${e}:${n}`)).startsWith(t)) return n;
+		if ((await W(`${e}:${n}`)).startsWith(t)) return n;
 		n++;
 	}
 }
-async function U(e) {
+async function W(e) {
 	let t = new TextEncoder().encode(e), n = await crypto.subtle.digest("SHA-256", t);
 	return Array.from(new Uint8Array(n)).map((e) => e.toString(16).padStart(2, "0")).join("");
 }
 // src/captcha/store.js
-var W = x("captcha", () => {
-	let e = S(""), t = S(!1), n = S(!1), r = null;
+var G = S("captcha", () => {
+	let e = C(""), t = C(!1), n = C(!1), r = null;
 	return {
 		token: e,
 		isInit: t,
 		isLoading: n,
-		init: async () => t.value ? e.value : r || (n.value = !0, r = z().then((n) => (e.value = n, t.value = !0, n)).finally(() => {
+		init: async () => t.value ? e.value : r || (n.value = !0, r = B().then((n) => (e.value = n, t.value = !0, n)).finally(() => {
 			n.value = !1, r = null;
 		}), r)
 	};
 });
-function G() {
-	return W();
+function K() {
+	return G();
 }
 // src/helpers/declension.js
-function K(e, t, n, r) {
+function q(e, t, n, r) {
 	let i = Math.abs(e) % 100, a = i % 10, o;
 	return o = i >= 11 && i <= 19 ? r : a === 1 ? t : a >= 2 && a <= 4 ? n : r, `${e} ${o}`;
 }
 // src/helpers/title.js
-function q(e, t, n) {
-	t ??= T().title.default, n ??= T().title.separator, t || (n = ""), document.title = e ? `${e}${n}${t}` : t;
+function J(e, t, n) {
+	t ??= E().title.default, n ??= E().title.separator, t || (n = ""), document.title = e ? `${e}${n}${t}` : t;
 }
 // src/helpers/objects.js
-function J(e) {
+function Y(e) {
 	return Array.isArray(e) ? e.length === 0 : e && typeof e == "object" ? Object.keys(e).length === 0 : !0;
 }
-export { k as ApiError, i as SndAutocomplete, t as SndBtn, u as SndCheckbox, n as SndCookie, f as SndError, r as SndInput, s as SndInputCity, c as SndInputDate, l as SndInputPassword, a as SndInputPhone, h as SndPopup, y as SndPreloader, e as SndProgress, o as SndSelect, p as SndSuccess, g as SndTable, _ as SndThemeSwitcher, d as SndWarning, w as configure, K as declension, O as getClient, T as getConfig, D as initApi, J as isEmpty, v as preloader, q as setTitle, j as useApi, I as useAuth, G as useCaptcha, m as usePopup };
+export { A as ApiError, i as SndAutocomplete, b as SndBadges, t as SndBtn, u as SndCheckbox, n as SndCookie, f as SndError, r as SndInput, s as SndInputCity, c as SndInputDate, l as SndInputPassword, a as SndInputPhone, h as SndPopup, y as SndPreloader, e as SndProgress, o as SndSelect, p as SndSuccess, g as SndTable, _ as SndThemeSwitcher, d as SndWarning, T as configure, q as declension, k as getClient, E as getConfig, O as initApi, Y as isEmpty, v as preloader, J as setTitle, M as useApi, L as useAuth, K as useCaptcha, m as usePopup };

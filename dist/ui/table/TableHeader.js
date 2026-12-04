@@ -125,24 +125,24 @@ var b = ["onClick"], x = { class: "table-row__sortable-title" }, S = "table-sort
 				"model-value": y.selected.length === y.items.length && y.items.length > 0,
 				onChange: P
 			}, null, 8, ["model-value"])], 4)) : t("", !0),
-			(p(!0), n(e, null, h(y.columns, (e) => (p(), n("div", s({
-				key: e.key,
-				class: { "table-row__grow": e.grow },
+			(p(!0), n(e, null, h(y.columns, (o) => (p(), n("div", s({
+				key: o.key,
+				class: { "table-row__grow": o.grow },
 				style: {
-					width: e.width + "px",
-					minWidth: e.width + "px",
-					maxWidth: e.width + "px",
-					sortable: e.sortable
+					width: o.width + "px",
+					minWidth: o.width + "px",
+					maxWidth: o.width + "px",
+					sortable: o.sortable
 				}
-			}, { ref_for: !0 }, e.label ? { title: e.label } : {}), [e.sortable ? (p(), n("div", {
+			}, { ref_for: !0 }, o.label ? { title: o.label } : {}), [o.sortable ? (p(), n("div", {
 				key: 0,
 				class: "table-row__sortable",
-				onClick: (t) => L(e.key)
+				onClick: (e) => L(o.key)
 			}, [
-				r("div", x, _(e.title), 1),
-				T.sort?.key === e.key && T.sort?.type === "desc" ? g(c.$slots, "iconHeaderSortDesc", {}, () => [d[0] ||= i("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"table-header-icon\" data-v-58bd4b93><path d=\"M4 6l9 0\" data-v-58bd4b93></path><path d=\"M4 12l7 0\" data-v-58bd4b93></path><path d=\"M4 18l7 0\" data-v-58bd4b93></path><path d=\"M15 15l3 3l3 -3\" data-v-58bd4b93></path><path d=\"M18 6l0 12\" data-v-58bd4b93></path></svg>", 1)], !0, 0) : t("", !0),
-				T.sort?.key === e.key && T.sort?.type === "asc" ? g(c.$slots, "iconHeaderSortAsc", {}, () => [d[1] ||= i("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"table-header-icon\" data-v-58bd4b93><path d=\"M4 6l7 0\" data-v-58bd4b93></path><path d=\"M4 12l7 0\" data-v-58bd4b93></path><path d=\"M4 18l9 0\" data-v-58bd4b93></path><path d=\"M15 9l3 -3l3 3\" data-v-58bd4b93></path><path d=\"M18 6l0 12\" data-v-58bd4b93></path></svg>", 1)], !0, 1) : t("", !0)
-			], 8, b)) : t("", !0), r("template", null, [a(_(e.title), 1)])], 16))), 128)),
+				r("div", x, _(o.title), 1),
+				T.sort?.key === o.key && T.sort?.type === "desc" ? g(c.$slots, "iconHeaderSortDesc", {}, () => [d[0] ||= i("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"table-header-icon\" data-v-747cb241><path d=\"M4 6l9 0\" data-v-747cb241></path><path d=\"M4 12l7 0\" data-v-747cb241></path><path d=\"M4 18l7 0\" data-v-747cb241></path><path d=\"M15 15l3 3l3 -3\" data-v-747cb241></path><path d=\"M18 6l0 12\" data-v-747cb241></path></svg>", 1)], !0, 0) : t("", !0),
+				T.sort?.key === o.key && T.sort?.type === "asc" ? g(c.$slots, "iconHeaderSortAsc", {}, () => [d[1] ||= i("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"table-header-icon\" data-v-747cb241><path d=\"M4 6l7 0\" data-v-747cb241></path><path d=\"M4 12l7 0\" data-v-747cb241></path><path d=\"M4 18l9 0\" data-v-747cb241></path><path d=\"M15 9l3 -3l3 3\" data-v-747cb241></path><path d=\"M18 6l0 12\" data-v-747cb241></path></svg>", 1)], !0, 1) : t("", !0)
+			], 8, b)) : (p(), n(e, { key: 1 }, [a(_(o.title), 1)], 64))], 16))), 128)),
 			y.actions ? (p(), n("div", {
 				key: 1,
 				class: "table-actions",
@@ -153,5 +153,5 @@ var b = ["onClick"], x = { class: "table-row__sortable-title" }, S = "table-sort
 			style: u(A.value)
 		}, null, 4)], 64));
 	}
-}, [["__scopeId", "data-v-58bd4b93"]]);
+}, [["__scopeId", "data-v-747cb241"]]);
 export { C as default };

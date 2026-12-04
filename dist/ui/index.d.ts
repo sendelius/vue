@@ -18,3 +18,4 @@ export { default as SndTable } from './table/Table.vue';
 export { default as SndThemeSwitcher } from './theme/ThemeSwitcher.vue';
 export { default as SndPreloader } from './preloader/Preloader.vue';
 export { default as preloader } from './preloader';
+export { default as SndBadges } from './badges/Badges.vue';
