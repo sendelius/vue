@@ -1,8 +1,8 @@
-import e from "../btn/Btn.js";
-import { t } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
-import { createElementBlock as n, createElementVNode as r, createTextVNode as i, createVNode as a, onBeforeUnmount as o, onMounted as s, openBlock as c, toDisplayString as l, withCtx as u } from "vue";
+import { createElementBlock as e, createElementVNode as t, createTextVNode as n, createVNode as r, onBeforeUnmount as i, onMounted as a, openBlock as o, toDisplayString as s, withCtx as c } from "vue";
+import l from "../btn/Btn.js";
+import { t as u } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import '../../Confirm.css';// src/ui/popup/Confirm.vue
-var d = { class: "confirm" }, f = { class: "confirm-actions" }, p = /*#__PURE__*/ t({
+var d = { class: "confirm" }, f = { class: "confirm-actions" }, p = /*#__PURE__*/ u({
 	__name: "Confirm",
 	props: {
 		confirmText: {
@@ -35,25 +35,25 @@ var d = { class: "confirm" }, f = { class: "confirm-actions" }, p = /*#__PURE__*
 		}
 	},
 	emits: ["confirm", "cancel"],
-	setup(t, { emit: p }) {
+	setup(u, { emit: p }) {
 		let m = p, h = (e) => {
 			e.key === "Enter" && (e.preventDefault(), e.stopPropagation(), e.stopImmediatePropagation(), m("confirm"));
 		};
-		return s(() => {
+		return a(() => {
 			document.addEventListener("keydown", h);
-		}), o(() => {
+		}), i(() => {
 			document.removeEventListener("keydown", h);
-		}), (o, s) => (c(), n("div", d, [r("div", f, [a(e, {
-			variant: t.confirmVariant,
-			onClick: s[0] ||= (e) => m("confirm")
+		}), (i, a) => (o(), e("div", d, [t("div", f, [r(l, {
+			variant: u.confirmVariant,
+			onClick: a[0] ||= (e) => m("confirm")
 		}, {
-			default: u(() => [i(l(t.confirmText), 1)]),
+			default: c(() => [n(s(u.confirmText), 1)]),
 			_: 1
-		}, 8, ["variant"]), a(e, {
-			variant: t.cancelVariant,
-			onClick: s[1] ||= (e) => m("cancel")
+		}, 8, ["variant"]), r(l, {
+			variant: u.cancelVariant,
+			onClick: a[1] ||= (e) => m("cancel")
 		}, {
-			default: u(() => [i(l(t.cancelText), 1)]),
+			default: c(() => [n(s(u.cancelText), 1)]),
 			_: 1
 		}, 8, ["variant"])])]));
 	}

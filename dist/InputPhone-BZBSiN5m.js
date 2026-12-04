@@ -1,5 +1,5 @@
-import e from "./ui/form/Input.js";
-import { computed as t, createBlock as n, openBlock as r, unref as i, watch as a, withDirectives as o } from "vue";
+import { computed as e, createBlock as t, openBlock as n, unref as r, watch as i, withDirectives as a } from "vue";
+import o from "./ui/form/Input.js";
 // node_modules/maska/dist/index-ncVkAPXj.mjs
 var s = Object.defineProperty, c = (e, t, n) => t in e ? s(e, t, {
 	enumerable: !0,
@@ -244,15 +244,15 @@ var s = Object.defineProperty, c = (e, t, n) => t in e ? s(e, t, {
 	},
 	emits: ["update:modelValue"],
 	setup(s, { emit: c }) {
-		let l = s, u = c, d = t({
+		let l = s, u = c, d = e({
 			get: () => l.modelValue,
 			set: (e) => u("update:modelValue", e)
-		}), f = t(() => l.country === "BY" ? "+375 (##) ###-##-##" : "+7 (###) ###-##-##");
-		return a(() => l.country, () => {
+		}), f = e(() => l.country === "BY" ? "+375 (##) ###-##-##" : "+7 (###) ###-##-##");
+		return i(() => l.country, () => {
 			u("update:modelValue", "");
-		}), (t, a) => o((r(), n(e, {
+		}), (e, i) => a((n(), t(o, {
 			modelValue: d.value,
-			"onUpdate:modelValue": a[0] ||= (e) => d.value = e,
+			"onUpdate:modelValue": i[0] ||= (e) => d.value = e,
 			type: "tel",
 			label: s.label,
 			required: s.required,
@@ -266,7 +266,7 @@ var s = Object.defineProperty, c = (e, t, n) => t in e ? s(e, t, {
 			"disabled",
 			"error",
 			"autocompleteOff"
-		])), [[i(T), f.value]]);
+		])), [[r(T), f.value]]);
 	}
 };
 export { E as t };

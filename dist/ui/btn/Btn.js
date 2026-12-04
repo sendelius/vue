@@ -1,8 +1,8 @@
-import e from "../progress/Progress.js";
-import { t } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
-import { computed as n, createBlock as r, createCommentVNode as i, createElementBlock as a, createVNode as o, normalizeClass as s, openBlock as c, renderSlot as l, resolveComponent as u, withCtx as d } from "vue";
+import { computed as e, createBlock as t, createCommentVNode as n, createElementBlock as r, createVNode as i, normalizeClass as a, openBlock as o, renderSlot as s, resolveComponent as c, withCtx as l } from "vue";
+import u from "../progress/Progress.js";
+import { t as d } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import '../../Btn.css';// src/ui/btn/Btn.vue
-var f = ["href"], p = /*#__PURE__*/ t({
+var f = ["href"], p = /*#__PURE__*/ d({
 	__name: "Btn",
 	props: {
 		href: {
@@ -56,8 +56,8 @@ var f = ["href"], p = /*#__PURE__*/ t({
 			default: !1
 		}
 	},
-	setup(t) {
-		let p = t, m = n(() => [{
+	setup(d) {
+		let p = d, m = e(() => [{
 			"btn-big": p.size === "big",
 			"btn-small": p.size === "small",
 			"btn-outline": p.variant === "outline",
@@ -70,32 +70,32 @@ var f = ["href"], p = /*#__PURE__*/ t({
 			"btn-progress": p.progressLabel,
 			"btn-with-icon": p.withIcon
 		}]);
-		return (n, p) => {
-			let h = u("RouterLink");
-			return t.to ? (c(), r(h, {
+		return (e, p) => {
+			let h = c("RouterLink");
+			return d.to ? (o(), t(h, {
 				key: 0,
-				to: t.to,
-				class: s(["btn", m.value])
+				to: d.to,
+				class: a(["btn", m.value])
 			}, {
-				default: d(() => [o(e, {
-					show: t.progressShow,
-					label: t.progressLabel
-				}, null, 8, ["show", "label"]), t.progressShow ? i("", !0) : l(n.$slots, "default", {}, void 0, !0, 0)]),
+				default: l(() => [i(u, {
+					show: d.progressShow,
+					label: d.progressLabel
+				}, null, 8, ["show", "label"]), d.progressShow ? n("", !0) : s(e.$slots, "default", {}, void 0, !0, 0)]),
 				_: 3
-			}, 8, ["to", "class"])) : t.href ? (c(), a("a", {
+			}, 8, ["to", "class"])) : d.href ? (o(), r("a", {
 				key: 1,
-				href: t.href,
-				class: s(["btn", m.value])
-			}, [o(e, {
-				show: t.progressShow,
-				label: t.progressLabel
-			}, null, 8, ["show", "label"]), t.progressShow ? i("", !0) : l(n.$slots, "default", {}, void 0, !0, 0)], 10, f)) : (c(), a("button", {
+				href: d.href,
+				class: a(["btn", m.value])
+			}, [i(u, {
+				show: d.progressShow,
+				label: d.progressLabel
+			}, null, 8, ["show", "label"]), d.progressShow ? n("", !0) : s(e.$slots, "default", {}, void 0, !0, 0)], 10, f)) : (o(), r("button", {
 				key: 2,
-				class: s(["btn", m.value])
-			}, [o(e, {
-				show: t.progressShow,
-				label: t.progressLabel
-			}, null, 8, ["show", "label"]), t.progressShow ? i("", !0) : l(n.$slots, "default", {}, void 0, !0, 0)], 2));
+				class: a(["btn", m.value])
+			}, [i(u, {
+				show: d.progressShow,
+				label: d.progressLabel
+			}, null, 8, ["show", "label"]), d.progressShow ? n("", !0) : s(e.$slots, "default", {}, void 0, !0, 0)], 2));
 		};
 	}
 }, [["__scopeId", "data-v-d9a5e11b"]]);

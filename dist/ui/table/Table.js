@@ -1,13 +1,13 @@
-import e from "./TableFooter.js";
-import t from "./TableHeader.js";
-import n from "./TableItems.js";
-import { t as r } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
-import { createElementBlock as i, createElementVNode as a, createSlots as o, createVNode as s, guardReactiveProps as c, nextTick as l, normalizeProps as u, normalizeStyle as d, onBeforeUnmount as f, onMounted as p, openBlock as m, ref as h, renderList as g, renderSlot as _, toDisplayString as v, watch as y, withCtx as b } from "vue";
+import { createElementBlock as e, createElementVNode as t, createSlots as n, createVNode as r, guardReactiveProps as i, nextTick as a, normalizeProps as o, normalizeStyle as s, onBeforeUnmount as c, onMounted as l, openBlock as u, ref as d, renderList as f, renderSlot as p, toDisplayString as m, watch as h, withCtx as g } from "vue";
+import _ from "./TableFooter.js";
+import v from "./TableHeader.js";
+import y from "./TableItems.js";
+import { t as b } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import '../../Table.css';// src/ui/table/Table.vue
 var x = {
 	key: 1,
 	class: "table-empty"
-}, S = /*#__PURE__*/ r({
+}, S = /*#__PURE__*/ b({
 	__name: "Table",
 	props: {
 		columns: {
@@ -56,8 +56,8 @@ var x = {
 		}
 	},
 	emits: ["update:sort"],
-	setup(r, { emit: S }) {
-		let C = r, w = S, T = h(null), E = h(null), D = h(null), O = h(null), k = h([]), A = () => {
+	setup(b, { emit: S }) {
+		let C = b, w = S, T = d(null), E = d(null), D = d(null), O = d(null), k = d([]), A = () => {
 			if (!T.value) return;
 			let e = T.value.scrollLeft;
 			D.value?.syncScroll(e), O.value?.syncScroll(e);
@@ -66,50 +66,50 @@ var x = {
 		}, M = (e) => {
 			w("update:sort", e);
 		}, N = async () => {
-			await l(), T.value && (T.value.removeEventListener("scroll", A), T.value.addEventListener("scroll", A));
+			await a(), T.value && (T.value.removeEventListener("scroll", A), T.value.addEventListener("scroll", A));
 		};
-		return y(() => C.items.length, async () => {
+		return h(() => C.items.length, async () => {
 			C.items.length ? await N() : k.value = [];
-		}), y(() => [
+		}), h(() => [
 			C.sort?.key,
 			C.sort?.type,
 			C.pagination?.page
 		], () => {
 			k.value = [];
-		}), p(async () => {
+		}), l(async () => {
 			await N();
-		}), f(() => {
+		}), c(() => {
 			T.value?.removeEventListener("scroll", A);
-		}), (l, f) => r.items.length ? (m(), i("div", {
+		}), (a, c) => b.items.length ? (u(), e("div", {
 			key: 0,
 			ref_key: "tableWrap",
 			ref: T,
 			class: "table-wrap",
-			style: d({
-				"--table-bulk-width": `${r.bulkWidth}px`,
-				"--table-actions-width": `${r.actionsWidth}px`
+			style: s({
+				"--table-bulk-width": `${b.bulkWidth}px`,
+				"--table-actions-width": `${b.actionsWidth}px`
 			})
-		}, [a("div", {
+		}, [t("div", {
 			ref_key: "table",
 			ref: E,
 			class: "table"
 		}, [
-			s(t, {
+			r(v, {
 				ref_key: "header",
 				ref: D,
-				columns: r.columns,
-				items: r.items,
-				bulk: r.bulk,
-				actions: r.actions,
+				columns: b.columns,
+				items: b.items,
+				bulk: b.bulk,
+				actions: b.actions,
 				"table-wrap": T.value,
 				table: E.value,
-				sort: r.sort,
+				sort: b.sort,
 				"onUpdate:sort": M,
 				selected: k.value,
-				"onUpdate:selected": f[0] ||= (e) => k.value = e
+				"onUpdate:selected": c[0] ||= (e) => k.value = e
 			}, {
-				iconHeaderSortDesc: b(() => [_(l.$slots, "iconHeaderSortDesc", {}, void 0, !0)]),
-				iconHeaderSortAsc: b(() => [_(l.$slots, "iconHeaderSortAsc", {}, void 0, !0)]),
+				iconHeaderSortDesc: g(() => [p(a.$slots, "iconHeaderSortDesc", {}, void 0, !0)]),
+				iconHeaderSortAsc: g(() => [p(a.$slots, "iconHeaderSortAsc", {}, void 0, !0)]),
 				_: 3
 			}, 8, [
 				"columns",
@@ -121,19 +121,19 @@ var x = {
 				"sort",
 				"selected"
 			]),
-			s(n, {
-				columns: r.columns,
-				items: r.items,
-				bulk: r.bulk,
-				actions: r.actions,
+			r(y, {
+				columns: b.columns,
+				items: b.items,
+				bulk: b.bulk,
+				actions: b.actions,
 				selected: k.value,
-				"onUpdate:selected": f[1] ||= (e) => k.value = e
-			}, o({
-				actions: b((e) => [_(l.$slots, "actions", u(c(e)), void 0, !0)]),
+				"onUpdate:selected": c[1] ||= (e) => k.value = e
+			}, n({
+				actions: g((e) => [p(a.$slots, "actions", o(i(e)), void 0, !0)]),
 				_: 2
-			}, [g(r.columns, (e) => ({
+			}, [f(b.columns, (e) => ({
 				name: `cell-${e.key}`,
-				fn: b((t) => [_(l.$slots, `cell-${e.key}`, u(c(t)), void 0, !0)])
+				fn: g((t) => [p(a.$slots, `cell-${e.key}`, o(i(t)), void 0, !0)])
 			}))]), 1032, [
 				"columns",
 				"items",
@@ -141,25 +141,25 @@ var x = {
 				"actions",
 				"selected"
 			]),
-			s(e, {
+			r(_, {
 				ref_key: "footer",
 				ref: O,
-				columns: r.columns,
-				items: r.items,
-				pagination: r.pagination,
-				bulk: r.bulk,
-				actions: r.actions,
-				"bulk-actions": r.bulkActions,
+				columns: b.columns,
+				items: b.items,
+				pagination: b.pagination,
+				bulk: b.bulk,
+				actions: b.actions,
+				"bulk-actions": b.bulkActions,
 				"table-wrap": T.value,
 				table: E.value,
-				navigate: r.navigate,
+				navigate: b.navigate,
 				selected: k.value,
-				"onUpdate:selected": f[2] ||= (e) => k.value = e,
+				"onUpdate:selected": c[2] ||= (e) => k.value = e,
 				"onUpdate:scrollLeft": j
 			}, {
-				iconPaginationPrev: b(() => [_(l.$slots, "iconPaginationPrev", {}, void 0, !0)]),
-				iconPaginationNext: b(() => [_(l.$slots, "iconPaginationNext", {}, void 0, !0)]),
-				iconFooterActions: b(() => [_(l.$slots, "iconFooterActions", {}, void 0, !0)]),
+				iconPaginationPrev: g(() => [p(a.$slots, "iconPaginationPrev", {}, void 0, !0)]),
+				iconPaginationNext: g(() => [p(a.$slots, "iconPaginationNext", {}, void 0, !0)]),
+				iconFooterActions: g(() => [p(a.$slots, "iconFooterActions", {}, void 0, !0)]),
 				_: 3
 			}, 8, [
 				"columns",
@@ -173,7 +173,7 @@ var x = {
 				"navigate",
 				"selected"
 			])
-		], 512)], 4)) : (m(), i("div", x, v(r.textEmpty), 1));
+		], 512)], 4)) : (u(), e("div", x, m(b.textEmpty), 1));
 	}
 }, [["__scopeId", "data-v-f7eed0ab"]]);
 export { S as default };

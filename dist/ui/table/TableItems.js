@@ -1,11 +1,11 @@
-import e from "../form/Checkbox.js";
-import { t } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
-import { Fragment as n, createCommentVNode as r, createElementBlock as i, createTextVNode as a, createVNode as o, normalizeClass as s, normalizeStyle as c, onBeforeUnmount as l, onMounted as u, openBlock as d, ref as f, renderList as p, renderSlot as m, toDisplayString as h } from "vue";
+import { Fragment as e, createCommentVNode as t, createElementBlock as n, createTextVNode as r, createVNode as i, normalizeClass as a, normalizeStyle as o, onBeforeUnmount as s, onMounted as c, openBlock as l, ref as u, renderList as d, renderSlot as f, toDisplayString as p } from "vue";
+import m from "../form/Checkbox.js";
+import { t as h } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import '../../TableItems.css';// src/ui/table/TableItems.vue
 var g = { class: "table-items" }, _ = ["onMousedown", "onMouseenter"], v = {
 	key: 1,
 	class: "table-actions"
-}, y = /*#__PURE__*/ t({
+}, y = /*#__PURE__*/ h({
 	__name: "TableItems",
 	props: {
 		columns: {
@@ -30,8 +30,8 @@ var g = { class: "table-items" }, _ = ["onMousedown", "onMouseenter"], v = {
 		}
 	},
 	emits: ["update:selected"],
-	setup(t, { emit: y }) {
-		let b = t, x = y, S = f(!1), C = f(!1), w = f(!1), T = f(null), E = (e, t) => typeof e.format == "function" ? e.format(t[e.key], t) : t[e.key], D = (e) => {
+	setup(h, { emit: y }) {
+		let b = h, x = y, S = u(!1), C = u(!1), w = u(!1), T = u(null), E = (e, t) => typeof e.format == "function" ? e.format(t[e.key], t) : t[e.key], D = (e) => {
 			S.value = !0, w.value = !1, T.value = e, C.value = !b.selected.includes(e.id);
 		}, O = (e) => {
 			if (!S.value) return;
@@ -45,38 +45,38 @@ var g = { class: "table-items" }, _ = ["onMousedown", "onMouseenter"], v = {
 		}, j = (e) => {
 			w.value && (e.preventDefault(), e.stopPropagation());
 		};
-		return u(() => {
+		return c(() => {
 			window.addEventListener("mouseup", k);
-		}), l(() => {
+		}), s(() => {
 			window.removeEventListener("mouseup", k);
-		}), (l, u) => (d(), i("div", g, [(d(!0), i(n, null, p(t.items, (f, g) => (d(), i("div", {
+		}), (s, c) => (l(), n("div", g, [(l(!0), n(e, null, d(h.items, (u, g) => (l(), n("div", {
 			key: g,
-			class: s(["table-item", { "table-item__selected": t.selected.includes(f.id) }])
+			class: a(["table-item", { "table-item__selected": h.selected.includes(u.id) }])
 		}, [
-			t.bulk ? (d(), i("div", {
+			h.bulk ? (l(), n("div", {
 				key: 0,
 				class: "table-bulk",
-				onMousedown: (e) => D(f),
-				onMouseenter: (e) => A(f),
+				onMousedown: (e) => D(u),
+				onMouseenter: (e) => A(u),
 				onClick: j
-			}, [o(e, {
-				"model-value": t.selected,
-				value: f.id,
-				"onUpdate:modelValue": u[0] ||= (e) => x("update:selected", e)
-			}, null, 8, ["model-value", "value"])], 40, _)) : r("", !0),
-			(d(!0), i(n, null, p(t.columns, (e) => (d(), i("div", {
+			}, [i(m, {
+				"model-value": h.selected,
+				value: u.id,
+				"onUpdate:modelValue": c[0] ||= (e) => x("update:selected", e)
+			}, null, 8, ["model-value", "value"])], 40, _)) : t("", !0),
+			(l(!0), n(e, null, d(h.columns, (e) => (l(), n("div", {
 				key: e.key,
-				class: s({ "table-row__grow": e.grow }),
-				style: c({
+				class: a({ "table-row__grow": e.grow }),
+				style: o({
 					width: e.width + "px",
 					minWidth: e.width + "px",
 					maxWidth: e.width + "px"
 				})
-			}, [m(l.$slots, `cell-${e.key}`, {
-				item: f,
-				value: f[e.key]
-			}, () => [a(h(E(e, f)), 1)], !0)], 6))), 128)),
-			t.actions ? (d(), i("div", v, [m(l.$slots, "actions", { item: f }, void 0, !0)])) : r("", !0)
+			}, [f(s.$slots, `cell-${e.key}`, {
+				item: u,
+				value: u[e.key]
+			}, () => [r(p(E(e, u)), 1)], !0)], 6))), 128)),
+			h.actions ? (l(), n("div", v, [f(s.$slots, "actions", { item: u }, void 0, !0)])) : t("", !0)
 		], 2))), 128))]));
 	}
 }, [["__scopeId", "data-v-e95c6e48"]]);

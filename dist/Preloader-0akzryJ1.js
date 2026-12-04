@@ -1,7 +1,7 @@
-import { t as e } from "./_plugin-vue_export-helper-Djzt4Yr7.js";
-import { Teleport as t, Transition as n, createBlock as r, createCommentVNode as i, createElementBlock as a, createElementVNode as o, createVNode as s, onMounted as c, openBlock as l, reactive as u, toDisplayString as d, unref as f, withCtx as p } from "vue";
+import { Teleport as e, Transition as t, createBlock as n, createCommentVNode as r, createElementBlock as i, createElementVNode as a, createVNode as o, onMounted as s, openBlock as c, reactive as l, toDisplayString as u, unref as d, withCtx as f } from "vue";
+import { t as p } from "./_plugin-vue_export-helper-Djzt4Yr7.js";
 import './Preloader.css';// src/ui/preloader/index.js
-var m = u({
+var m = l({
 	show: !1,
 	label: "Загрузка интерфейса"
 }), h = !1, g = null, _ = {
@@ -22,22 +22,22 @@ var m = u({
 	class: "preloader",
 	role: "status",
 	"aria-live": "polite"
-}, y = /*#__PURE__*/ e({
+}, y = /*#__PURE__*/ p({
 	__name: "Preloader",
-	setup(e) {
-		return c(() => {
+	setup(l) {
+		return s(() => {
 			document.getElementById("preloader")?.remove();
-		}), (e, c) => (l(), r(t, { to: "body" }, [s(n, { name: "preloader" }, {
-			default: p(() => [f(m).show ? (l(), a("div", v, [c[0] ||= o("div", { class: "preloader__spinner" }, null, -1), s(n, {
+		}), (s, l) => (c(), n(e, { to: "body" }, [o(t, { name: "preloader" }, {
+			default: f(() => [d(m).show ? (c(), i("div", v, [l[0] ||= a("div", { class: "preloader__spinner" }, null, -1), o(t, {
 				name: "preloader-label",
 				mode: "out-in"
 			}, {
-				default: p(() => [(l(), a("span", {
-					key: f(m).label,
+				default: f(() => [(c(), i("span", {
+					key: d(m).label,
 					class: "preloader__label"
-				}, d(f(m).label), 1))]),
+				}, u(d(m).label), 1))]),
 				_: 1
-			})])) : i("", !0)]),
+			})])) : r("", !0)]),
 			_: 1
 		})]));
 	}

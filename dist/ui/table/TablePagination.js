@@ -1,9 +1,9 @@
-import e from "../form/Input.js";
-import t from "../btn/Btn.js";
-import { t as n } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
-import { createBlock as r, createCommentVNode as i, createElementBlock as a, createElementVNode as o, createTextVNode as s, createVNode as c, openBlock as l, renderSlot as u, toDisplayString as d, withCtx as f, withKeys as p } from "vue";
+import { createBlock as e, createCommentVNode as t, createElementBlock as n, createElementVNode as r, createTextVNode as i, createVNode as a, openBlock as o, renderSlot as s, toDisplayString as c, withCtx as l, withKeys as u } from "vue";
+import d from "../form/Input.js";
+import f from "../btn/Btn.js";
+import { t as p } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import '../../TablePagination.css';// src/ui/table/TablePagination.vue
-var m = { class: "table-pagination" }, h = /*#__PURE__*/ n({
+var m = { class: "table-pagination" }, h = /*#__PURE__*/ p({
 	__name: "TablePagination",
 	props: {
 		pagination: {
@@ -15,21 +15,21 @@ var m = { class: "table-pagination" }, h = /*#__PURE__*/ n({
 			default: null
 		}
 	},
-	setup(n) {
-		let h = n, g = (e) => `${window.location.pathname.replace(/\/page\/\d+\/?$/, "").replace(/\/+$/, "")}/page/${e}`, _ = () => {
+	setup(p) {
+		let h = p, g = (e) => `${window.location.pathname.replace(/\/page\/\d+\/?$/, "").replace(/\/+$/, "")}/page/${e}`, _ = () => {
 			let e = Number(h.pagination.page);
 			(!e || e < 1) && (e = 1), e > h.pagination.last && (e = h.pagination.last), h.pagination.page !== e && (h.pagination.page = e), h.navigate?.(g(e));
 		}, v = (e) => {
 			e.target.select();
 		};
-		return (h, y) => (l(), a("div", m, [
-			n.pagination.prev ? (l(), r(t, {
+		return (h, y) => (o(), n("div", m, [
+			p.pagination.prev ? (o(), e(f, {
 				key: 0,
 				size: "small",
 				variant: "gray",
-				to: g(n.pagination.prev)
+				to: g(p.pagination.prev)
 			}, {
-				default: f(() => [u(h.$slots, "iconPaginationPrev", {}, () => [y[1] ||= o("svg", {
+				default: l(() => [s(h.$slots, "iconPaginationPrev", {}, () => [y[1] ||= r("svg", {
 					xmlns: "http://www.w3.org/2000/svg",
 					width: "18",
 					height: "18",
@@ -41,31 +41,31 @@ var m = { class: "table-pagination" }, h = /*#__PURE__*/ n({
 					"stroke-linejoin": "round",
 					class: "table-pagination-icon"
 				}, [
-					o("path", { d: "M5 12l14 0" }),
-					o("path", { d: "M5 12l4 4" }),
-					o("path", { d: "M5 12l4 -4" })
+					r("path", { d: "M5 12l14 0" }),
+					r("path", { d: "M5 12l4 4" }),
+					r("path", { d: "M5 12l4 -4" })
 				], -1)], !0)]),
 				_: 3
-			}, 8, ["to"])) : i("", !0),
-			y[3] ||= s(" Страница ", -1),
-			c(e, {
+			}, 8, ["to"])) : t("", !0),
+			y[3] ||= i(" Страница ", -1),
+			a(d, {
 				type: "number",
-				modelValue: n.pagination.page,
-				"onUpdate:modelValue": y[0] ||= (e) => n.pagination.page = e,
+				modelValue: p.pagination.page,
+				"onUpdate:modelValue": y[0] ||= (e) => p.pagination.page = e,
 				min: "1",
-				max: n.pagination.last,
+				max: p.pagination.last,
 				onFocus: v,
-				onKeydown: p(_, ["enter"])
+				onKeydown: u(_, ["enter"])
 			}, null, 8, ["modelValue", "max"]),
-			y[4] ||= s(" из ", -1),
-			o("strong", null, d(n.pagination.last), 1),
-			n.pagination.next ? (l(), r(t, {
+			y[4] ||= i(" из ", -1),
+			r("strong", null, c(p.pagination.last), 1),
+			p.pagination.next ? (o(), e(f, {
 				key: 1,
 				size: "small",
 				variant: "gray",
-				to: g(n.pagination.next)
+				to: g(p.pagination.next)
 			}, {
-				default: f(() => [u(h.$slots, "iconPaginationNext", {}, () => [y[2] ||= o("svg", {
+				default: l(() => [s(h.$slots, "iconPaginationNext", {}, () => [y[2] ||= r("svg", {
 					xmlns: "http://www.w3.org/2000/svg",
 					width: "18",
 					height: "18",
@@ -77,12 +77,12 @@ var m = { class: "table-pagination" }, h = /*#__PURE__*/ n({
 					"stroke-linejoin": "round",
 					class: "table-pagination-icon"
 				}, [
-					o("path", { d: "M5 12l14 0" }),
-					o("path", { d: "M15 16l4 -4" }),
-					o("path", { d: "M15 8l4 4" })
+					r("path", { d: "M5 12l14 0" }),
+					r("path", { d: "M15 16l4 -4" }),
+					r("path", { d: "M15 8l4 4" })
 				], -1)], !0)]),
 				_: 3
-			}, 8, ["to"])) : i("", !0)
+			}, 8, ["to"])) : t("", !0)
 		]));
 	}
 }, [["__scopeId", "data-v-f46c7a09"]]);

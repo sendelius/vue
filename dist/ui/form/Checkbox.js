@@ -1,5 +1,5 @@
-import { t as e } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
-import { computed as t, createCommentVNode as n, createElementBlock as r, createElementVNode as i, normalizeClass as a, openBlock as o, ref as s, renderSlot as c, toDisplayString as l, unref as u, useSlots as d, vModelCheckbox as f, withDirectives as p, withModifiers as m } from "vue";
+import { computed as e, createCommentVNode as t, createElementBlock as n, createElementVNode as r, normalizeClass as i, openBlock as a, ref as o, renderSlot as s, toDisplayString as c, unref as l, useSlots as u, vModelCheckbox as d, withDirectives as f, withModifiers as p } from "vue";
+import { t as m } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import '../../Checkbox.css';// src/ui/form/Checkbox.vue
 var h = [
 	"value",
@@ -8,7 +8,7 @@ var h = [
 ], g = { key: 0 }, _ = { key: 1 }, v = {
 	key: 0,
 	class: "error"
-}, y = /*#__PURE__*/ e({
+}, y = /*#__PURE__*/ m({
 	__name: "Checkbox",
 	props: {
 		modelValue: {
@@ -37,8 +37,8 @@ var h = [
 		}
 	},
 	emits: ["update:modelValue"],
-	setup(e, { emit: y }) {
-		let b = d(), x = e, S = y, C = s(null), w = `checkbox-${Math.random().toString(16).slice(2)}`, T = s(""), E = t(() => [{ "checkbox-error": x.error || T.value }]), D = t({
+	setup(m, { emit: y }) {
+		let b = u(), x = m, S = y, C = o(null), w = `checkbox-${Math.random().toString(16).slice(2)}`, T = o(""), E = e(() => [{ "checkbox-error": x.error || T.value }]), D = e({
 			get: () => x.modelValue,
 			set: (e) => {
 				S("update:modelValue", e), T.value = "";
@@ -46,23 +46,23 @@ var h = [
 		}), O = () => {
 			T.value = C.value?.validationMessage ?? "";
 		};
-		return (t, s) => (o(), r("div", { class: a(["checkbox", E.value]) }, [
-			c(t.$slots, "before", {}, void 0, !0),
-			p(i("input", {
+		return (e, o) => (a(), n("div", { class: i(["checkbox", E.value]) }, [
+			s(e.$slots, "before", {}, void 0, !0),
+			f(r("input", {
 				ref_key: "input",
 				ref: C,
 				id: w,
 				type: "checkbox",
-				"onUpdate:modelValue": s[0] ||= (e) => D.value = e,
-				value: e.value,
-				required: e.required,
-				disabled: e.disabled,
-				onInvalid: m(O, ["prevent"]),
+				"onUpdate:modelValue": o[0] ||= (e) => D.value = e,
+				value: m.value,
+				required: m.required,
+				disabled: m.disabled,
+				onInvalid: p(O, ["prevent"]),
 				onInput: O
-			}, null, 40, h), [[f, D.value]]),
-			i("label", { for: w }, [e.label ? (o(), r("span", g, l(e.label), 1)) : u(b).label ? (o(), r("span", _, [c(t.$slots, "label", {}, void 0, !0)])) : n("", !0)]),
-			e.error || T.value ? (o(), r("div", v, l(e.error || T.value), 1)) : n("", !0),
-			c(t.$slots, "after", {}, void 0, !0)
+			}, null, 40, h), [[d, D.value]]),
+			r("label", { for: w }, [m.label ? (a(), n("span", g, c(m.label), 1)) : l(b).label ? (a(), n("span", _, [s(e.$slots, "label", {}, void 0, !0)])) : t("", !0)]),
+			m.error || T.value ? (a(), n("div", v, c(m.error || T.value), 1)) : t("", !0),
+			s(e.$slots, "after", {}, void 0, !0)
 		], 2));
 	}
 }, [["__scopeId", "data-v-cb874cba"]]);

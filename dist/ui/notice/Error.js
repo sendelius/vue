@@ -1,6 +1,6 @@
-import e from "../btn/Btn.js";
-import { t } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
-import { createCommentVNode as n, createElementBlock as r, createElementVNode as i, createTextVNode as a, createVNode as o, onBeforeUnmount as s, onMounted as c, openBlock as l, renderSlot as u, toDisplayString as d, unref as f, useSlots as p, withCtx as m } from "vue";
+import { createCommentVNode as e, createElementBlock as t, createElementVNode as n, createTextVNode as r, createVNode as i, onBeforeUnmount as a, onMounted as o, openBlock as s, renderSlot as c, toDisplayString as l, unref as u, useSlots as d, withCtx as f } from "vue";
+import p from "../btn/Btn.js";
+import { t as m } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import '../../Error.css';// src/ui/notice/Error.vue
 var h = { class: "error" }, g = { class: "error-item" }, _ = { class: "error-icon" }, v = { class: "error-text" }, y = {
 	key: 0,
@@ -14,7 +14,7 @@ var h = { class: "error" }, g = { class: "error-item" }, _ = { class: "error-ico
 }, w = {
 	key: 0,
 	class: "error-actions"
-}, T = /*#__PURE__*/ t({
+}, T = /*#__PURE__*/ m({
 	__name: "Error",
 	props: {
 		title: {
@@ -45,15 +45,15 @@ var h = { class: "error" }, g = { class: "error-item" }, _ = { class: "error-ico
 		}
 	},
 	emits: ["confirm", "cancel"],
-	setup(t, { emit: T }) {
-		let E = p(), D = t, O = T, k = (e) => {
+	setup(m, { emit: T }) {
+		let E = d(), D = m, O = T, k = (e) => {
 			e.key === "Enter" && (e.preventDefault(), e.stopPropagation(), e.stopImmediatePropagation(), O("confirm"));
 		};
-		return c(() => {
+		return o(() => {
 			D.cancelAction && document.addEventListener("keydown", k);
-		}), s(() => {
+		}), a(() => {
 			D.cancelAction && document.removeEventListener("keydown", k);
-		}), (s, c) => (l(), r("div", h, [i("div", g, [i("div", _, [u(s.$slots, "icon", {}, () => [c[1] ||= i("svg", {
+		}), (a, o) => (s(), t("div", h, [n("div", g, [n("div", _, [c(a.$slots, "icon", {}, () => [o[1] ||= n("svg", {
 			xmlns: "http://www.w3.org/2000/svg",
 			width: "24",
 			height: "24",
@@ -65,20 +65,20 @@ var h = { class: "error" }, g = { class: "error-item" }, _ = { class: "error-ico
 			"stroke-linejoin": "round",
 			class: "icon icon-error icon-stroke"
 		}, [
-			i("path", { d: "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" }),
-			i("path", { d: "M12 9v4" }),
-			i("path", { d: "M12 16v.01" })
-		], -1)], !0)]), i("div", v, [t.title ? (l(), r("div", y, [a(d(t.title), 1), t.content ? (l(), r("span", b, ":")) : n("", !0)])) : f(E).title ? (l(), r("div", x, [u(s.$slots, "title", {}, void 0, !0)])) : n("", !0), t.content ? (l(), r("div", {
+			n("path", { d: "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" }),
+			n("path", { d: "M12 9v4" }),
+			n("path", { d: "M12 16v.01" })
+		], -1)], !0)]), n("div", v, [m.title ? (s(), t("div", y, [r(l(m.title), 1), m.content ? (s(), t("span", b, ":")) : e("", !0)])) : u(E).title ? (s(), t("div", x, [c(a.$slots, "title", {}, void 0, !0)])) : e("", !0), m.content ? (s(), t("div", {
 			key: 2,
 			class: "error-content",
-			innerHTML: t.content
-		}, null, 8, S)) : f(E).content ? (l(), r("div", C, [u(s.$slots, "content", {}, void 0, !0)])) : n("", !0)])]), t.cancelAction ? (l(), r("div", w, [o(e, {
-			variant: t.cancelVariant,
-			onClick: c[0] ||= (e) => O("cancel")
+			innerHTML: m.content
+		}, null, 8, S)) : u(E).content ? (s(), t("div", C, [c(a.$slots, "content", {}, void 0, !0)])) : e("", !0)])]), m.cancelAction ? (s(), t("div", w, [i(p, {
+			variant: m.cancelVariant,
+			onClick: o[0] ||= (e) => O("cancel")
 		}, {
-			default: m(() => [a(d(t.cancelText), 1)]),
+			default: f(() => [r(l(m.cancelText), 1)]),
 			_: 1
-		}, 8, ["variant"])])) : n("", !0)]));
+		}, 8, ["variant"])])) : e("", !0)]));
 	}
 }, [["__scopeId", "data-v-4de78ea0"]]);
 export { T as default };
