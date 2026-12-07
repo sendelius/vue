@@ -1,6 +1,6 @@
 import { defineStore as e } from "pinia";
-import { t } from "./requests-CiQnJtEb.js";
-import { n } from "./config-n9AKgFpR.js";
+import { t } from "../requests-CiQnJtEb.js";
+import { n } from "../config-n9AKgFpR.js";
 // src/auth/auth.js
 var { get: r, post: i, remove: a } = t("auth"), o = e("auth", {
 	state: () => ({

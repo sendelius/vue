@@ -1,7 +1,7 @@
 import { ref as e } from "vue";
 import { defineStore as t } from "pinia";
-import { t as n } from "./requests-CiQnJtEb.js";
-import { n as r } from "./config-n9AKgFpR.js";
+import { t as n } from "../requests-CiQnJtEb.js";
+import { n as r } from "../config-n9AKgFpR.js";
 // src/captcha/captcha.js
 var { get: i, post: a } = n("auth");
 async function o() {
