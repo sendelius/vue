@@ -1,15 +1,24 @@
-import { createElementBlock as e, createElementVNode as t, createSlots as n, createVNode as r, guardReactiveProps as i, nextTick as a, normalizeProps as o, normalizeStyle as s, onBeforeUnmount as c, onMounted as l, openBlock as u, ref as d, renderList as f, renderSlot as p, toDisplayString as m, watch as h, withCtx as g } from "vue";
-import _ from "./TableFooter.js";
-import v from "./TableHeader.js";
-import y from "./TableItems.js";
-import { t as b } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
+import { Fragment as e, createBlock as t, createElementBlock as n, createElementVNode as r, createSlots as i, createVNode as a, guardReactiveProps as o, nextTick as s, normalizeProps as c, normalizeStyle as l, onBeforeUnmount as u, onMounted as d, openBlock as f, ref as p, renderList as m, renderSlot as h, toDisplayString as g, watch as _, withCtx as v } from "vue";
+import y from "./TableFilters.js";
+import b from "./TableFiltersQuick.js";
+import x from "./TableFooter.js";
+import S from "./TableHeader.js";
+import C from "./TableItems.js";
+import { t as w } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import '../../Table.css';// src/ui/table/Table.vue
-var x = {
+var T = {
 	key: 1,
 	class: "table-empty"
-}, S = /*#__PURE__*/ b({
+}, E = {
+	key: 1,
+	class: "table-empty"
+}, D = /*#__PURE__*/ w({
 	__name: "Table",
 	props: {
+		tableId: {
+			type: String,
+			required: !0
+		},
 		columns: {
 			type: Array,
 			required: !0
@@ -17,6 +26,10 @@ var x = {
 		items: {
 			type: Array,
 			required: !0
+		},
+		allCount: {
+			type: Number,
+			default: 0
 		},
 		pagination: {
 			type: Object,
@@ -53,63 +66,94 @@ var x = {
 		actionsWidth: {
 			type: [Number, String],
 			default: 100
+		},
+		filters: {
+			type: Object,
+			default: () => ({})
+		},
+		filtersConfig: {
+			type: Array,
+			default: () => []
 		}
 	},
-	emits: ["update:sort"],
-	setup(b, { emit: S }) {
-		let C = b, w = S, T = d(null), E = d(null), D = d(null), O = d(null), k = d([]), A = () => {
-			if (!T.value) return;
-			let e = T.value.scrollLeft;
-			D.value?.syncScroll(e), O.value?.syncScroll(e);
-		}, j = (e) => {
-			T.value && (T.value.scrollLeft = e);
-		}, M = (e) => {
-			w("update:sort", e);
-		}, N = async () => {
-			await a(), T.value && (T.value.removeEventListener("scroll", A), T.value.addEventListener("scroll", A));
+	emits: ["update:sort", "update:filters"],
+	setup(w, { emit: D }) {
+		let O = w, k = D, A = p(null), j = p(null), M = p(null), N = p(null), P = p([]), F = (e) => {
+			k("update:filters", e);
+		}, I = () => {
+			if (!A.value) return;
+			let e = A.value.scrollLeft;
+			M.value?.syncScroll(e), N.value?.syncScroll(e);
+		}, L = (e) => {
+			A.value && (A.value.scrollLeft = e);
+		}, R = (e) => {
+			k("update:sort", e);
+		}, z = async () => {
+			await s(), A.value && (A.value.removeEventListener("scroll", I), A.value.addEventListener("scroll", I));
 		};
-		return h(() => C.items.length, async () => {
-			C.items.length ? await N() : k.value = [];
-		}), h(() => [
-			C.sort?.key,
-			C.sort?.type,
-			C.pagination?.page
+		return _(() => O.items.length, async () => {
+			O.items.length ? await z() : P.value = [];
+		}), _(() => [
+			O.sort?.key,
+			O.sort?.type,
+			O.pagination?.page
 		], () => {
-			k.value = [];
-		}), l(async () => {
-			await N();
-		}), c(() => {
-			T.value?.removeEventListener("scroll", A);
-		}), (a, c) => b.items.length ? (u(), e("div", {
+			P.value = [];
+		}), d(async () => {
+			await z();
+		}), u(() => {
+			A.value?.removeEventListener("scroll", I);
+		}), (s, u) => (f(), n(e, null, [a(b, {
+			"table-id": w.tableId,
+			filters: w.filters,
+			"filters-config": w.filtersConfig,
+			"onUpdate:filters": F
+		}, null, 8, [
+			"table-id",
+			"filters",
+			"filters-config"
+		]), w.allCount ? (f(), n("div", {
 			key: 0,
 			ref_key: "tableWrap",
-			ref: T,
+			ref: A,
 			class: "table-wrap",
-			style: s({
-				"--table-bulk-width": `${b.bulkWidth}px`,
-				"--table-actions-width": `${b.actionsWidth}px`
+			style: l({
+				"--table-bulk-width": `${w.bulkWidth}px`,
+				"--table-actions-width": `${w.actionsWidth}px`
 			})
-		}, [t("div", {
+		}, [r("div", {
 			ref_key: "table",
-			ref: E,
+			ref: j,
 			class: "table"
 		}, [
-			r(v, {
+			a(y, {
+				columns: w.columns,
+				bulk: w.bulk,
+				actions: w.actions,
+				filters: w.filters,
+				"onUpdate:filters": F
+			}, null, 8, [
+				"columns",
+				"bulk",
+				"actions",
+				"filters"
+			]),
+			a(S, {
 				ref_key: "header",
-				ref: D,
-				columns: b.columns,
-				items: b.items,
-				bulk: b.bulk,
-				actions: b.actions,
-				"table-wrap": T.value,
-				table: E.value,
-				sort: b.sort,
-				"onUpdate:sort": M,
-				selected: k.value,
-				"onUpdate:selected": c[0] ||= (e) => k.value = e
+				ref: M,
+				columns: w.columns,
+				items: w.items,
+				bulk: w.bulk,
+				actions: w.actions,
+				"table-wrap": A.value,
+				table: j.value,
+				sort: w.sort,
+				"onUpdate:sort": R,
+				selected: P.value,
+				"onUpdate:selected": u[0] ||= (e) => P.value = e
 			}, {
-				iconHeaderSortDesc: g(() => [p(a.$slots, "iconHeaderSortDesc", {}, void 0, !0)]),
-				iconHeaderSortAsc: g(() => [p(a.$slots, "iconHeaderSortAsc", {}, void 0, !0)]),
+				iconHeaderSortDesc: v(() => [h(s.$slots, "iconHeaderSortDesc", {}, void 0, !0)]),
+				iconHeaderSortAsc: v(() => [h(s.$slots, "iconHeaderSortAsc", {}, void 0, !0)]),
 				_: 3
 			}, 8, [
 				"columns",
@@ -121,45 +165,46 @@ var x = {
 				"sort",
 				"selected"
 			]),
-			r(y, {
-				columns: b.columns,
-				items: b.items,
-				bulk: b.bulk,
-				actions: b.actions,
-				selected: k.value,
-				"onUpdate:selected": c[1] ||= (e) => k.value = e
-			}, n({
-				actions: g((e) => [p(a.$slots, "actions", o(i(e)), void 0, !0)]),
+			w.items.length ? (f(), t(C, {
+				key: 0,
+				columns: w.columns,
+				items: w.items,
+				bulk: w.bulk,
+				actions: w.actions,
+				selected: P.value,
+				"onUpdate:selected": u[1] ||= (e) => P.value = e
+			}, i({
+				actions: v((e) => [h(s.$slots, "actions", c(o(e)), void 0, !0)]),
 				_: 2
-			}, [f(b.columns, (e) => ({
+			}, [m(w.columns, (e) => ({
 				name: `cell-${e.key}`,
-				fn: g((t) => [p(a.$slots, `cell-${e.key}`, o(i(t)), void 0, !0)])
+				fn: v((t) => [h(s.$slots, `cell-${e.key}`, c(o(t)), void 0, !0)])
 			}))]), 1032, [
 				"columns",
 				"items",
 				"bulk",
 				"actions",
 				"selected"
-			]),
-			r(_, {
+			])) : (f(), n("div", T, g(w.textEmpty), 1)),
+			a(x, {
 				ref_key: "footer",
-				ref: O,
-				columns: b.columns,
-				items: b.items,
-				pagination: b.pagination,
-				bulk: b.bulk,
-				actions: b.actions,
-				"bulk-actions": b.bulkActions,
-				"table-wrap": T.value,
-				table: E.value,
-				navigate: b.navigate,
-				selected: k.value,
-				"onUpdate:selected": c[2] ||= (e) => k.value = e,
-				"onUpdate:scrollLeft": j
+				ref: N,
+				columns: w.columns,
+				items: w.items,
+				pagination: w.pagination,
+				bulk: w.bulk,
+				actions: w.actions,
+				"bulk-actions": w.bulkActions,
+				"table-wrap": A.value,
+				table: j.value,
+				navigate: w.navigate,
+				selected: P.value,
+				"onUpdate:selected": u[2] ||= (e) => P.value = e,
+				"onUpdate:scrollLeft": L
 			}, {
-				iconPaginationPrev: g(() => [p(a.$slots, "iconPaginationPrev", {}, void 0, !0)]),
-				iconPaginationNext: g(() => [p(a.$slots, "iconPaginationNext", {}, void 0, !0)]),
-				iconFooterActions: g(() => [p(a.$slots, "iconFooterActions", {}, void 0, !0)]),
+				iconPaginationPrev: v(() => [h(s.$slots, "iconPaginationPrev", {}, void 0, !0)]),
+				iconPaginationNext: v(() => [h(s.$slots, "iconPaginationNext", {}, void 0, !0)]),
+				iconFooterActions: v(() => [h(s.$slots, "iconFooterActions", {}, void 0, !0)]),
 				_: 3
 			}, 8, [
 				"columns",
@@ -173,7 +218,7 @@ var x = {
 				"navigate",
 				"selected"
 			])
-		], 512)], 4)) : (u(), e("div", x, m(b.textEmpty), 1));
+		], 512)], 4)) : (f(), n("div", E, g(w.textEmpty), 1))], 64));
 	}
-}, [["__scopeId", "data-v-f7eed0ab"]]);
-export { S as default };
+}, [["__scopeId", "data-v-103674d0"]]);
+export { D as default };

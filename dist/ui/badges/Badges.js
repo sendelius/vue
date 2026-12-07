@@ -13,5 +13,5 @@ var s = { class: "badges" }, c = /*#__PURE__*/ o({
 			class: n(["badge", `badge--${e.color || "secondary"}`])
 		}, a(e.label), 3))), 128))]));
 	}
-}, [["__scopeId", "data-v-2b611fd3"]]);
+}, [["__scopeId", "data-v-0353cd83"]]);
 export { c as default };

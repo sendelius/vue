@@ -22,6 +22,10 @@ declare function __VLS_template(): {
     };
 };
 declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
+    tableId: {
+        type: StringConstructor;
+        required: true;
+    };
     columns: {
         type: ArrayConstructor;
         required: true;
@@ -29,6 +33,10 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     items: {
         type: ArrayConstructor;
         required: true;
+    };
+    allCount: {
+        type: NumberConstructor;
+        default: number;
     };
     pagination: {
         type: ObjectConstructor;
@@ -65,10 +73,23 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     actionsWidth: {
         type: (StringConstructor | NumberConstructor)[];
         default: number;
+    };
+    filters: {
+        type: ObjectConstructor;
+        default: () => {};
+    };
+    filtersConfig: {
+        type: ArrayConstructor;
+        default: () => any[];
     };
 }>, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
+    "update:filters": (...args: any[]) => void;
     "update:sort": (...args: any[]) => void;
 }, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
+    tableId: {
+        type: StringConstructor;
+        required: true;
+    };
     columns: {
         type: ArrayConstructor;
         required: true;
@@ -76,6 +97,10 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     items: {
         type: ArrayConstructor;
         required: true;
+    };
+    allCount: {
+        type: NumberConstructor;
+        default: number;
     };
     pagination: {
         type: ObjectConstructor;
@@ -113,15 +138,27 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: (StringConstructor | NumberConstructor)[];
         default: number;
     };
+    filters: {
+        type: ObjectConstructor;
+        default: () => {};
+    };
+    filtersConfig: {
+        type: ArrayConstructor;
+        default: () => any[];
+    };
 }>> & Readonly<{
+    "onUpdate:filters"?: (...args: any[]) => any;
     "onUpdate:sort"?: (...args: any[]) => any;
 }>, {
     actions: boolean;
     sort: Record<string, any>;
+    filters: Record<string, any>;
+    bulk: boolean;
+    filtersConfig: unknown[];
     pagination: Record<string, any>;
     navigate: Function;
-    bulk: boolean;
     bulkActions: unknown[];
+    allCount: number;
     textEmpty: string;
     bulkWidth: string | number;
     actionsWidth: string | number;

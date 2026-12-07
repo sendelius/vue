@@ -70,5 +70,5 @@ var h = { class: "warning" }, g = { class: "warning-item" }, _ = { class: "warni
 			_: 1
 		}, 8, ["variant"])])) : e("", !0)]));
 	}
-}, [["__scopeId", "data-v-0771a879"]]);
+}, [["__scopeId", "data-v-e5ce82a9"]]);
 export { x as default };

@@ -1,0 +1,64 @@
+// src/database/database.js
+function e(e, t) {
+	return String(e ?? "").toLocaleLowerCase().includes(String(t).toLocaleLowerCase());
+}
+function t(e, t) {
+	if (!e) return !1;
+	let n = String(e).slice(0, 10);
+	return !(t.from && n < t.from || t.to && n > t.to);
+}
+function n(n, r, i) {
+	return n.filter((n) => {
+		for (let [a, o] of Object.entries(r)) {
+			if (o === "" || o == null) continue;
+			let r = i[a];
+			if (!r) continue;
+			let s = n[r.field || a];
+			switch (r.type) {
+				case "text":
+					if (!e(s, o)) return !1;
+					break;
+				case "select":
+					if (String(s ?? "") !== String(o)) return !1;
+					break;
+				case "date-range":
+					if (!t(s, o)) return !1;
+					break;
+				case "number-range": {
+					let e = Number(s);
+					if (o.from !== "" && e < Number(o.from) || o.to !== "" && e > Number(o.to)) return !1;
+					break;
+				}
+				case "boolean": if (!!s != !!o) return !1;
+			}
+		}
+		return !0;
+	});
+}
+function r(e, t) {
+	let n = t.sort.key || "", r = t.sort.type || "asc";
+	if (!t.allowed.includes(n)) throw Error("Недопустимое поле сортировки");
+	return e.sort((e, t) => {
+		let i = e[n], a = t[n];
+		if (i == null) return 1;
+		if (a == null) return -1;
+		let o = String(i).localeCompare(String(a), void 0, { numeric: !0 });
+		return r === "desc" ? -o : o;
+	});
+}
+function i(e, t, n, r) {
+	let i = e.length, a = Math.ceil(i / n), o = Math.min(Math.max(1, t), Math.max(1, a)), s = (o - 1) * n;
+	return {
+		items: e.slice(s, s + n),
+		allCount: r,
+		pagination: {
+			total: i,
+			per_page: n,
+			page: o,
+			last: a,
+			prev: o > 1 ? o - 1 : null,
+			next: o < a ? o + 1 : null
+		}
+	};
+}
+export { n as applyFilters, r as applySort, i as pagination };

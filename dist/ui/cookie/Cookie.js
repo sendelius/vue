@@ -9,14 +9,14 @@ var f = {
 	__name: "Cookie",
 	setup(d) {
 		let p = s(!1), m = () => {
-			localStorage.setItem("cookieAccepted", "1"), p.value = !1;
+			localStorage.setItem("snd-cookie-accepted", "1"), p.value = !1;
 		};
 		return a(() => {
-			p.value = localStorage.getItem("cookieAccepted") !== "1";
+			p.value = localStorage.getItem("snd-cookie-accepted") !== "1";
 		}), (a, s) => p.value ? (o(), t("div", f, [n("div", null, [c(a.$slots, "default", {}, void 0, !0)]), i(u, { onClick: m }, {
 			default: l(() => [...s[0] ||= [r("Согласен", -1)]]),
 			_: 1
 		})])) : e("", !0);
 	}
-}, [["__scopeId", "data-v-b1a25326"]]);
+}, [["__scopeId", "data-v-3f6955aa"]]);
 export { p as default };

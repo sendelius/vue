@@ -100,9 +100,9 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     "onUpdate:selected"?: (...args: any[]) => any;
 }>, {
     actions: boolean;
+    bulk: boolean;
     pagination: Record<string, any>;
     navigate: Function;
-    bulk: boolean;
     bulkActions: unknown[];
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
 

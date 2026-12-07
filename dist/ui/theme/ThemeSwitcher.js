@@ -16,7 +16,7 @@ var s = { class: "theme-switcher" }, c = ["aria-pressed"], l = ["width", "height
 	setup(o) {
 		let f = a("light"), p = (e) => {
 			document.body.classList.add("switchTheme"), setTimeout(() => {
-				f.value = e, document.documentElement.setAttribute("data-theme", e), localStorage.setItem("theme", e), setTimeout(() => {
+				f.value = e, document.documentElement.setAttribute("data-theme", e), localStorage.setItem("snd-theme", e), setTimeout(() => {
 					document.body.classList.remove("switchTheme");
 				}, 300);
 			}, 50);
@@ -50,7 +50,7 @@ var s = { class: "theme-switcher" }, c = ["aria-pressed"], l = ["width", "height
 			viewBox: "0 0 24 24",
 			fill: "currentColor",
 			class: "icon icon-sun"
-		}, [...a[3] ||= [n("<path d=\"M12 19a1 1 0 0 1 .993 .883l.007 .117v1a1 1 0 0 1 -1.993 .117l-.007 -.117v-1a1 1 0 0 1 1 -1z\" data-v-d1bbfc9a></path><path d=\"M18.313 16.91l.094 .083l.7 .7a1 1 0 0 1 -1.32 1.497l-.094 -.083l-.7 -.7a1 1 0 0 1 1.218 -1.567l.102 .07z\" data-v-d1bbfc9a></path><path d=\"M7.007 16.993a1 1 0 0 1 .083 1.32l-.083 .094l-.7 .7a1 1 0 0 1 -1.497 -1.32l.083 -.094l.7 -.7a1 1 0 0 1 1.414 0z\" data-v-d1bbfc9a></path><path d=\"M4 11a1 1 0 0 1 .117 1.993l-.117 .007h-1a1 1 0 0 1 -.117 -1.993l.117 -.007h1z\" data-v-d1bbfc9a></path><path d=\"M21 11a1 1 0 0 1 .117 1.993l-.117 .007h-1a1 1 0 0 1 -.117 -1.993l.117 -.007h1z\" data-v-d1bbfc9a></path><path d=\"M6.213 4.81l.094 .083l.7 .7a1 1 0 0 1 -1.32 1.497l-.094 -.083l-.7 -.7a1 1 0 0 1 1.217 -1.567l.102 .07z\" data-v-d1bbfc9a></path><path d=\"M19.107 4.893a1 1 0 0 1 .083 1.32l-.083 .094l-.7 .7a1 1 0 0 1 -1.497 -1.32l.083 -.094l.7 -.7a1 1 0 0 1 1.414 0z\" data-v-d1bbfc9a></path><path d=\"M12 2a1 1 0 0 1 .993 .883l.007 .117v1a1 1 0 0 1 -1.993 .117l-.007 -.117v-1a1 1 0 0 1 1 -1z\" data-v-d1bbfc9a></path><path d=\"M12 7a5 5 0 1 1 -4.995 5.217l-.005 -.217l.005 -.217a5 5 0 0 1 4.995 -4.783z\" data-v-d1bbfc9a></path>", 9)]], 8, d))], 8, u)]));
+		}, [...a[3] ||= [n("<path d=\"M12 19a1 1 0 0 1 .993 .883l.007 .117v1a1 1 0 0 1 -1.993 .117l-.007 -.117v-1a1 1 0 0 1 1 -1z\" data-v-19d85b1a></path><path d=\"M18.313 16.91l.094 .083l.7 .7a1 1 0 0 1 -1.32 1.497l-.094 -.083l-.7 -.7a1 1 0 0 1 1.218 -1.567l.102 .07z\" data-v-19d85b1a></path><path d=\"M7.007 16.993a1 1 0 0 1 .083 1.32l-.083 .094l-.7 .7a1 1 0 0 1 -1.497 -1.32l.083 -.094l.7 -.7a1 1 0 0 1 1.414 0z\" data-v-19d85b1a></path><path d=\"M4 11a1 1 0 0 1 .117 1.993l-.117 .007h-1a1 1 0 0 1 -.117 -1.993l.117 -.007h1z\" data-v-19d85b1a></path><path d=\"M21 11a1 1 0 0 1 .117 1.993l-.117 .007h-1a1 1 0 0 1 -.117 -1.993l.117 -.007h1z\" data-v-19d85b1a></path><path d=\"M6.213 4.81l.094 .083l.7 .7a1 1 0 0 1 -1.32 1.497l-.094 -.083l-.7 -.7a1 1 0 0 1 1.217 -1.567l.102 .07z\" data-v-19d85b1a></path><path d=\"M19.107 4.893a1 1 0 0 1 .083 1.32l-.083 .094l-.7 .7a1 1 0 0 1 -1.497 -1.32l.083 -.094l.7 -.7a1 1 0 0 1 1.414 0z\" data-v-19d85b1a></path><path d=\"M12 2a1 1 0 0 1 .993 .883l.007 .117v1a1 1 0 0 1 -1.993 .117l-.007 -.117v-1a1 1 0 0 1 1 -1z\" data-v-19d85b1a></path><path d=\"M12 7a5 5 0 1 1 -4.995 5.217l-.005 -.217l.005 -.217a5 5 0 0 1 4.995 -4.783z\" data-v-19d85b1a></path>", 9)]], 8, d))], 8, u)]));
 	}
-}, [["__scopeId", "data-v-d1bbfc9a"]]);
+}, [["__scopeId", "data-v-19d85b1a"]]);
 export { f as default };

@@ -66,5 +66,5 @@ var h = { class: "success" }, g = { class: "success-item" }, _ = { class: "succe
 			_: 1
 		}, 8, ["variant"])])) : e("", !0)]));
 	}
-}, [["__scopeId", "data-v-869366f9"]]);
+}, [["__scopeId", "data-v-0245bb39"]]);
 export { x as default };

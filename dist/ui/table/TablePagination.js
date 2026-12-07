@@ -86,5 +86,5 @@ var m = { class: "table-pagination" }, h = /*#__PURE__*/ p({
 			}, 8, ["to"])) : t("", !0)
 		]));
 	}
-}, [["__scopeId", "data-v-f4fec2ef"]]);
+}, [["__scopeId", "data-v-e7018674"]]);
 export { h as default };
