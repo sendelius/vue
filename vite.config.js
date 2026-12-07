@@ -47,7 +47,7 @@ function getModuleEntry(name) {
 }
 
 const entries = Object.fromEntries([
-    ...modules.map(name => [name, getModuleEntry(name)]),
+    ...modules.map(name => [`${name}/index`, getModuleEntry(name)]),
     ['style', resolve(src, 'style/index.scss')],
     ...getComponents(ui)
 ])
