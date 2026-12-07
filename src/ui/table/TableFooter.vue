@@ -34,9 +34,9 @@ const bulkOptions = computed(() => [
   ...props.bulkActions,
 ])
 const pageRange = computed(() => {
-  const {total, page, per_page, last} = props.pagination
+  const { total, page, per_page, last } = props.pagination
   if (!total || !last || !per_page) {
-    return {from: 0, to: 0}
+    return { from: 0, to: 0 }
   }
   const currentPage = Math.min(
       Math.max(Math.trunc(Number(page) || 1), 1),
@@ -237,7 +237,7 @@ onBeforeUnmount(() => {
     justify-content: flex-end;
     color: var(--snd-text-secondary);
     gap: 20px;
-    strong{
+    strong {
       color: var(--snd-text-primary);
     }
   }

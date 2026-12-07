@@ -104,7 +104,7 @@ defineExpose({
       transition: background-color 9999s ease-in-out 0s;
     }
   }
-  &.input-error {
+  &-error {
     input {
       border-color: var(--snd-input-error);
       &:focus {
@@ -112,7 +112,7 @@ defineExpose({
       }
     }
   }
-  &.input-label {
+  &-label {
     input {
       &:focus ~ .label,
       &:not(:placeholder-shown) ~ .label {

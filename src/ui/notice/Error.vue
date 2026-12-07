@@ -71,7 +71,7 @@ onBeforeUnmount(() => {
 
 <style scoped lang="scss">
 .error {
-  .error-item {
+  &-item {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -94,7 +94,7 @@ onBeforeUnmount(() => {
       }
     }
   }
-  .error-actions {
+  &-actions {
     display: flex;
     justify-content: flex-end;
     gap: 10px;

@@ -78,7 +78,7 @@ const focusInput = (event) => {
   align-items: center;
   gap: 6px;
   color: var(--snd-text-secondary);
-  strong{
+  strong {
     color: var(--snd-text-primary);
   }
   :deep(input) {

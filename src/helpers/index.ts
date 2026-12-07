@@ -8,4 +8,4 @@ export {
 
 export {
     isEmpty
-} from './objects'
+} from './objects.js'

@@ -19,7 +19,7 @@ const setTheme = (value) => {
   setTimeout(() => {
     theme.value = value
     document.documentElement.setAttribute('data-theme', value)
-    localStorage.setItem('theme', value)
+    localStorage.setItem('snd-theme', value)
     setTimeout(() => {
       document.body.classList.remove('switchTheme')
     }, 300)

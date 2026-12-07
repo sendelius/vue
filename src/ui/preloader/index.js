@@ -21,7 +21,7 @@ const preloader = {
             this.hide()
         } else {
             loadHandler = () => this.hide()
-            window.addEventListener('load', loadHandler, {once: true})
+            window.addEventListener('load', loadHandler, { once: true })
         }
     },
     show(label = 'Загрузка интерфейса') {

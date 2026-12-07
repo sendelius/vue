@@ -94,7 +94,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped lang="scss">
-.table-items{
+.table-items {
   border-top: 4px solid var(--snd-table-border-main);
   border-bottom: 4px solid var(--snd-table-border-main);
   border-radius: 10px;
@@ -132,7 +132,7 @@ onBeforeUnmount(() => {
       z-index: 2;
       background: var(--snd-block);
       flex-shrink: 0;
-      *{
+      * {
         visibility: hidden;
       }
     }
@@ -196,28 +196,28 @@ onBeforeUnmount(() => {
     .table-actions {
       box-shadow: -4px 0 4px 0 var(--snd-shadow-primary);
       background: var(--snd-table-items-hover);
-      *{
+      * {
         visibility: visible;
       }
     }
-    .table-bulk{
+    .table-bulk {
       box-shadow: 4px 0 4px 0 var(--snd-shadow-primary);
       background: var(--snd-table-items-hover);
-      *{
+      * {
         visibility: visible;
       }
     }
   }
-  &.table-item__selected{
+  &.table-item__selected {
     background: var(--snd-table-items-hover);
     .table-actions {
       box-shadow: -4px 0 4px 0 var(--snd-shadow-primary);
       background: var(--snd-table-items-hover);
     }
-    .table-bulk{
+    .table-bulk {
       box-shadow: 4px 0 4px 0 var(--snd-shadow-primary);
       background: var(--snd-table-items-hover);
-      *{
+      * {
         visibility: visible;
       }
     }

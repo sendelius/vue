@@ -1,6 +1,5 @@
 <script setup>
 import {nextTick, onBeforeUnmount, onMounted, ref, watch} from "vue"
-
 import Input from "./Input.vue"
 import Progress from "../progress/Progress.vue"
 
@@ -264,59 +263,59 @@ defineExpose({
     right: 10px;
     z-index: 3;
   }
-}
-.autocomplete-dropdown {
-  position: fixed;
-  z-index: 50;
-  text-align: left;
-  border-radius: 8px;
-  background: var(--snd-input);
-  font-size: 0.9231rem;
-  box-shadow: 0 8px 24px var(--snd-shadow-secondary);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 2px;
-  & > div {
-    padding: 3px 5px;
+  &-dropdown {
+    position: fixed;
+    z-index: 50;
+    text-align: left;
+    border-radius: 8px;
+    background: var(--snd-input);
+    font-size: 0.9231rem;
+    box-shadow: 0 8px 24px var(--snd-shadow-secondary);
     display: flex;
     flex-direction: column;
-    line-height: 1.1538rem;
-    font-weight: 600;
-    color: var(--snd-text-primary);
-    :deep(small) {
-      font-size: 0.8461rem;
-      font-weight: normal;
-      color: var(--autocomplete-small-color);
-    }
-    &.active,
-    &:hover {
-      background: var(--snd-accent-primary);
-      color: var(--snd-text-white);
-      border-radius: 5px;
-      cursor: pointer;
+    gap: 2px;
+    padding: 2px;
+    & > div {
+      padding: 3px 5px;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1538rem;
+      font-weight: 600;
+      color: var(--snd-text-primary);
       :deep(small) {
-        color: var(--autocomplete-small-hover-color);
+        font-size: 0.8461rem;
+        font-weight: normal;
+        color: var(--autocomplete-small-color);
       }
-    }
-    &.autocomplete-empty {
-      font-weight: normal;
       &.active,
       &:hover {
-        background: none;
-        border-radius: 0;
-        cursor: default;
-        color: var(--snd-text-primary);
+        background: var(--snd-accent-primary);
+        color: var(--snd-text-white);
+        border-radius: 5px;
+        cursor: pointer;
+        :deep(small) {
+          color: var(--autocomplete-small-hover-color);
+        }
+      }
+      &.autocomplete-empty {
+        font-weight: normal;
+        &.active,
+        &:hover {
+          background: none;
+          border-radius: 0;
+          cursor: default;
+          color: var(--snd-text-primary);
+        }
       }
     }
-  }
-  &.autocomplete-dropdown__bottom {
-    padding: 20px 2px 7px 2px;
-    margin-top: -14px;
-  }
-  &.autocomplete-dropdown__top {
-    padding: 7px 2px 30px 2px;
-    margin-bottom: -14px;
+    &__bottom {
+      padding: 20px 2px 7px 2px;
+      margin-top: -14px;
+    }
+    &__top {
+      padding: 7px 2px 30px 2px;
+      margin-bottom: -14px;
+    }
   }
 }
 </style>

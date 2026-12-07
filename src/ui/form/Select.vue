@@ -87,7 +87,7 @@ defineExpose({
       opacity: 0.5;
     }
   }
-  &.select-error {
+  &-error {
     select {
       border-color: var(--snd-input-error);
       &:focus {
@@ -95,7 +95,7 @@ defineExpose({
       }
     }
   }
-  &.select-label {
+  &-label {
     .label {
       pointer-events: none;
       align-items: center;

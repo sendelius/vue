@@ -64,7 +64,7 @@ onBeforeUnmount(() => {
 
 <style scoped lang="scss">
 .warning {
-  .warning-item {
+  &-item {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -82,7 +82,7 @@ onBeforeUnmount(() => {
       line-height: 1.3846rem;
     }
   }
-  .warning-actions {
+  &-actions {
     display: flex;
     justify-content: flex-end;
     gap: 10px;

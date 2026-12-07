@@ -1,0 +1,45 @@
+body.isLoading {
+  overflow: hidden;
+}
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: var(--snd-main-bg);
+}
+body.isLoaded #preloader {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .3s ease, visibility .3s ease;
+}
+#preloader .preloader__spinner {
+  width: 42px;
+  height: 42px;
+  border: 3px solid var(--snd-main-bg);
+  border-top-color: #2568c2;
+  border-radius: 50%;
+  animation: preloader-spin .7s linear infinite;
+}
+#preloader .preloader__label {
+  font-size: 15px;
+  font-weight: 500;
+}
+@keyframes preloader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #preloader .preloader__spinner {
+    animation-duration: 2s;
+  }
+  body.isLoaded #preloader {
+    transition-duration: .01ms;
+  }
+}

@@ -3,11 +3,23 @@ import vue from '@vitejs/plugin-vue'
 import dts from 'vite-plugin-dts'
 import {libInjectCss} from 'vite-plugin-lib-inject-css'
 import {resolve, relative, extname, sep} from 'node:path'
-import {readdirSync} from 'node:fs'
+import {readdirSync, existsSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
-const ui = resolve(root, 'src/ui')
+const src = resolve(root, 'src')
+const ui = resolve(src, 'ui')
+
+const modules = [
+    'api',
+    'auth',
+    'captcha',
+    'config',
+    'database',
+    'helpers',
+    'ui',
+    'vite'
+]
 
 function getComponents(dir) {
     return readdirSync(dir, { withFileTypes: true }).flatMap(item => {
@@ -23,21 +35,33 @@ function getComponents(dir) {
     })
 }
 
+function getModuleEntry(name) {
+    const dir = resolve(src, name)
+    for (const ext of ['.js', '.ts']) {
+        const path = resolve(dir, `index${ext}`)
+        if (existsSync(path)) {
+            return path
+        }
+    }
+    throw new Error(`Module entry not found: src/${name}/index.js`)
+}
+
 const entries = Object.fromEntries([
-    ['index', resolve(root, 'src/index.ts')],
-    ['style', resolve(root, 'src/style/index.scss')],
+    ...modules.map(name => [name, getModuleEntry(name)]),
+    ['style', resolve(src, 'style/index.scss')],
     ...getComponents(ui)
 ])
 
 export default defineConfig({
     base: './',
+
     plugins: [
         vue(),
         libInjectCss(),
         dts({
-            insertTypesEntry: true,
             tsconfigPath: './tsconfig.json',
             vueComponentType: true,
+            copyDtsFiles: true
         })
     ],
     build: {
@@ -46,7 +70,7 @@ export default defineConfig({
         lib: {
             entry: entries,
             formats: ['es'],
-            fileName: (format, name) => `${name}.js`,
+            fileName: (format, name) => `${name}.js`
         },
         rollupOptions: {
             external: [
@@ -54,17 +78,17 @@ export default defineConfig({
                 'pinia',
                 'axios',
                 'maska',
-                'vue-router',
+                'vue-router'
             ],
             output: {
-                assetFileNames: (assetInfo) => {
+                assetFileNames: assetInfo => {
                     const name = assetInfo.names?.[0] || assetInfo.name || ''
                     if (/\.(woff2?|ttf|otf)$/i.test(name)) {
                         return 'fonts/[name]-[hash][extname]'
                     }
                     return '[name][extname]'
-                },
-            },
-        },
+                }
+            }
+        }
     }
 })

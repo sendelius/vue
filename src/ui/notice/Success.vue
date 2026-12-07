@@ -63,7 +63,7 @@ onBeforeUnmount(() => {
 
 <style scoped lang="scss">
 .success {
-  .success-item {
+  &-item {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -81,7 +81,7 @@ onBeforeUnmount(() => {
       line-height: 1.3846rem;
     }
   }
-  .success-actions {
+  &-actions {
     display: flex;
     justify-content: flex-end;
     gap: 10px;

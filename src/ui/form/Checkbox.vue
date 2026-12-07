@@ -105,7 +105,7 @@ const validate = () => {
       opacity: 0.5;
     }
   }
-  &.checkbox-error {
+  &-error {
     input {
       &:not(:disabled):not(:checked) + label::before {
         border-color: var(--snd-input-error);

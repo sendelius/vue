@@ -1,0 +1,9 @@
+:root[data-theme="dark"] {
+  --snd-main-bg: #111424;
+}
+:root[data-theme="light"] {
+  --snd-main-bg: #edf1ff;
+}
+body {
+  background: var(--snd-main-bg);
+}

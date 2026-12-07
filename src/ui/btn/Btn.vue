@@ -65,23 +65,23 @@ const classes = computed(() => [{
     background: var(--snd-accent-primary-hover);
     border-color: var(--snd-accent-primary-hover);
   }
-  &.btn-big {
+  &-big {
     height: 40px;
     min-width: 40px;
   }
-  &.btn-small {
+  &-small {
     padding: 1px 2px;
     height: 26px;
     min-width: 26px;
     border-radius: 6px;
   }
-  &.btn-with-icon {
+  &-with-icon {
     padding: 3px 5px;
     :deep(.icon) {
       margin-right: 8px;
     }
   }
-  &.btn-outline {
+  &-outline {
     color: var(--snd-text-primary);
     border-color: var(--snd-accent-primary);
     background: none;
@@ -94,7 +94,7 @@ const classes = computed(() => [{
       color: var(--snd-accent-primary-hover);
     }
   }
-  &.btn-gray {
+  &-gray {
     color: var(--snd-text-primary);
     border-color: var(--snd-btn-gray);
     background: var(--snd-btn-gray);
@@ -105,7 +105,7 @@ const classes = computed(() => [{
       opacity: 0.8;
     }
   }
-  &.btn-red {
+  &-red {
     color: var(--snd-text-white);
     border-color: var(--snd-btn-red);
     background: var(--snd-btn-red);
@@ -113,7 +113,7 @@ const classes = computed(() => [{
       opacity: 0.8;
     }
   }
-  &.btn-green {
+  &-green {
     color: var(--snd-text-white);
     border-color: var(--snd-btn-green);
     background: var(--snd-btn-green);

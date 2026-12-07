@@ -1,17 +1,16 @@
 <script setup>
 import {ref, onMounted} from 'vue'
-
 import Btn from "../btn/Btn.vue"
 
 const visible = ref(false)
 
 const accept = () => {
-  localStorage.setItem('cookieAccepted', '1')
+  localStorage.setItem('snd-cookie-accepted', '1')
   visible.value = false
 }
 
 onMounted(() => {
-  visible.value = localStorage.getItem('cookieAccepted') !== '1'
+  visible.value = localStorage.getItem('snd-cookie-accepted') !== '1'
 })
 </script>
 
@@ -40,6 +39,7 @@ onMounted(() => {
   font-size: 0.867rem;
   box-shadow: 0 12px 32px 0 var(--snd-shadow-primary);
   z-index: 100100;
+  gap: 8px;
   :deep(.btn) {
     font-size: 0.867rem;
   }
@@ -48,9 +48,6 @@ onMounted(() => {
     &:hover {
       text-decoration: none;
     }
-  }
-  button {
-    margin-left: 8px;
   }
 }
 </style>

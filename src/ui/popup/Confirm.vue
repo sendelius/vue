@@ -40,7 +40,7 @@ onBeforeUnmount(() => {
 
 <style scoped lang="scss">
 .confirm {
-  .confirm-actions {
+  &-actions {
     display: flex;
     justify-content: flex-end;
     gap: 10px;

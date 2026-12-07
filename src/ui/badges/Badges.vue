@@ -1,9 +1,6 @@
 <script setup>
 defineProps({
-  items: {
-    type: Array,
-    default: () => [],
-  },
+  items: { type: Array, default: () => [] },
 })
 </script>
 

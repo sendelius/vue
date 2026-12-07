@@ -137,13 +137,13 @@ const onOverlayClick = () => {
     border-radius: 10px;
     box-shadow: 0 10px 40px var(--snd-popup-shadow);
     padding: 20px;
-    .popup-title {
+    &-title {
       color: var(--snd-text-primary);
       margin-bottom: 10px;
       font-size: 1.3846rem;
       font-weight: 600;
     }
-    .popup-close {
+    &-close {
       position: absolute;
       right: 5px;
       top: 5px;

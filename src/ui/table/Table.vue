@@ -1,13 +1,17 @@
 <script setup>
 import {nextTick, onBeforeUnmount, onMounted, ref, watch} from 'vue'
 
+import TableFilters from "./TableFilters.vue"
+import TableFiltersQuick from "./TableFiltersQuick.vue"
 import TableFooter from "./TableFooter.vue"
 import TableHeader from "./TableHeader.vue"
 import TableItems from "./TableItems.vue"
 
 const props = defineProps({
+  tableId: { type: String, required: true },
   columns: { type: Array, required: true },
   items: { type: Array, required: true },
+  allCount: { type: Number, default: 0 },
   pagination: { type: Object, default: {} },
   bulk: { type: Boolean, default: false },
   actions: { type: Boolean, default: false },
@@ -17,9 +21,11 @@ const props = defineProps({
   navigate: { type: Function, default: null },
   bulkWidth: { type: [Number, String], default: 30 },
   actionsWidth: { type: [Number, String], default: 100 },
+  filters: { type: Object, default: () => ({}) },
+  filtersConfig: { type: Array, default: () => [] },
 })
 
-const emit = defineEmits(['update:sort'])
+const emit = defineEmits(['update:sort', 'update:filters'])
 
 /** @type {import('vue').Ref<HTMLElement|null>} */
 const tableWrap = ref(null)
@@ -31,6 +37,10 @@ const header = ref(null)
 const footer = ref(null)
 
 const selected = ref([])
+
+const updateFilters = (value) => {
+  emit('update:filters', value)
+}
 
 const syncScroll = () => {
   if (!tableWrap.value) return
@@ -77,8 +87,21 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div v-if="items.length" ref="tableWrap" class="table-wrap" :style="{ '--table-bulk-width': `${bulkWidth}px`, '--table-actions-width': `${actionsWidth}px` }">
+  <TableFiltersQuick
+      :table-id="tableId"
+      :filters="filters"
+      :filters-config="filtersConfig"
+      @update:filters="updateFilters"
+  />
+  <div v-if="allCount" ref="tableWrap" class="table-wrap" :style="{ '--table-bulk-width': `${bulkWidth}px`, '--table-actions-width': `${actionsWidth}px` }">
     <div ref="table" class="table">
+      <TableFilters
+          :columns="columns"
+          :bulk="bulk"
+          :actions="actions"
+          :filters="filters"
+          @update:filters="updateFilters"
+      />
       <TableHeader
           ref="header"
           :columns="columns"
@@ -98,6 +121,7 @@ onBeforeUnmount(() => {
         </template>
       </TableHeader>
       <TableItems
+          v-if="items.length"
           :columns="columns"
           :items="items"
           :bulk="bulk"
@@ -110,6 +134,7 @@ onBeforeUnmount(() => {
           <slot name="actions" v-bind="slotProps"/>
         </template>
       </TableItems>
+      <div v-else class="table-empty">{{ textEmpty }}</div>
       <TableFooter
           ref="footer"
           :columns="columns"
