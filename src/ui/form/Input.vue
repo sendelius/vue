@@ -10,6 +10,7 @@ const props = defineProps({
   error: { type: String, default: '' },
   autocompleteOff: { type: Boolean, default: false },
   hideError: { type: Boolean, default: false },
+  placeholder: { type: String, default: ' ' },
 })
 
 const emit = defineEmits(['update:modelValue', 'focus', 'blur'])
@@ -50,7 +51,7 @@ defineExpose({
         ref="input"
         :type="type"
         v-model="model"
-        placeholder=" "
+        :placeholder="placeholder"
         :required="required"
         :disabled="disabled"
         @invalid.prevent="validate"

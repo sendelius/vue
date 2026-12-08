@@ -104,6 +104,7 @@ onBeforeUnmount(() => {
       />
       <TableHeader
           ref="header"
+          :table-id="tableId"
           :columns="columns"
           :items="items"
           :bulk="bulk"

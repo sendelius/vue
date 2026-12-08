@@ -3,10 +3,11 @@ function includesText(value, search) {
 }
 
 function matchesDateRange(value, range) {
-    if (!value) return false
+    if (!value || !range) return false
     const date = String(value).slice(0, 10)
-    if (range.from && date < range.from) return false
-    if (range.to && date > range.to) return false
+    const [from, to] = typeof range === 'string' ? range.split(' - ').map(item => item.slice(0, 10)) : [range.from, range.to]
+    if (from && date < from) return false
+    if (to && date > to) return false
     return true
 }
 
@@ -35,12 +36,12 @@ export function applyFilters(items, filters, config) {
                         return false
                     }
                     break
-                case 'date-range':
+                case 'date':
                     if (!matchesDateRange(itemValue, value)) {
                         return false
                     }
                     break
-                case 'number-range': {
+                case 'number': {
                     const number = Number(itemValue)
                     if (value.from !== '' && number < Number(value.from)) {
                         return false

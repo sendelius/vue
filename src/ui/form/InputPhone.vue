@@ -12,6 +12,7 @@ const props = defineProps({
   error: { type: String, default: '' },
   autocompleteOff: { type: Boolean, default: false },
   country: { type: String, default: 'RU' },
+  placeholder: { type: String, default: ' ' },
 })
 const emit = defineEmits(['update:modelValue'])
 
@@ -37,6 +38,7 @@ watch(() => props.country, () => {
       :required="required"
       :disabled="disabled"
       :error="error"
+      :placeholder="placeholder"
       :autocompleteOff="autocompleteOff"
       v-maska="mask"/>
 </template>

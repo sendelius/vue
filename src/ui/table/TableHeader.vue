@@ -4,6 +4,7 @@ import {nextTick, onBeforeUnmount, onMounted, ref} from 'vue'
 import Checkbox from "../form/Checkbox.vue"
 
 const props = defineProps({
+  tableId: { type: String, required: true },
   columns: { type: Array, required: true },
   items: { type: Array, required: true },
   bulk: { type: Boolean, default: false },
@@ -25,8 +26,9 @@ const placeholderStyle = ref({})
 const innerStyle = ref({})
 const actionsStyle = ref({})
 const bulkStyle = ref({})
+const placeholder = ref(null)
 
-const SORT_STORAGE_KEY = 'table-sort'
+const storageKey = `snd-table-sort:${props.tableId}`
 
 const bulkCheckAll = (event) => {
   if (!event.target) return
@@ -41,7 +43,7 @@ const getSortableColumn = (key) => {
 
 const loadSort = () => {
   try {
-    const saved = localStorage.getItem(SORT_STORAGE_KEY)
+    const saved = localStorage.getItem(storageKey)
     if (!saved) return
 
     const sort = JSON.parse(saved)
@@ -67,35 +69,30 @@ const sort = (columnKey) => {
     type: props.sort?.key === columnKey && props.sort?.type === 'asc' ? 'desc' : 'asc',
   }
 
-  localStorage.setItem(SORT_STORAGE_KEY, JSON.stringify(sort))
+  localStorage.setItem(storageKey, JSON.stringify(sort))
   emit('update:sort', sort)
 }
 
 const fixed = () => {
-  if (!header.value || !props.tableWrap) return
-
-  const rect = props.tableWrap.getBoundingClientRect()
-  const headerHeight = header.value.offsetHeight
-
-  if (rect.top <= 0) {
+  if (!header.value || !placeholder.value) return
+  const headerTop = isFixed.value ? placeholder.value.getBoundingClientRect().top : header.value.getBoundingClientRect().top
+  if (headerTop <= 0) {
     if (!isFixed.value) {
       isFixed.value = true
       placeholderStyle.value = {
-        height: `${headerHeight}px`,
+        height: `${header.value.offsetHeight}px`,
         display: 'block',
       }
     }
   } else {
-    isFixed.value = false
-    style.value = {}
-    placeholderStyle.value = {
-      display: 'none',
+    if (isFixed.value) {
+      isFixed.value = false
+      style.value = {}
+      placeholderStyle.value = { display: 'none' }
+      innerStyle.value = { transform: 'none' }
+      actionsStyle.value = {}
+      bulkStyle.value = {}
     }
-    innerStyle.value = {
-      transform: 'none',
-    }
-    actionsStyle.value = {}
-    bulkStyle.value = {}
   }
 }
 
@@ -237,7 +234,7 @@ onBeforeUnmount(() => {
       <div v-if="actions" class="table-actions" :style="actionsStyle"></div>
     </div>
   </div>
-  <div class="table-header-placeholder" :style="placeholderStyle"/>
+  <div ref="placeholder" class="table-header-placeholder" :style="placeholderStyle"/>
 </template>
 
 <style scoped lang="scss">

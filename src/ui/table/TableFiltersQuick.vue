@@ -1,6 +1,6 @@
 <script setup>
 import {computed, onMounted, ref, watch} from 'vue'
-import {isEmpty} from "../../helpers/index.ts";
+import {isEmpty} from "../../helpers/index.ts"
 import Btn from "../btn/Btn.vue"
 
 const props = defineProps({
@@ -15,20 +15,14 @@ const quickFilters = ref([])
 const quickFilterName = ref('')
 const isSaving = ref(false)
 
-const storageKey = computed(() => {
-  return props.tableId ? `snd-table-filters:${props.tableId}` : null
-})
+const storageKey = `snd-table-filters:${props.tableId}`
 const canSave = computed(() => {
-  return !!storageKey.value && !isEmpty(props.filters)
+  return !isEmpty(props.filters)
 })
 
 const loadQuickFilters = () => {
-  if (!storageKey.value) {
-    quickFilters.value = []
-    return
-  }
   try {
-    const saved = localStorage.getItem(storageKey.value)
+    const saved = localStorage.getItem(storageKey)
     const parsed = saved ? JSON.parse(saved) : []
     quickFilters.value = Array.isArray(parsed) ? parsed : []
   } catch {
@@ -37,9 +31,8 @@ const loadQuickFilters = () => {
 }
 
 const persistQuickFilters = () => {
-  if (!storageKey.value) return
   try {
-    localStorage.setItem(storageKey.value, JSON.stringify(quickFilters.value))
+    localStorage.setItem(storageKey, JSON.stringify(quickFilters.value))
   } catch {
     // Ошибка хранения не должна ломать работу таблицы
   }
@@ -73,63 +66,62 @@ const deleteQuickFilter = (id) => {
   persistQuickFilters()
 }
 
-watch(storageKey, loadQuickFilters)
-
 onMounted(loadQuickFilters)
 </script>
 
 <template>
-  <div class="table-filters">
-    <div v-if="quickFilters.length || canSave" class="table-filters-quick">
+  <div v-if="quickFilters.length || canSave" class="table-filters">
+    <Btn variant="gray"
+         v-for="filter in quickFilters"
+         :key="filter.id"
+         @click="applyQuickFilter(filter)">
+      {{ filter.title }}
+      <span v-if="canSave" class="table-filter-delete" title="Удалить подборку" @click.stop="deleteQuickFilter(filter.id)">×</span>
+    </Btn>
+    <template v-if="canSave">
       <Btn size="small"
-           variant="gray"
-           v-for="filter in quickFilters"
-           :key="filter.id"
-           class="table-filter-quick"
-           @click="applyQuickFilter(filter)">
-        {{ filter.title }}
-        <span v-if="canSave" class="table-filter-delete" title="Удалить подборку" @click.stop="deleteQuickFilter(filter.id)">×</span>
+           v-if="!isSaving"
+           class="table-filter-add"
+           @click="isSaving = true">
+        Сохранить подборку
       </Btn>
-      <template v-if="canSave">
-        <Btn size="small"
-             v-if="!isSaving"
-             class="table-filter-add"
-             @click="isSaving = true">
-          Сохранить подборку
-        </Btn>
-        <form v-else class="table-filter-save" @submit.prevent="saveQuickFilter">
-          <input
-              v-model="quickFilterName"
-              type="text"
-              placeholder="Название подборки"
-              autofocus
-          >
+      <form v-else class="table-filter-save" @submit.prevent="saveQuickFilter">
+        <input
+            v-model="quickFilterName"
+            type="text"
+            placeholder="Название подборки"
+            autofocus
+        >
 
-          <button
-              type="submit"
-              :disabled="!quickFilterName.trim()"
-          >
-            Сохранить
-          </button>
+        <button
+            type="submit"
+            :disabled="!quickFilterName.trim()"
+        >
+          Сохранить
+        </button>
 
-          <button
-              type="button"
-              @click="isSaving = false"
-          >
-            Отмена
-          </button>
-        </form>
-      </template>
-    </div>
+        <button
+            type="button"
+            @click="isSaving = false"
+        >
+          Отмена
+        </button>
+      </form>
+    </template>
   </div>
 </template>
 
 <style scoped lang="scss">
 .table-filters {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-bottom: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 10px;
+  :deep(.btn){
+    font-weight: normal;
+  }
+
 
   &-toolbar {
     display: flex;
@@ -171,7 +163,6 @@ onMounted(loadQuickFilters)
     background: var(--snd-background);
     box-shadow: var(--snd-shadow);
   }
-
   &-reset,
   .table-filter-add {
     height: 40px;
@@ -180,13 +171,6 @@ onMounted(loadQuickFilters)
     background: transparent;
     color: var(--snd-accent);
     cursor: pointer;
-  }
-
-  &-quick {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
   }
 }
 
@@ -210,34 +194,17 @@ onMounted(loadQuickFilters)
     color: inherit;
   }
 }
-
-.table-filter-quick {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 32px;
-  padding: 0 10px;
-  border: 1px solid var(--snd-border-color);
-  border-radius: 6px;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-}
-
 .table-filter-delete {
   font-size: 18px;
   opacity: 0.6;
-
   &:hover {
     opacity: 1;
   }
 }
-
 .table-filter-save {
   display: flex;
   align-items: center;
   gap: 6px;
-
   input {
     width: 180px;
     height: 34px;

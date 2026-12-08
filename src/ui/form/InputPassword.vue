@@ -10,6 +10,7 @@ const props = defineProps({
   disabled: { type: Boolean, default: false },
   error: { type: String, default: '' },
   autocompleteOff: { type: Boolean, default: false },
+  placeholder: { type: String, default: ' ' },
 })
 const emit = defineEmits(['update:modelValue'])
 const show = ref(false)
@@ -28,6 +29,7 @@ const model = computed({
       :required="required"
       :disabled="disabled"
       :error="error"
+      :placeholder="placeholder"
       :autocompleteOff="autocompleteOff">
     <template #after>
       <div class="input-password-control">

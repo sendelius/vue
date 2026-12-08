@@ -13,3 +13,7 @@ export function declension(number, one, few, many) {
     }
     return `${number} ${word}`
 }
+
+export function ucfirst(value) {
+    return value.charAt(0).toUpperCase() + value.slice(1)
+}

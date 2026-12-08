@@ -13,7 +13,9 @@ const props = defineProps({
   disabled: { type: Boolean, default: false },
   error: { type: String, default: '' },
   timePicker: { type: Boolean, default: false },
+  range: { type: Boolean, default: false },
   classMenu: { type: String, default: '' },
+  placeholder: { type: String, default: ' ' },
 })
 
 const emit = defineEmits(['update:modelValue', 'focus', 'blur'])
@@ -31,21 +33,33 @@ const textEmpty = ref(false)
 const textChanged = ref(false)
 const theme = ref('light')
 
-const toLocalISOString = (date) => {
+const toLocalISOString = date => {
   const offset = date.getTimezoneOffset()
   const local = new Date(date.getTime() - offset * 60000)
 
   return local.toISOString().slice(0, 19)
 }
 
+const parseDate = value => {
+  if (!value) return null
+  return new Date(value)
+}
+
 const model = computed({
   get: () => {
     if (!props.modelValue) return null
-    return new Date(props.modelValue)
+    if (props.range) {
+      return props.modelValue.split(' - ').map(parseDate)
+    }
+    return parseDate(props.modelValue)
   },
   set: value => {
     textEmpty.value = false
-    emit("update:modelValue", value ? toLocalISOString(value) : '')
+    if (props.range) {
+      emit('update:modelValue', Array.isArray(value) && value.length === 2 && value.every(Boolean) ? value.map(toLocalISOString).join(' - ') : '')
+      return
+    }
+    emit('update:modelValue', value ? toLocalISOString(value) : '')
   }
 })
 
@@ -106,6 +120,7 @@ onMounted(() => {
     <VueDatePicker
         ref="input"
         v-model="model"
+        :placeholder="placeholder"
         :required="required"
         :disabled="disabled"
         :formats="{ input: (timePicker) ? 'dd.MM.yyyy HH:mm' : 'dd.MM.yyyy' }"
@@ -113,6 +128,7 @@ onMounted(() => {
         :ui="{ menu: classMenu }"
         :locale="ru"
         :teleport="true"
+        :range="range"
         text-input
         :dark="theme==='dark'"
         @update:model-value="handleModelUpdate"
@@ -120,7 +136,6 @@ onMounted(() => {
         @focus="emit('focus', $event)"
         @blur="handleBlur">
       <template #action-buttons>
-        <Btn size="small" variant="gray" @click="closeMenu()">Отмена</Btn>
         <Btn size="small" @click="selectDate()">Выбрать</Btn>
       </template>
     </VueDatePicker>

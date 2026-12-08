@@ -10,7 +10,6 @@ const props = defineProps({
   hover: { type: String, default: '', validator: value => ['', 'blue', 'red', 'green'].includes(value) },
   progressLabel: { type: String, default: '' },
   progressShow: { type: Boolean, default: false },
-  withIcon: { type: Boolean, default: false },
 })
 
 const classes = computed(() => [{
@@ -24,7 +23,6 @@ const classes = computed(() => [{
   'btn-hover-red': props.hover === 'red',
   'btn-hover-green': props.hover === 'green',
   'btn-progress': props.progressLabel,
-  'btn-with-icon': props.withIcon,
 }])
 </script>
 
@@ -58,6 +56,7 @@ const classes = computed(() => [{
   cursor: pointer;
   height: 30px;
   min-width: 30px;
+  gap: 8px;
   :deep(.progress) {
     --snd-progress: var(--snd-btn-color);
   }
@@ -74,12 +73,6 @@ const classes = computed(() => [{
     height: 26px;
     min-width: 26px;
     border-radius: 6px;
-  }
-  &-with-icon {
-    padding: 3px 5px;
-    :deep(.icon) {
-      margin-right: 8px;
-    }
   }
   &-outline {
     color: var(--snd-text-primary);
@@ -102,6 +95,9 @@ const classes = computed(() => [{
       --snd-progress: var(--snd-accent-primary);
     }
     &:hover {
+      color: var(--snd-text-primary);
+      border-color: var(--snd-btn-gray);
+      background: var(--snd-btn-gray);
       opacity: 0.8;
     }
   }

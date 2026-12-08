@@ -29,3 +29,5 @@ export {default as SndPreloader} from './preloader/Preloader.vue'
 export {default as preloader} from './preloader'
 // badges
 export {default as SndBadges} from './badges/Badges.vue'
+// tabs
+export {default as SndTabs} from './tabs/Tabs.vue'

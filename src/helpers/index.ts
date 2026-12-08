@@ -1,6 +1,7 @@
 export {
-    declension
-} from './declension.js'
+    declension,
+    ucfirst
+} from './strings.js'
 
 export {
     setTitle
