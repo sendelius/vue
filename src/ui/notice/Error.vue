@@ -79,13 +79,13 @@ onBeforeUnmount(() => {
     padding: 10px;
     border-left: 3px solid var(--snd-notice-red);
     border-radius: 8px;
-    .success-icon svg {
-      color: var(--snd-notice-green);
+    .error-icon svg {
+      color: var(--snd-notice-red);
     }
     .error-text {
       color: var(--snd-text-primary);
-      font-size: 1.0769rem;
-      line-height: 1.3846rem;
+      font-size: 0.933rem;
+      line-height: 1.1846rem;
       .error-title {
         font-weight: 600;
       }

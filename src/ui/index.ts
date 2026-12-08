@@ -15,6 +15,7 @@ export {default as SndSelect} from './form/Select.vue'
 export {default as SndWarning} from './notice/Warning.vue'
 export {default as SndError} from './notice/Error.vue'
 export {default as SndSuccess} from './notice/Success.vue'
+export {default as SndNotice} from './notice/Notice.vue'
 // popup
 export {default as SndPopup} from './popup/Popup.vue'
 export {usePopup} from './popup/usePopup'

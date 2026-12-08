@@ -76,10 +76,10 @@ onBeforeUnmount(() => {
       color: var(--snd-notice-red);
     }
     .warning-text {
-      color: var(--snd-text-white);
+      color: var(--snd-text-primary);
+      font-size: 0.933rem;
       font-weight: 600;
-      font-size: 1.0769rem;
-      line-height: 1.3846rem;
+      line-height: 1.1846rem;
     }
   }
   &-actions {
