@@ -9690,9 +9690,17 @@ var Nc = {
 			type: Boolean,
 			default: !1
 		},
+		range: {
+			type: Boolean,
+			default: !1
+		},
 		classMenu: {
 			type: String,
 			default: ""
+		},
+		placeholder: {
+			type: String,
+			default: " "
 		}
 	},
 	emits: [
@@ -9709,21 +9717,19 @@ var Nc = {
 		}]), f = A(!1), p = A(!1), m = A("light"), h = (e) => {
 			let t = e.getTimezoneOffset();
 			return (/* @__PURE__ */ new Date(e.getTime() - t * 6e4)).toISOString().slice(0, 19);
-		}, g = r({
-			get: () => i.modelValue ? new Date(i.modelValue) : null,
+		}, g = (e) => e ? new Date(e) : null, _ = r({
+			get: () => i.modelValue ? i.range ? i.modelValue.split(" - ").map(g) : g(i.modelValue) : null,
 			set: (e) => {
-				f.value = !1, s("update:modelValue", e ? h(e) : "");
+				f.value = !1, i.range ? s("update:modelValue", Array.isArray(e) && e.length === 2 && e.every(Boolean) ? e.map(h).join(" - ") : "") : s("update:modelValue", e ? h(e) : "");
 			}
-		}), _ = () => {
+		}), v = () => {
 			c.value?.selectDate();
-		}, v = () => {
-			c.value?.closeMenu();
 		}, b = (e) => {
 			p.value = !0, f.value = !e.text?.trim();
 		}, x = (e) => {
 			p.value = !1, f.value = !e;
 		}, S = (e) => {
-			i.required && f.value && (console.log("handleBlur", g.value, /* @__PURE__ */ new Date()), g.value = /* @__PURE__ */ new Date()), s("blur", e);
+			i.required && f.value && (console.log("handleBlur", _.value, /* @__PURE__ */ new Date()), _.value = /* @__PURE__ */ new Date()), s("blur", e);
 		};
 		t({
 			focus: () => c.value?.focus(),
@@ -9731,7 +9737,7 @@ var Nc = {
 		});
 		let w = A(!1);
 		return H(() => i.modelValue, (e) => {
-			f.value = !e, w.value || (w.value = !0, i.required && !e && (g.value = /* @__PURE__ */ new Date()));
+			f.value = !e, w.value || (w.value = !0, i.required && !e && (_.value = /* @__PURE__ */ new Date()));
 		}, { immediate: !0 }), C(() => {
 			let e = document.documentElement.getAttribute("data-theme");
 			(e === "light" || e === "dark") && (m.value = document.documentElement.getAttribute("data-theme") || "light");
@@ -9740,8 +9746,9 @@ var Nc = {
 			u(z(Cc), {
 				ref_key: "input",
 				ref: c,
-				modelValue: g.value,
-				"onUpdate:modelValue": [n[2] ||= (e) => g.value = e, x],
+				modelValue: _.value,
+				"onUpdate:modelValue": [n[1] ||= (e) => _.value = e, x],
+				placeholder: e.placeholder,
 				required: e.required,
 				disabled: e.disabled,
 				formats: { input: e.timePicker ? "dd.MM.yyyy HH:mm" : "dd.MM.yyyy" },
@@ -9749,35 +9756,31 @@ var Nc = {
 				ui: { menu: e.classMenu },
 				locale: z(Pc),
 				teleport: !0,
+				range: e.range,
 				"text-input": "",
 				dark: m.value === "dark",
 				onTextInput: b,
-				onFocus: n[3] ||= (e) => s("focus", e),
+				onFocus: n[2] ||= (e) => s("focus", e),
 				onBlur: S
 			}, {
 				"action-buttons": U(() => [u(ne, {
 					size: "small",
-					variant: "gray",
 					onClick: n[0] ||= (e) => v()
 				}, {
-					default: U(() => [...n[4] ||= [l("Отмена", -1)]]),
-					_: 1
-				}), u(ne, {
-					size: "small",
-					onClick: n[1] ||= (e) => _()
-				}, {
-					default: U(() => [...n[5] ||= [l("Выбрать", -1)]]),
+					default: U(() => [...n[3] ||= [l("Выбрать", -1)]]),
 					_: 1
 				})]),
 				_: 1
 			}, 8, [
 				"modelValue",
+				"placeholder",
 				"required",
 				"disabled",
 				"formats",
 				"time-config",
 				"ui",
 				"locale",
+				"range",
 				"dark"
 			]),
 			e.label ? (E(), o("div", Fc, I(e.label), 1)) : a("", !0),
@@ -9785,5 +9788,5 @@ var Nc = {
 			M(t.$slots, "after", {}, void 0, !0)
 		], 2));
 	}
-}, [["__scopeId", "data-v-46d86d74"]]);
+}, [["__scopeId", "data-v-182a440e"]]);
 export { Lc as t };

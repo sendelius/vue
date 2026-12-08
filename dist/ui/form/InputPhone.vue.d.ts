@@ -27,6 +27,10 @@ declare const component: import('vue').DefineComponent<import('vue').ExtractProp
         type: StringConstructor;
         default: string;
     };
+    placeholder: {
+        type: StringConstructor;
+        default: string;
+    };
 }>, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
     "update:modelValue": (...args: any[]) => void;
 }, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
@@ -58,6 +62,10 @@ declare const component: import('vue').DefineComponent<import('vue').ExtractProp
         type: StringConstructor;
         default: string;
     };
+    placeholder: {
+        type: StringConstructor;
+        default: string;
+    };
 }>> & Readonly<{
     "onUpdate:modelValue"?: (...args: any[]) => any;
 }>, {
@@ -67,6 +75,7 @@ declare const component: import('vue').DefineComponent<import('vue').ExtractProp
     disabled: boolean;
     error: string;
     autocompleteOff: boolean;
+    placeholder: string;
     country: string;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
 

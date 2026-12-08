@@ -7,6 +7,10 @@ declare function __VLS_template(): {
     };
 };
 declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
+    tableId: {
+        type: StringConstructor;
+        required: true;
+    };
     columns: {
         type: ArrayConstructor;
         required: true;
@@ -45,6 +49,10 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     "update:selected": (...args: any[]) => void;
     "update:sort": (...args: any[]) => void;
 }, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
+    tableId: {
+        type: StringConstructor;
+        required: true;
+    };
     columns: {
         type: ArrayConstructor;
         required: true;

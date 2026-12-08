@@ -1,18 +1,16 @@
-import { Fragment as e, createCommentVNode as t, createElementBlock as n, createElementVNode as r, normalizeClass as i, normalizeStyle as a, openBlock as o, renderList as s, toDisplayString as c } from "vue";
-import { t as l } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
+import { Fragment as e, createBlock as t, createCommentVNode as n, createElementBlock as r, createElementVNode as i, normalizeClass as a, normalizeStyle as o, openBlock as s, renderList as c, toDisplayString as l, withCtx as u } from "vue";
+import d from "../form/Select.js";
+import f from "../form/Input.js";
+import { t as p } from "../../InputDate-CcBLSMAM.js";
+import { t as m } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import '../../TableFilters.css';// src/ui/table/TableFilters.vue
-var u = { class: "table-column-filters" }, d = { class: "table-column-filters-inner" }, f = {
+var h = { class: "table-column-filters" }, g = { class: "table-column-filters-inner" }, _ = {
 	key: 0,
 	class: "table-bulk"
-}, p = ["value", "onChange"], m = { value: "" }, h = ["value"], g = [
-	"type",
-	"value",
-	"placeholder",
-	"onInput"
-], _ = {
+}, v = { value: "" }, y = ["value"], b = {
 	key: 1,
 	class: "table-actions"
-}, v = /*#__PURE__*/ l({
+}, x = /*#__PURE__*/ m({
 	__name: "TableFilters",
 	props: {
 		columns: {
@@ -33,39 +31,64 @@ var u = { class: "table-column-filters" }, d = { class: "table-column-filters-in
 		}
 	},
 	emits: ["update:filters"],
-	setup(l, { emit: v }) {
-		let y = l, b = v, x = (e) => e.filter ? typeof e.filter == "object" ? e.filter : { type: "text" } : null, S = (e) => x(e)?.key || e.key, C = (e) => y.filters[S(e)] ?? "", w = (e) => e.width == null ? {} : {
+	setup(m, { emit: x }) {
+		let S = m, C = x, w = (e) => e.filter ? typeof e.filter == "object" ? e.filter : { type: "text" } : null, T = (e) => w(e)?.key || e.key, E = (e) => S.filters[T(e)] ?? "", D = (e) => e.width == null ? {} : {
 			width: `${e.width}px`,
 			minWidth: `${e.width}px`,
 			maxWidth: `${e.width}px`
-		}, T = (e, t) => {
-			b("update:filters", {
-				...y.filters,
-				[S(e)]: t
+		}, O = (e, t) => {
+			C("update:filters", {
+				...S.filters,
+				[T(e)]: t
 			});
 		};
-		return (v, y) => (o(), n("div", u, [r("div", d, [
-			l.bulk ? (o(), n("div", f)) : t("", !0),
-			(o(!0), n(e, null, s(l.columns, (l) => (o(), n("div", {
-				key: l.key,
-				class: i({ "table-row__grow": l.grow }),
-				style: a(w(l))
-			}, [x(l) ? (o(), n(e, { key: 0 }, [x(l).type === "select" ? (o(), n("select", {
+		return (x, S) => (s(), r("div", h, [i("div", g, [
+			m.bulk ? (s(), r("div", _)) : n("", !0),
+			(s(!0), r(e, null, c(m.columns, (m) => (s(), r("div", {
+				key: m.key,
+				class: a({ "table-row__grow": m.grow }),
+				style: o(D(m))
+			}, [w(m) ? (s(), r(e, { key: 0 }, [w(m).type === "select" ? (s(), t(d, {
 				key: 0,
-				value: C(l),
-				onChange: (e) => T(l, e.target.value)
-			}, [r("option", m, c(x(l).placeholder || "Все"), 1), (o(!0), n(e, null, s(x(l).options || [], (e) => (o(), n("option", {
-				key: e.value,
-				value: e.value
-			}, c(e.label), 9, h))), 128))], 40, p)) : (o(), n("input", {
+				"model-value": E(m),
+				placeholder: w(m).placeholder || "фильтр...",
+				"onUpdate:modelValue": (e) => O(m, e)
+			}, {
+				options: u(() => [i("option", v, l(w(m).placeholder || "Все"), 1), (s(!0), r(e, null, c(w(m).options || [], (e) => (s(), r("option", {
+					key: e.value,
+					value: e.value
+				}, l(e.label), 9, y))), 128))]),
+				_: 2
+			}, 1032, [
+				"model-value",
+				"placeholder",
+				"onUpdate:modelValue"
+			])) : w(m).type === "date" ? (s(), t(p, {
 				key: 1,
-				type: x(l).type || "text",
-				value: C(l),
-				placeholder: x(l).placeholder || "Фильтр...",
-				onInput: (e) => T(l, e.target.value)
-			}, null, 40, g))], 64)) : t("", !0)], 6))), 128)),
-			l.actions ? (o(), n("div", _)) : t("", !0)
+				type: w(m).type || "text",
+				"model-value": E(m),
+				placeholder: w(m).placeholder || "фильтр...",
+				range: "",
+				"onUpdate:modelValue": (e) => O(m, e)
+			}, null, 8, [
+				"type",
+				"model-value",
+				"placeholder",
+				"onUpdate:modelValue"
+			])) : (s(), t(f, {
+				key: 2,
+				type: w(m).type || "text",
+				"model-value": E(m),
+				placeholder: w(m).placeholder || "фильтр...",
+				"onUpdate:modelValue": (e) => O(m, e)
+			}, null, 8, [
+				"type",
+				"model-value",
+				"placeholder",
+				"onUpdate:modelValue"
+			]))], 64)) : n("", !0)], 6))), 128)),
+			m.actions ? (s(), r("div", b)) : n("", !0)
 		])]));
 	}
-}, [["__scopeId", "data-v-6163167d"]]);
-export { v as default };
+}, [["__scopeId", "data-v-7a6c9179"]]);
+export { x as default };

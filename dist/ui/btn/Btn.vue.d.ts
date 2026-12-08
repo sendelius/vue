@@ -40,10 +40,6 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: BooleanConstructor;
         default: boolean;
     };
-    withIcon: {
-        type: BooleanConstructor;
-        default: boolean;
-    };
 }>, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {}, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
     href: {
         type: StringConstructor;
@@ -76,10 +72,6 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: BooleanConstructor;
         default: boolean;
     };
-    withIcon: {
-        type: BooleanConstructor;
-        default: boolean;
-    };
 }>> & Readonly<{}>, {
     href: string;
     to: string;
@@ -88,7 +80,6 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     hover: string;
     progressLabel: string;
     progressShow: boolean;
-    withIcon: boolean;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
 
 export default component;

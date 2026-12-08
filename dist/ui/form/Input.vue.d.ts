@@ -39,6 +39,10 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: BooleanConstructor;
         default: boolean;
     };
+    placeholder: {
+        type: StringConstructor;
+        default: string;
+    };
 }>, {
     focus: () => void;
     blur: () => void;
@@ -80,6 +84,10 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: BooleanConstructor;
         default: boolean;
     };
+    placeholder: {
+        type: StringConstructor;
+        default: string;
+    };
 }>> & Readonly<{
     "onUpdate:modelValue"?: (...args: any[]) => any;
     onFocus?: (...args: any[]) => any;
@@ -93,6 +101,7 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     error: string;
     autocompleteOff: boolean;
     hideError: boolean;
+    placeholder: string;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
 
 export default component;

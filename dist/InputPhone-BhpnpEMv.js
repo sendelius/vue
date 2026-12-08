@@ -240,6 +240,10 @@ var s = Object.defineProperty, c = (e, t, n) => t in e ? s(e, t, {
 		country: {
 			type: String,
 			default: "RU"
+		},
+		placeholder: {
+			type: String,
+			default: " "
 		}
 	},
 	emits: ["update:modelValue"],
@@ -258,6 +262,7 @@ var s = Object.defineProperty, c = (e, t, n) => t in e ? s(e, t, {
 			required: s.required,
 			disabled: s.disabled,
 			error: s.error,
+			placeholder: s.placeholder,
 			autocompleteOff: s.autocompleteOff
 		}, null, 8, [
 			"modelValue",
@@ -265,6 +270,7 @@ var s = Object.defineProperty, c = (e, t, n) => t in e ? s(e, t, {
 			"required",
 			"disabled",
 			"error",
+			"placeholder",
 			"autocompleteOff"
 		])), [[r(T), f.value]]);
 	}

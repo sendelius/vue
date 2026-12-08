@@ -3,6 +3,7 @@ import { t as f } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import '../../Input.css';// src/ui/form/Input.vue
 var p = [
 	"type",
+	"placeholder",
 	"required",
 	"disabled",
 	"autocomplete"
@@ -46,6 +47,10 @@ var p = [
 		hideError: {
 			type: Boolean,
 			default: !1
+		},
+		placeholder: {
+			type: String,
+			default: " "
 		}
 	},
 	emits: [
@@ -78,7 +83,7 @@ var p = [
 				ref: b,
 				type: f.type,
 				"onUpdate:modelValue": o[0] ||= (e) => C.value = e,
-				placeholder: " ",
+				placeholder: f.placeholder,
 				required: f.required,
 				disabled: f.disabled,
 				onInvalid: d(w, ["prevent"]),
@@ -92,5 +97,5 @@ var p = [
 			s(e.$slots, "after", {}, void 0, !0)
 		], 2));
 	}
-}, [["__scopeId", "data-v-a97f0aba"]]);
+}, [["__scopeId", "data-v-57dd1d2c"]]);
 export { g as default };

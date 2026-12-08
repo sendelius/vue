@@ -141,6 +141,7 @@ var T = {
 			a(S, {
 				ref_key: "header",
 				ref: M,
+				"table-id": w.tableId,
 				columns: w.columns,
 				items: w.items,
 				bulk: w.bulk,
@@ -156,6 +157,7 @@ var T = {
 				iconHeaderSortAsc: v(() => [h(s.$slots, "iconHeaderSortAsc", {}, void 0, !0)]),
 				_: 3
 			}, 8, [
+				"table-id",
 				"columns",
 				"items",
 				"bulk",
@@ -220,5 +222,5 @@ var T = {
 			])
 		], 512)], 4)) : (f(), n("div", E, g(w.textEmpty), 1))], 64));
 	}
-}, [["__scopeId", "data-v-103674d0"]]);
+}, [["__scopeId", "data-v-56e893bc"]]);
 export { D as default };

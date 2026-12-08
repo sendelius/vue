@@ -50,10 +50,6 @@ var f = ["href"], p = /*#__PURE__*/ d({
 		progressShow: {
 			type: Boolean,
 			default: !1
-		},
-		withIcon: {
-			type: Boolean,
-			default: !1
 		}
 	},
 	setup(d) {
@@ -67,8 +63,7 @@ var f = ["href"], p = /*#__PURE__*/ d({
 			"btn-hover-blue": p.hover === "blue",
 			"btn-hover-red": p.hover === "red",
 			"btn-hover-green": p.hover === "green",
-			"btn-progress": p.progressLabel,
-			"btn-with-icon": p.withIcon
+			"btn-progress": p.progressLabel
 		}]);
 		return (e, p) => {
 			let h = c("RouterLink");
@@ -98,5 +93,5 @@ var f = ["href"], p = /*#__PURE__*/ d({
 			}, null, 8, ["show", "label"]), d.progressShow ? n("", !0) : s(e.$slots, "default", {}, void 0, !0, 0)], 2));
 		};
 	}
-}, [["__scopeId", "data-v-c47bec34"]]);
+}, [["__scopeId", "data-v-df29e847"]]);
 export { p as default };

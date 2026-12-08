@@ -28,6 +28,10 @@ var f = { class: "input-password-control" }, p = /*#__PURE__*/ d({
 		autocompleteOff: {
 			type: Boolean,
 			default: !1
+		},
+		placeholder: {
+			type: String,
+			default: " "
 		}
 	},
 	emits: ["update:modelValue"],
@@ -44,6 +48,7 @@ var f = { class: "input-password-control" }, p = /*#__PURE__*/ d({
 			required: d.required,
 			disabled: d.disabled,
 			error: d.error,
+			placeholder: d.placeholder,
 			autocompleteOff: d.autocompleteOff
 		}, {
 			after: s(() => [n("div", f, [c(n("button", {
@@ -93,8 +98,9 @@ var f = { class: "input-password-control" }, p = /*#__PURE__*/ d({
 			"required",
 			"disabled",
 			"error",
+			"placeholder",
 			"autocompleteOff"
 		]));
 	}
-}, [["__scopeId", "data-v-74d061c6"]]);
+}, [["__scopeId", "data-v-b96932a3"]]);
 export { p as default };

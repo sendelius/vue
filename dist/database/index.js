@@ -3,9 +3,9 @@ function e(e, t) {
 	return String(e ?? "").toLocaleLowerCase().includes(String(t).toLocaleLowerCase());
 }
 function t(e, t) {
-	if (!e) return !1;
-	let n = String(e).slice(0, 10);
-	return !(t.from && n < t.from || t.to && n > t.to);
+	if (!e || !t) return !1;
+	let n = String(e).slice(0, 10), [r, i] = typeof t == "string" ? t.split(" - ").map((e) => e.slice(0, 10)) : [t.from, t.to];
+	return !(r && n < r || i && n > i);
 }
 function n(n, r, i) {
 	return n.filter((n) => {
@@ -21,10 +21,10 @@ function n(n, r, i) {
 				case "select":
 					if (String(s ?? "") !== String(o)) return !1;
 					break;
-				case "date-range":
+				case "date":
 					if (!t(s, o)) return !1;
 					break;
-				case "number-range": {
+				case "number": {
 					let e = Number(s);
 					if (o.from !== "" && e < Number(o.from) || o.to !== "" && e > Number(o.to)) return !1;
 					break;

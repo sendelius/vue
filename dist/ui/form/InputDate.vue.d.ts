@@ -31,7 +31,15 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: BooleanConstructor;
         default: boolean;
     };
+    range: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
     classMenu: {
+        type: StringConstructor;
+        default: string;
+    };
+    placeholder: {
         type: StringConstructor;
         default: string;
     };
@@ -67,7 +75,15 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: BooleanConstructor;
         default: boolean;
     };
+    range: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
     classMenu: {
+        type: StringConstructor;
+        default: string;
+    };
+    placeholder: {
         type: StringConstructor;
         default: string;
     };
@@ -81,7 +97,9 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     modelValue: string;
     disabled: boolean;
     error: string;
+    placeholder: string;
     timePicker: boolean;
+    range: boolean;
     classMenu: string;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
 
