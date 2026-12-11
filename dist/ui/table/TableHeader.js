@@ -2,7 +2,7 @@ import { Fragment as e, createCommentVNode as t, createElementBlock as n, create
 import y from "../form/Checkbox.js";
 import b from "../btn/Btn.js";
 import x from "../dropdown/Dropdown.js";
-import { t as S } from "../../TableSettings-DQeF7sTq.js";
+import { t as S } from "../../TableSettings-DYTVNfeS.js";
 import { t as C } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import '../../TableHeader.css';// src/ui/table/TableHeader.vue
 var w = ["onClick"], T = { class: "table-row__sortable-title" }, E = {

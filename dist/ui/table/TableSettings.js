@@ -1,1 +1,1 @@
-export { t as default } from "../../TableSettings-DQeF7sTq.js";
+export { t as default } from "../../TableSettings-DYTVNfeS.js";
