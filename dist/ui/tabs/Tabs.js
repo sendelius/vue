@@ -42,5 +42,5 @@ var l = {
 			onClick: (t) => h(e)
 		}, [r("span", null, s(e.label), 1), e.badge !== void 0 && e.badge ? (a(), n("span", d, s(e.badge), 1)) : t("", !0)], 10, u))), 128))]));
 	}
-}, [["__scopeId", "data-v-b5dde690"]]);
+}, [["__scopeId", "data-v-cd65311d"]]);
 export { f as default };

@@ -7,7 +7,7 @@ declare function __VLS_template(): {
     };
 };
 declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
-    tableId: {
+    id: {
         type: StringConstructor;
         required: true;
     };
@@ -18,14 +18,6 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     items: {
         type: ArrayConstructor;
         required: true;
-    };
-    bulk: {
-        type: BooleanConstructor;
-        default: boolean;
-    };
-    actions: {
-        type: BooleanConstructor;
-        default: boolean;
     };
     selected: {
         type: ArrayConstructor;
@@ -42,14 +34,39 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     sort: {
         type: ObjectConstructor;
         default: {};
+    };
+    isBulk: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    settingsColumns: {
+        type: ArrayConstructor;
+        default: () => any[];
+    };
+    filters: {
+        type: ObjectConstructor;
+        default: () => {};
+    };
+    quickFilters: {
+        type: ArrayConstructor;
+        default: () => any[];
+    };
+    defaultQuickFilter: {
+        type: StringConstructor[];
+        default: any;
     };
 }>, {
-    syncScroll: (scrollLeft: any) => void;
+    position: () => void;
 }, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
     "update:selected": (...args: any[]) => void;
+    "update:quickFilters": (...args: any[]) => void;
+    "update:defaultQuickFilter": (...args: any[]) => void;
+    "update:columns": (...args: any[]) => void;
+    "apply-filter": (...args: any[]) => void;
     "update:sort": (...args: any[]) => void;
+    "reset-settings": (...args: any[]) => void;
 }, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
-    tableId: {
+    id: {
         type: StringConstructor;
         required: true;
     };
@@ -60,14 +77,6 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     items: {
         type: ArrayConstructor;
         required: true;
-    };
-    bulk: {
-        type: BooleanConstructor;
-        default: boolean;
-    };
-    actions: {
-        type: BooleanConstructor;
-        default: boolean;
     };
     selected: {
         type: ArrayConstructor;
@@ -84,14 +93,42 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     sort: {
         type: ObjectConstructor;
         default: {};
+    };
+    isBulk: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    settingsColumns: {
+        type: ArrayConstructor;
+        default: () => any[];
+    };
+    filters: {
+        type: ObjectConstructor;
+        default: () => {};
+    };
+    quickFilters: {
+        type: ArrayConstructor;
+        default: () => any[];
+    };
+    defaultQuickFilter: {
+        type: StringConstructor[];
+        default: any;
     };
 }>> & Readonly<{
     "onUpdate:selected"?: (...args: any[]) => any;
+    "onUpdate:quickFilters"?: (...args: any[]) => any;
+    "onUpdate:defaultQuickFilter"?: (...args: any[]) => any;
+    "onUpdate:columns"?: (...args: any[]) => any;
+    "onApply-filter"?: (...args: any[]) => any;
     "onUpdate:sort"?: (...args: any[]) => any;
+    "onReset-settings"?: (...args: any[]) => any;
 }>, {
-    actions: boolean;
     sort: Record<string, any>;
-    bulk: boolean;
+    filters: Record<string, any>;
+    isBulk: boolean;
+    quickFilters: unknown[];
+    defaultQuickFilter: string;
+    settingsColumns: unknown[];
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
 
 export default component;

@@ -9,25 +9,9 @@ declare function __VLS_template(): {
     };
 };
 declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
-    columns: {
-        type: ArrayConstructor;
-        required: true;
-    };
-    items: {
-        type: ArrayConstructor;
-        required: true;
-    };
     pagination: {
         type: ObjectConstructor;
         default: {};
-    };
-    bulk: {
-        type: BooleanConstructor;
-        default: boolean;
-    };
-    actions: {
-        type: BooleanConstructor;
-        default: boolean;
     };
     selected: {
         type: ArrayConstructor;
@@ -41,13 +25,13 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: ObjectConstructor;
         required: true;
     };
-    navigate: {
-        type: FunctionConstructor;
-        default: any;
-    };
-    bulkActions: {
+    bulk: {
         type: ArrayConstructor;
         default: any[];
+    };
+    isBulk: {
+        type: BooleanConstructor;
+        default: boolean;
     };
 }>, {
     syncScroll: (scrollLeft: any) => void;
@@ -55,25 +39,9 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     "update:scroll-left": (...args: any[]) => void;
     "update:selected": (...args: any[]) => void;
 }, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
-    columns: {
-        type: ArrayConstructor;
-        required: true;
-    };
-    items: {
-        type: ArrayConstructor;
-        required: true;
-    };
     pagination: {
         type: ObjectConstructor;
         default: {};
-    };
-    bulk: {
-        type: BooleanConstructor;
-        default: boolean;
-    };
-    actions: {
-        type: BooleanConstructor;
-        default: boolean;
     };
     selected: {
         type: ArrayConstructor;
@@ -87,23 +55,21 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: ObjectConstructor;
         required: true;
     };
-    navigate: {
-        type: FunctionConstructor;
-        default: any;
-    };
-    bulkActions: {
+    bulk: {
         type: ArrayConstructor;
         default: any[];
+    };
+    isBulk: {
+        type: BooleanConstructor;
+        default: boolean;
     };
 }>> & Readonly<{
     "onUpdate:scroll-left"?: (...args: any[]) => any;
     "onUpdate:selected"?: (...args: any[]) => any;
 }>, {
-    actions: boolean;
-    bulk: boolean;
+    isBulk: boolean;
     pagination: Record<string, any>;
-    navigate: Function;
-    bulkActions: unknown[];
+    bulk: unknown[];
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
 
 export default component;

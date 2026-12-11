@@ -20,17 +20,17 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: ArrayConstructor;
         required: true;
     };
-    bulk: {
-        type: BooleanConstructor;
-        default: boolean;
-    };
-    actions: {
-        type: BooleanConstructor;
-        default: boolean;
-    };
     selected: {
         type: ArrayConstructor;
         required: true;
+    };
+    isBulk: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    isActions: {
+        type: BooleanConstructor;
+        default: boolean;
     };
 }>, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
     "update:selected": (...args: any[]) => void;
@@ -43,23 +43,23 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: ArrayConstructor;
         required: true;
     };
-    bulk: {
-        type: BooleanConstructor;
-        default: boolean;
-    };
-    actions: {
-        type: BooleanConstructor;
-        default: boolean;
-    };
     selected: {
         type: ArrayConstructor;
         required: true;
     };
+    isBulk: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    isActions: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
 }>> & Readonly<{
     "onUpdate:selected"?: (...args: any[]) => any;
 }>, {
-    actions: boolean;
-    bulk: boolean;
+    isBulk: boolean;
+    isActions: boolean;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
 
 export default component;

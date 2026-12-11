@@ -1,35 +1,30 @@
 import { createBlock as e, createCommentVNode as t, createElementBlock as n, createElementVNode as r, createTextVNode as i, createVNode as a, openBlock as o, renderSlot as s, toDisplayString as c, withCtx as l, withKeys as u } from "vue";
-import d from "../form/Input.js";
-import f from "../btn/Btn.js";
-import { t as p } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
+import { n as d } from "../../config-n9AKgFpR.js";
+import f from "../form/Input.js";
+import p from "../btn/Btn.js";
+import { t as m } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import '../../TablePagination.css';// src/ui/table/TablePagination.vue
-var m = { class: "table-pagination" }, h = /*#__PURE__*/ p({
+var h = { class: "table-pagination" }, g = /*#__PURE__*/ m({
 	__name: "TablePagination",
-	props: {
-		pagination: {
-			type: Object,
-			default: {}
-		},
-		navigate: {
-			type: Function,
-			default: null
-		}
-	},
-	setup(p) {
-		let h = p, g = (e) => `${window.location.pathname.replace(/\/page\/\d+\/?$/, "").replace(/\/+$/, "")}/page/${e}`, _ = () => {
-			let e = Number(h.pagination.page);
-			(!e || e < 1) && (e = 1), e > h.pagination.last && (e = h.pagination.last), h.pagination.page !== e && (h.pagination.page = e), h.navigate?.(g(e));
-		}, v = (e) => {
+	props: { pagination: {
+		type: Object,
+		default: {}
+	} },
+	setup(m) {
+		let g = d().router, _ = m, v = (e) => `${window.location.pathname.replace(/\/page\/\d+\/?$/, "").replace(/\/+$/, "")}/page/${e}`, y = () => {
+			let e = Number(_.pagination.page);
+			(!e || e < 1) && (e = 1), e > _.pagination.last && (e = _.pagination.last), _.pagination.page !== e && (_.pagination.page = e), g.push(v(e));
+		}, b = (e) => {
 			e.target.select();
 		};
-		return (h, y) => (o(), n("div", m, [
-			p.pagination.prev ? (o(), e(f, {
+		return (d, g) => (o(), n("div", h, [
+			m.pagination.prev ? (o(), e(p, {
 				key: 0,
 				size: "small",
 				variant: "gray",
-				to: g(p.pagination.prev)
+				to: v(m.pagination.prev)
 			}, {
-				default: l(() => [s(h.$slots, "iconPaginationPrev", {}, () => [y[1] ||= r("svg", {
+				default: l(() => [s(d.$slots, "iconPaginationPrev", {}, () => [g[1] ||= r("svg", {
 					xmlns: "http://www.w3.org/2000/svg",
 					width: "18",
 					height: "18",
@@ -47,26 +42,26 @@ var m = { class: "table-pagination" }, h = /*#__PURE__*/ p({
 				], -1)], !0)]),
 				_: 3
 			}, 8, ["to"])) : t("", !0),
-			y[3] ||= i(" Страница ", -1),
-			a(d, {
+			g[3] ||= i(" Страница ", -1),
+			a(f, {
 				type: "number",
-				modelValue: p.pagination.page,
-				"onUpdate:modelValue": y[0] ||= (e) => p.pagination.page = e,
+				modelValue: m.pagination.page,
+				"onUpdate:modelValue": g[0] ||= (e) => m.pagination.page = e,
 				min: "1",
-				max: p.pagination.last,
-				onFocus: v,
-				onKeydown: u(_, ["enter"]),
+				max: m.pagination.last,
+				onFocus: b,
+				onKeydown: u(y, ["enter"]),
 				"hide-error": ""
 			}, null, 8, ["modelValue", "max"]),
-			y[4] ||= i(" из ", -1),
-			r("strong", null, c(p.pagination.last), 1),
-			p.pagination.next ? (o(), e(f, {
+			g[4] ||= i(" из ", -1),
+			r("strong", null, c(m.pagination.last), 1),
+			m.pagination.next ? (o(), e(p, {
 				key: 1,
 				size: "small",
 				variant: "gray",
-				to: g(p.pagination.next)
+				to: v(m.pagination.next)
 			}, {
-				default: l(() => [s(h.$slots, "iconPaginationNext", {}, () => [y[2] ||= r("svg", {
+				default: l(() => [s(d.$slots, "iconPaginationNext", {}, () => [g[2] ||= r("svg", {
 					xmlns: "http://www.w3.org/2000/svg",
 					width: "18",
 					height: "18",
@@ -86,5 +81,5 @@ var m = { class: "table-pagination" }, h = /*#__PURE__*/ p({
 			}, 8, ["to"])) : t("", !0)
 		]));
 	}
-}, [["__scopeId", "data-v-e7018674"]]);
-export { h as default };
+}, [["__scopeId", "data-v-82794408"]]);
+export { g as default };

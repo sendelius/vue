@@ -1,7 +1,7 @@
 import { Fragment as e, createBlock as t, createCommentVNode as n, createElementBlock as r, createElementVNode as i, normalizeClass as a, normalizeStyle as o, openBlock as s, renderList as c, toDisplayString as l, withCtx as u } from "vue";
 import d from "../form/Select.js";
 import f from "../form/Input.js";
-import { t as p } from "../../InputDate-CcBLSMAM.js";
+import { t as p } from "../../InputDate-DiEOJCiJ.js";
 import { t as m } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import '../../TableFilters.css';// src/ui/table/TableFilters.vue
 var h = { class: "table-column-filters" }, g = { class: "table-column-filters-inner" }, _ = {
@@ -21,11 +21,11 @@ var h = { class: "table-column-filters" }, g = { class: "table-column-filters-in
 			type: Object,
 			default: () => ({})
 		},
-		bulk: {
+		isBulk: {
 			type: Boolean,
 			default: !1
 		},
-		actions: {
+		isActions: {
 			type: Boolean,
 			default: !1
 		}
@@ -43,7 +43,7 @@ var h = { class: "table-column-filters" }, g = { class: "table-column-filters-in
 			});
 		};
 		return (x, S) => (s(), r("div", h, [i("div", g, [
-			m.bulk ? (s(), r("div", _)) : n("", !0),
+			m.isBulk ? (s(), r("div", _)) : n("", !0),
 			(s(!0), r(e, null, c(m.columns, (m) => (s(), r("div", {
 				key: m.key,
 				class: a({ "table-row__grow": m.grow }),
@@ -87,8 +87,8 @@ var h = { class: "table-column-filters" }, g = { class: "table-column-filters-in
 				"placeholder",
 				"onUpdate:modelValue"
 			]))], 64)) : n("", !0)], 6))), 128)),
-			m.actions ? (s(), r("div", b)) : n("", !0)
+			m.isActions ? (s(), r("div", b)) : n("", !0)
 		])]));
 	}
-}, [["__scopeId", "data-v-7a6c9179"]]);
+}, [["__scopeId", "data-v-9f25294c"]]);
 export { x as default };

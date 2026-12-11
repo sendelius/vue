@@ -16,17 +16,17 @@ var g = { class: "table-items" }, _ = ["onMousedown", "onMouseenter"], v = {
 			type: Array,
 			required: !0
 		},
-		bulk: {
-			type: Boolean,
-			default: !1
-		},
-		actions: {
-			type: Boolean,
-			default: !1
-		},
 		selected: {
 			type: Array,
 			required: !0
+		},
+		isBulk: {
+			type: Boolean,
+			default: !1
+		},
+		isActions: {
+			type: Boolean,
+			default: !1
 		}
 	},
 	emits: ["update:selected"],
@@ -53,7 +53,7 @@ var g = { class: "table-items" }, _ = ["onMousedown", "onMouseenter"], v = {
 			key: g,
 			class: a(["table-item", { "table-item__selected": h.selected.includes(u.id) }])
 		}, [
-			h.bulk ? (l(), n("div", {
+			h.isBulk ? (l(), n("div", {
 				key: 0,
 				class: "table-bulk",
 				onMousedown: (e) => D(u),
@@ -76,8 +76,8 @@ var g = { class: "table-items" }, _ = ["onMousedown", "onMouseenter"], v = {
 				item: u,
 				value: u[e.key]
 			}, () => [r(p(E(e, u)), 1)], !0)], 6))), 128)),
-			h.actions ? (l(), n("div", v, [f(s.$slots, "actions", { item: u }, void 0, !0)])) : t("", !0)
+			h.isActions ? (l(), n("div", v, [f(s.$slots, "actions", { item: u }, void 0, !0)])) : t("", !0)
 		], 2))), 128))]));
 	}
-}, [["__scopeId", "data-v-322932fd"]]);
+}, [["__scopeId", "data-v-cfa3bdd3"]]);
 export { y as default };

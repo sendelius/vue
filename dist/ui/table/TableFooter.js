@@ -15,25 +15,9 @@ var S = {
 }, T = /*#__PURE__*/ x({
 	__name: "TableFooter",
 	props: {
-		columns: {
-			type: Array,
-			required: !0
-		},
-		items: {
-			type: Array,
-			required: !0
-		},
 		pagination: {
 			type: Object,
 			default: {}
-		},
-		bulk: {
-			type: Boolean,
-			default: !1
-		},
-		actions: {
-			type: Boolean,
-			default: !1
 		},
 		selected: {
 			type: Array,
@@ -47,13 +31,13 @@ var S = {
 			type: Object,
 			required: !0
 		},
-		navigate: {
-			type: Function,
-			default: null
-		},
-		bulkActions: {
+		bulk: {
 			type: Array,
 			default: []
+		},
+		isBulk: {
+			type: Boolean,
+			default: !1
 		}
 	},
 	emits: ["update:scroll-left", "update:selected"],
@@ -61,7 +45,7 @@ var S = {
 		let D = x, O = E, k = m(null), A = m(null), j = m(!1), M = m({}), N = m({}), P = m({}), F = m(null), I = t(() => [{
 			title: "Действие с выбранными",
 			value: null
-		}, ...D.bulkActions]), L = t(() => {
+		}, ...D.bulk]), L = t(() => {
 			let { total: e, page: t, per_page: n, last: r } = D.pagination;
 			if (!e || !r || !n) return {
 				from: 0,
@@ -96,7 +80,7 @@ var S = {
 			A.value && A.value.scrollLeft !== e && (A.value.scrollLeft = e);
 		} }), _(F, async (e) => {
 			if (!e) return;
-			let t = D.bulkActions.find((t) => t.value === e);
+			let t = D.bulk.find((t) => t.value === e);
 			try {
 				typeof t?.action == "function" && (await t.action([...D.selected]), O("update:selected", []));
 			} finally {
@@ -105,11 +89,7 @@ var S = {
 		});
 		let W = null;
 		return f(async () => {
-			window.addEventListener("scroll", H), window.addEventListener("resize", H), A.value?.addEventListener("scroll", U), await c(), H(), requestAnimationFrame(() => {
-				H();
-			}), W = new ResizeObserver(() => {
-				H();
-			}), D.tableWrap && W.observe(D.tableWrap);
+			window.addEventListener("scroll", H), window.addEventListener("resize", H), A.value?.addEventListener("scroll", U), await c(), H(), requestAnimationFrame(H), W = new ResizeObserver(H), D.tableWrap && W.observe(D.tableWrap);
 		}), d(() => {
 			window.removeEventListener("scroll", H), window.removeEventListener("resize", H), A.value?.removeEventListener("scroll", U), W?.disconnect();
 		}), (t, c) => (p(), i(e, null, [a("div", {
@@ -118,7 +98,7 @@ var S = {
 			class: l(["table-footer", { fixed: j.value }]),
 			style: u(M.value)
 		}, [
-			x.bulk && x.selected.length ? (p(), i("div", S, [h(t.$slots, "iconFooterActions", {}, () => [c[1] ||= a("svg", {
+			x.isBulk && x.selected.length ? (p(), i("div", S, [h(t.$slots, "iconFooterActions", {}, () => [c[1] ||= a("svg", {
 				xmlns: "http://www.w3.org/2000/svg",
 				width: "24",
 				height: "24",
@@ -136,13 +116,12 @@ var S = {
 			}, null, 8, ["modelValue", "options"])])) : r("", !0),
 			x.pagination && x.pagination.last > 1 || x.pagination.total ? (p(), i("div", C, [x.pagination.total ? (p(), i("div", w, [o(g(R.value) + "–" + g(z.value) + " из ", 1), a("strong", null, g(x.pagination.total), 1)])) : r("", !0), x.pagination && x.pagination.last > 1 ? (p(), n(b, {
 				key: 1,
-				pagination: x.pagination,
-				navigate: x.navigate
+				pagination: x.pagination
 			}, {
 				iconPaginationPrev: v(() => [h(t.$slots, "iconPaginationPrev", {}, void 0, !0)]),
 				iconPaginationNext: v(() => [h(t.$slots, "iconPaginationNext", {}, void 0, !0)]),
 				_: 3
-			}, 8, ["pagination", "navigate"])) : r("", !0)])) : r("", !0),
+			}, 8, ["pagination"])) : r("", !0)])) : r("", !0),
 			a("div", {
 				ref_key: "footerScroll",
 				ref: A,
@@ -156,5 +135,5 @@ var S = {
 			style: u(N.value)
 		}, null, 4)], 64));
 	}
-}, [["__scopeId", "data-v-dbc29782"]]);
+}, [["__scopeId", "data-v-752a88c2"]]);
 export { T as default };

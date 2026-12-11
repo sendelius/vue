@@ -7,11 +7,11 @@ declare const component: import('vue').DefineComponent<import('vue').ExtractProp
         type: ObjectConstructor;
         default: () => {};
     };
-    bulk: {
+    isBulk: {
         type: BooleanConstructor;
         default: boolean;
     };
-    actions: {
+    isActions: {
         type: BooleanConstructor;
         default: boolean;
     };
@@ -26,20 +26,20 @@ declare const component: import('vue').DefineComponent<import('vue').ExtractProp
         type: ObjectConstructor;
         default: () => {};
     };
-    bulk: {
+    isBulk: {
         type: BooleanConstructor;
         default: boolean;
     };
-    actions: {
+    isActions: {
         type: BooleanConstructor;
         default: boolean;
     };
 }>> & Readonly<{
     "onUpdate:filters"?: (...args: any[]) => any;
 }>, {
-    actions: boolean;
     filters: Record<string, any>;
-    bulk: boolean;
+    isBulk: boolean;
+    isActions: boolean;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
 
 export default component;

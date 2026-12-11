@@ -1,11 +1,38 @@
-import { Fragment as e, createCommentVNode as t, createElementBlock as n, createElementVNode as r, createStaticVNode as i, createTextVNode as a, createVNode as o, mergeProps as s, nextTick as c, normalizeClass as l, normalizeStyle as u, onBeforeUnmount as d, onMounted as f, openBlock as p, ref as m, renderList as h, renderSlot as g, toDisplayString as _ } from "vue";
-import v from "../form/Checkbox.js";
-import { t as y } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
+import { Fragment as e, createCommentVNode as t, createElementBlock as n, createElementVNode as r, createStaticVNode as i, createTextVNode as a, createVNode as o, mergeProps as s, nextTick as c, normalizeClass as l, normalizeStyle as u, onBeforeUnmount as d, onMounted as f, openBlock as p, ref as m, renderList as h, renderSlot as g, toDisplayString as _, withCtx as v } from "vue";
+import y from "../form/Checkbox.js";
+import b from "../btn/Btn.js";
+import x from "../dropdown/Dropdown.js";
+import S from "./TableSettings.js";
+import { t as C } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import '../../TableHeader.css';// src/ui/table/TableHeader.vue
-var b = ["onClick"], x = { class: "table-row__sortable-title" }, S = /*#__PURE__*/ y({
+var w = ["onClick"], T = { class: "table-row__sortable-title" }, E = {
+	key: 0,
+	xmlns: "http://www.w3.org/2000/svg",
+	width: "18",
+	height: "18",
+	viewBox: "0 0 24 24",
+	fill: "none",
+	stroke: "currentColor",
+	"stroke-width": "2",
+	"stroke-linecap": "round",
+	"stroke-linejoin": "round",
+	class: "icon icon-setings icon-stroke"
+}, D = {
+	key: 1,
+	xmlns: "http://www.w3.org/2000/svg",
+	width: "18",
+	height: "18",
+	viewBox: "0 0 24 24",
+	fill: "none",
+	stroke: "currentColor",
+	"stroke-width": "2",
+	"stroke-linecap": "round",
+	"stroke-linejoin": "round",
+	class: "icon icon-close icon-stroke"
+}, O = /*#__PURE__*/ C({
 	__name: "TableHeader",
 	props: {
-		tableId: {
+		id: {
 			type: String,
 			required: !0
 		},
@@ -16,14 +43,6 @@ var b = ["onClick"], x = { class: "table-row__sortable-title" }, S = /*#__PURE__
 		items: {
 			type: Array,
 			required: !0
-		},
-		bulk: {
-			type: Boolean,
-			default: !1
-		},
-		actions: {
-			type: Boolean,
-			default: !1
 		},
 		selected: {
 			type: Array,
@@ -40,94 +59,116 @@ var b = ["onClick"], x = { class: "table-row__sortable-title" }, S = /*#__PURE__
 		sort: {
 			type: Object,
 			default: {}
+		},
+		isBulk: {
+			type: Boolean,
+			default: !1
+		},
+		settingsColumns: {
+			type: Array,
+			default: () => []
+		},
+		filters: {
+			type: Object,
+			default: () => ({})
+		},
+		quickFilters: {
+			type: Array,
+			default: () => []
+		},
+		defaultQuickFilter: {
+			type: [String, null],
+			default: null
 		}
 	},
-	emits: ["update:selected", "update:sort"],
-	setup(y, { expose: S, emit: C }) {
-		let w = y, T = C, E = m(null), D = m(!1), O = m({}), k = m({}), A = m({}), j = m({}), M = m({}), N = m(null), P = `snd-table-sort:${w.tableId}`, F = (e) => {
-			e.target && T("update:selected", e.target.checked ? w.items.map((e) => e.id) : []);
-		}, I = (e) => w.columns.find((t) => t.key === e && t.sortable), L = () => {
+	emits: [
+		"update:selected",
+		"update:sort",
+		"update:quickFilters",
+		"update:defaultQuickFilter",
+		"update:columns",
+		"apply-filter",
+		"reset-settings"
+	],
+	setup(C, { expose: O, emit: k }) {
+		let A = C, j = k, M = m(null), N = m(!1), P = m({}), F = m({}), I = m({}), L = m({}), R = m({}), z = m(null), B = `snd-table-sort:${A.id}`, V = (e) => {
+			e.target && j("update:selected", e.target.checked ? A.items.map((e) => e.id) : []);
+		}, H = (e) => A.columns.find((t) => t.key === e && t.sortable), U = () => {
 			try {
-				let e = localStorage.getItem(P);
+				let e = localStorage.getItem(B);
 				if (!e) return;
 				let t = JSON.parse(e);
-				if (!t?.key || !["asc", "desc"].includes(t.type) || !I(t.key)) return;
-				T("update:sort", t);
+				if (!t?.key || !["asc", "desc"].includes(t.type) || !H(t.key)) return;
+				j("update:sort", t);
 			} catch {}
-		}, R = (e) => {
-			if (!I(e)) return;
+		}, W = (e) => {
+			if (!H(e)) return;
 			let t = {
 				key: e,
-				type: w.sort?.key === e && w.sort?.type === "asc" ? "desc" : "asc"
+				type: A.sort?.key === e && A.sort?.type === "asc" ? "desc" : "asc"
 			};
-			localStorage.setItem(P, JSON.stringify(t)), T("update:sort", t);
-		}, z = () => {
-			E.value && N.value && ((D.value ? N.value.getBoundingClientRect().top : E.value.getBoundingClientRect().top) <= 0 ? D.value || (D.value = !0, k.value = {
-				height: `${E.value.offsetHeight}px`,
+			localStorage.setItem(B, JSON.stringify(t)), j("update:sort", t);
+		}, G = () => {
+			M.value && z.value && ((N.value ? z.value.getBoundingClientRect().top : M.value.getBoundingClientRect().top) <= 0 ? N.value || (N.value = !0, F.value = {
+				height: `${M.value.offsetHeight}px`,
 				display: "block"
-			}) : D.value && (D.value = !1, O.value = {}, k.value = { display: "none" }, A.value = { transform: "none" }, j.value = {}, M.value = {}));
-		}, B = () => {
-			if (!w.tableWrap || !w.table || !D.value) return;
-			let e = w.tableWrap, t = w.table, n = e.getBoundingClientRect();
-			O.value = {
+			}) : N.value && (N.value = !1, P.value = {}, F.value = { display: "none" }, I.value = { transform: "none" }, L.value = {}, R.value = {}));
+		}, K = () => {
+			if (!A.tableWrap || !A.table || !N.value) return;
+			let e = A.tableWrap, t = A.table, n = e.getBoundingClientRect();
+			P.value = {
 				width: `${e.clientWidth}px`,
 				left: `${n.left}px`,
 				overflow: "hidden"
 			};
 			let r = t.querySelector(".table-bulk")?.offsetWidth || 0;
-			A.value = {
+			I.value = {
 				width: `${t.offsetWidth}px`,
 				transform: `translate3d(${r - e.scrollLeft}px, 0, 0)`
 			};
 			let i = t.querySelector(".table-item .table-bulk"), a = t.querySelector(".table-item .table-actions");
 			if (i) {
 				let t = i.getBoundingClientRect();
-				M.value = {
+				R.value = {
 					position: "fixed",
 					left: `${t.left - n.left + e.scrollLeft - r}px`
 				};
 			}
 			if (a) {
 				let t = a.getBoundingClientRect();
-				j.value = {
+				L.value = {
 					position: "fixed",
 					right: "auto",
 					left: `${t.left - n.left + e.scrollLeft - r}px`
 				};
 			}
-		}, V = () => {
-			z(), B();
+		}, q = () => {
+			G(), K();
 		};
-		S({ syncScroll: (e) => {
-			B();
-		} });
-		let H = null;
+		O({ position: K });
+		let J = null;
 		return f(async () => {
-			L(), window.addEventListener("scroll", V), window.addEventListener("resize", V), await c(), V(), requestAnimationFrame(() => {
-				V();
-			}), H = new ResizeObserver(() => {
-				V();
-			}), w.tableWrap && H.observe(w.tableWrap);
+			U(), window.addEventListener("scroll", q), window.addEventListener("resize", q), await c(), q(), requestAnimationFrame(q), J = new ResizeObserver(q), A.tableWrap && J.observe(A.tableWrap);
 		}), d(() => {
-			window.removeEventListener("scroll", V), window.removeEventListener("resize", V), H?.disconnect();
+			window.removeEventListener("scroll", q), window.removeEventListener("resize", q), J?.disconnect();
 		}), (c, d) => (p(), n(e, null, [r("div", {
 			ref_key: "header",
-			ref: E,
-			class: l(["table-header", { fixed: D.value }]),
-			style: u(O.value)
+			ref: M,
+			class: l(["table-header", { fixed: N.value }]),
+			style: u(P.value)
 		}, [r("div", {
 			class: "table-header-inner",
-			style: u(A.value)
+			style: u(I.value)
 		}, [
-			y.bulk ? (p(), n("div", {
+			C.isBulk ? (p(), n("div", {
 				key: 0,
 				class: "table-bulk",
-				style: u(M.value)
-			}, [o(v, {
-				"model-value": y.selected.length === y.items.length && y.items.length > 0,
-				onChange: F
+				style: u(R.value)
+			}, [o(y, {
+				"model-value": C.selected.length === C.items.length && C.items.length > 0,
+				onChange: V
 			}, null, 8, ["model-value"])], 4)) : t("", !0),
-			(p(!0), n(e, null, h(y.columns, (o) => (p(), n("div", s({
+			(p(!0), n(e, null, h(C.columns, (o) => (p(), n("div", s({
 				key: o.key,
 				class: { "table-row__grow": o.grow },
 				style: {
@@ -139,23 +180,50 @@ var b = ["onClick"], x = { class: "table-row__sortable-title" }, S = /*#__PURE__
 			}, { ref_for: !0 }, o.label ? { title: o.label } : {}), [o.sortable ? (p(), n("div", {
 				key: 0,
 				class: "table-row__sortable",
-				onClick: (e) => R(o.key)
+				onClick: (e) => W(o.key)
 			}, [
-				r("div", x, _(o.title), 1),
-				w.sort?.key === o.key && w.sort?.type === "desc" ? g(c.$slots, "iconHeaderSortDesc", {}, () => [d[0] ||= i("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"table-header-icon\" data-v-e6f51bf8><path d=\"M4 6l9 0\" data-v-e6f51bf8></path><path d=\"M4 12l7 0\" data-v-e6f51bf8></path><path d=\"M4 18l7 0\" data-v-e6f51bf8></path><path d=\"M15 15l3 3l3 -3\" data-v-e6f51bf8></path><path d=\"M18 6l0 12\" data-v-e6f51bf8></path></svg>", 1)], !0, 0) : t("", !0),
-				w.sort?.key === o.key && w.sort?.type === "asc" ? g(c.$slots, "iconHeaderSortAsc", {}, () => [d[1] ||= i("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"table-header-icon\" data-v-e6f51bf8><path d=\"M4 6l7 0\" data-v-e6f51bf8></path><path d=\"M4 12l7 0\" data-v-e6f51bf8></path><path d=\"M4 18l9 0\" data-v-e6f51bf8></path><path d=\"M15 9l3 -3l3 3\" data-v-e6f51bf8></path><path d=\"M18 6l0 12\" data-v-e6f51bf8></path></svg>", 1)], !0, 1) : t("", !0)
-			], 8, b)) : (p(), n(e, { key: 1 }, [a(_(o.title), 1)], 64))], 16))), 128)),
-			y.actions ? (p(), n("div", {
-				key: 1,
+				r("div", T, _(o.title), 1),
+				A.sort?.key === o.key && A.sort?.type === "desc" ? g(c.$slots, "iconHeaderSortDesc", {}, () => [d[5] ||= i("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"table-header-icon\" data-v-758ec9eb><path d=\"M4 6l9 0\" data-v-758ec9eb></path><path d=\"M4 12l7 0\" data-v-758ec9eb></path><path d=\"M4 18l7 0\" data-v-758ec9eb></path><path d=\"M15 15l3 3l3 -3\" data-v-758ec9eb></path><path d=\"M18 6l0 12\" data-v-758ec9eb></path></svg>", 1)], !0, 0) : t("", !0),
+				A.sort?.key === o.key && A.sort?.type === "asc" ? g(c.$slots, "iconHeaderSortAsc", {}, () => [d[6] ||= i("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"table-header-icon\" data-v-758ec9eb><path d=\"M4 6l7 0\" data-v-758ec9eb></path><path d=\"M4 12l7 0\" data-v-758ec9eb></path><path d=\"M4 18l9 0\" data-v-758ec9eb></path><path d=\"M15 9l3 -3l3 3\" data-v-758ec9eb></path><path d=\"M18 6l0 12\" data-v-758ec9eb></path></svg>", 1)], !0, 1) : t("", !0)
+			], 8, w)) : (p(), n(e, { key: 1 }, [a(_(o.title), 1)], 64))], 16))), 128)),
+			r("div", {
 				class: "table-actions",
-				style: u(j.value)
-			}, null, 4)) : t("", !0)
+				style: u(L.value)
+			}, [o(x, { position: "right" }, {
+				trigger: v((e) => [o(b, {
+					class: l(["btn-settings", { isOpen: e.isOpen }]),
+					variant: e.isOpen ? "gray" : "transparent",
+					size: "small",
+					hover: "gray",
+					title: "Настройка таблицы"
+				}, {
+					default: v(() => [e.isOpen ? (p(), n("svg", D, [...d[8] ||= [r("path", { d: "M18 6l-12 12" }, null, -1), r("path", { d: "M6 6l12 12" }, null, -1)]])) : (p(), n("svg", E, [...d[7] ||= [r("path", { d: "M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065" }, null, -1), r("path", { d: "M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" }, null, -1)]]))]),
+					_: 2
+				}, 1032, ["variant", "class"])]),
+				default: v(() => [o(S, {
+					filters: C.filters,
+					"quick-filters": C.quickFilters,
+					"default-quick-filter": C.defaultQuickFilter,
+					columns: C.settingsColumns,
+					"onUpdate:quickFilters": d[0] ||= (e) => j("update:quickFilters", e),
+					"onUpdate:defaultQuickFilter": d[1] ||= (e) => j("update:defaultQuickFilter", e),
+					"onUpdate:columns": d[2] ||= (e) => j("update:columns", e),
+					onApplyFilter: d[3] ||= (e) => j("apply-filter", e),
+					onReset: d[4] ||= (e) => j("reset-settings")
+				}, null, 8, [
+					"filters",
+					"quick-filters",
+					"default-quick-filter",
+					"columns"
+				])]),
+				_: 1
+			})], 4)
 		], 4)], 6), r("div", {
 			ref_key: "placeholder",
-			ref: N,
+			ref: z,
 			class: "table-header-placeholder",
-			style: u(k.value)
+			style: u(F.value)
 		}, null, 4)], 64));
 	}
-}, [["__scopeId", "data-v-e6f51bf8"]]);
-export { S as default };
+}, [["__scopeId", "data-v-758ec9eb"]]);
+export { O as default };

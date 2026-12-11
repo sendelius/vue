@@ -30,7 +30,8 @@ var f = ["href"], p = /*#__PURE__*/ d({
 				"outline",
 				"gray",
 				"red",
-				"green"
+				"green",
+				"transparent"
 			].includes(e)
 		},
 		hover: {
@@ -40,7 +41,8 @@ var f = ["href"], p = /*#__PURE__*/ d({
 				"",
 				"blue",
 				"red",
-				"green"
+				"green",
+				"gray"
 			].includes(e)
 		},
 		progressLabel: {
@@ -60,9 +62,11 @@ var f = ["href"], p = /*#__PURE__*/ d({
 			"btn-gray": p.variant === "gray",
 			"btn-red": p.variant === "red",
 			"btn-green": p.variant === "green",
+			"btn-transparent": p.variant === "transparent",
 			"btn-hover-blue": p.hover === "blue",
 			"btn-hover-red": p.hover === "red",
 			"btn-hover-green": p.hover === "green",
+			"btn-hover-gray": p.hover === "gray",
 			"btn-progress": p.progressLabel
 		}]);
 		return (e, p) => {
@@ -93,5 +97,5 @@ var f = ["href"], p = /*#__PURE__*/ d({
 			}, null, 8, ["show", "label"]), d.progressShow ? n("", !0) : s(e.$slots, "default", {}, void 0, !0, 0)], 2));
 		};
 	}
-}, [["__scopeId", "data-v-df29e847"]]);
+}, [["__scopeId", "data-v-9333259f"]]);
 export { p as default };

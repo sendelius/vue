@@ -11,22 +11,13 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: ObjectConstructor;
         default: {};
     };
-    navigate: {
-        type: FunctionConstructor;
-        default: any;
-    };
 }>, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {}, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
     pagination: {
         type: ObjectConstructor;
         default: {};
     };
-    navigate: {
-        type: FunctionConstructor;
-        default: any;
-    };
 }>> & Readonly<{}>, {
     pagination: Record<string, any>;
-    navigate: Function;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
 
 export default component;
