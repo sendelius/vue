@@ -90,5 +90,12 @@ export default defineConfig({
                 }
             }
         }
-    }
+    },
+    resolve: {
+        alias: {
+            vuedraggable: fileURLToPath(
+                import.meta.resolve('vuedraggable/src/vuedraggable.js')
+            ),
+        },
+    },
 })
