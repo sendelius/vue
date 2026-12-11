@@ -59,11 +59,11 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     onConfirm?: (...args: any[]) => any;
     onCancel?: (...args: any[]) => any;
 }>, {
+    title: string;
     content: string;
     cancelAction: boolean;
     cancelText: string;
     cancelVariant: string;
-    title: string;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
 
 export default component;

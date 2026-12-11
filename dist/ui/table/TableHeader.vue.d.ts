@@ -63,8 +63,10 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     "update:defaultQuickFilter": (...args: any[]) => void;
     "update:columns": (...args: any[]) => void;
     "apply-filter": (...args: any[]) => void;
-    "update:sort": (...args: any[]) => void;
+    "reset-filter": (...args: any[]) => void;
+    "reset-quick-filter": (...args: any[]) => void;
     "reset-settings": (...args: any[]) => void;
+    "update:sort": (...args: any[]) => void;
 }, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
     id: {
         type: StringConstructor;
@@ -120,8 +122,10 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     "onUpdate:defaultQuickFilter"?: (...args: any[]) => any;
     "onUpdate:columns"?: (...args: any[]) => any;
     "onApply-filter"?: (...args: any[]) => any;
-    "onUpdate:sort"?: (...args: any[]) => any;
+    "onReset-filter"?: (...args: any[]) => any;
+    "onReset-quick-filter"?: (...args: any[]) => any;
     "onReset-settings"?: (...args: any[]) => any;
+    "onUpdate:sort"?: (...args: any[]) => any;
 }>, {
     sort: Record<string, any>;
     filters: Record<string, any>;

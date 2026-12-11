@@ -28,7 +28,19 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: BooleanConstructor;
         default: boolean;
     };
-}>, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
+    disabled: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    manual: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+}>, {
+    open: () => void;
+    close: () => void;
+    updatePosition: typeof updatePosition;
+}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
     open: (...args: any[]) => void;
     close: (...args: any[]) => void;
 }, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
@@ -49,14 +61,25 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: BooleanConstructor;
         default: boolean;
     };
+    disabled: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    manual: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
 }>> & Readonly<{
     onOpen?: (...args: any[]) => any;
     onClose?: (...args: any[]) => any;
 }>, {
+    disabled: boolean;
     position: string;
     offset: number;
     maxHeight: number;
     matchWidth: boolean;
+    manual: boolean;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
+declare function updatePosition(): Promise<void>;
 
 export default component;

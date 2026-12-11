@@ -10,7 +10,7 @@ function t(e, t) {
 function n(n, r, i) {
 	return n.filter((n) => {
 		for (let [a, o] of Object.entries(r)) {
-			if (o === "" || o == null) continue;
+			if (o === "" || o == null || Array.isArray(o) && o.length === 0) continue;
 			let r = i[a];
 			if (!r) continue;
 			let s = n[r.field || a];
@@ -19,7 +19,13 @@ function n(n, r, i) {
 					if (!e(s, o)) return !1;
 					break;
 				case "select":
-					if (String(s ?? "") !== String(o)) return !1;
+					let n = Array.isArray(o) ? o : [o];
+					if (r.matchField) {
+						if (!n.flatMap((e) => {
+							let t = r.options?.find((t) => String(t.value) === String(e))?.[r.matchField];
+							return Array.isArray(t) ? t : t == null ? [] : [t];
+						}).some((e) => String(s ?? "") === String(e))) return !1;
+					} else if (!n.some((e) => String(s ?? "") === String(e))) return !1;
 					break;
 				case "date":
 					if (!t(s, o)) return !1;
@@ -36,7 +42,7 @@ function n(n, r, i) {
 	});
 }
 function r(e, t) {
-	let n = t.sort.key || "", r = t.sort.type || "asc";
+	let n = t.sort.key || t.defaultSort.key || "", r = t.sort.type || t.defaultSort.type || "asc";
 	if (!t.allowed.includes(n)) throw Error("Недопустимое поле сортировки");
 	return e.sort((e, t) => {
 		let i = e[n], a = t[n];

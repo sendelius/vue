@@ -14,9 +14,7 @@ declare function __VLS_template(): {
             item: any;
         }) => any;
     } & {
-        notFound?: (props: {
-            class: string;
-        }) => any;
+        notFound?: (props: {}) => any;
     } & {
         iconPaginationPrev?: (props: {}) => any;
     } & {
@@ -24,9 +22,7 @@ declare function __VLS_template(): {
     } & {
         iconFooterActions?: (props: {}) => any;
     } & {
-        empty?: (props: {
-            class: string;
-        }) => any;
+        empty?: (props: {}) => any;
     };
 };
 declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
@@ -71,6 +67,7 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         default: () => {};
     };
 }>, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
+    search: (...args: any[]) => void;
     "update:filters": (...args: any[]) => void;
     "update:sort": (...args: any[]) => void;
 }, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
@@ -115,6 +112,7 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         default: () => {};
     };
 }>> & Readonly<{
+    onSearch?: (...args: any[]) => any;
     "onUpdate:filters"?: (...args: any[]) => any;
     "onUpdate:sort"?: (...args: any[]) => any;
 }>, {

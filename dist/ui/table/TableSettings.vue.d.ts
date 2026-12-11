@@ -20,7 +20,9 @@ declare const component: import('vue').DefineComponent<import('vue').ExtractProp
     "update:defaultQuickFilter": (...args: any[]) => void;
     "update:columns": (...args: any[]) => void;
     "apply-filter": (...args: any[]) => void;
-    reset: (...args: any[]) => void;
+    "reset-filter": (...args: any[]) => void;
+    "reset-quick-filter": (...args: any[]) => void;
+    "reset-settings": (...args: any[]) => void;
 }, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
     filters: {
         type: ObjectConstructor;
@@ -43,7 +45,9 @@ declare const component: import('vue').DefineComponent<import('vue').ExtractProp
     "onUpdate:defaultQuickFilter"?: (...args: any[]) => any;
     "onUpdate:columns"?: (...args: any[]) => any;
     "onApply-filter"?: (...args: any[]) => any;
-    onReset?: (...args: any[]) => any;
+    "onReset-filter"?: (...args: any[]) => any;
+    "onReset-quick-filter"?: (...args: any[]) => any;
+    "onReset-settings"?: (...args: any[]) => any;
 }>, {
     filters: Record<string, any>;
     quickFilters: unknown[];

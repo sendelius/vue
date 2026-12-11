@@ -1,6 +1,6 @@
-import { Teleport as e, Transition as t, computed as n, createBlock as r, createCommentVNode as i, createElementBlock as a, createElementVNode as o, createVNode as s, nextTick as c, normalizeClass as l, normalizeStyle as u, onBeforeUnmount as d, openBlock as f, ref as p, renderSlot as m, watch as h, withCtx as g, withModifiers as _ } from "vue";
+import { Teleport as e, Transition as t, computed as n, createBlock as r, createCommentVNode as i, createElementBlock as a, createElementVNode as o, createVNode as s, nextTick as c, normalizeClass as l, normalizeStyle as u, onBeforeUnmount as d, onMounted as f, openBlock as p, ref as m, renderSlot as h, watch as g, withCtx as _, withModifiers as v } from "vue";
 import '../../Dropdown.css';// src/ui/dropdown/Dropdown.vue
-var v = { class: "dropdown__body" }, y = {
+var y = { class: "dropdown__body" }, b = "snd-dropdown-open", x = {
 	__name: "Dropdown",
 	props: {
 		position: {
@@ -19,75 +19,97 @@ var v = { class: "dropdown__body" }, y = {
 		matchWidth: {
 			type: Boolean,
 			default: !1
+		},
+		disabled: {
+			type: Boolean,
+			default: !1
+		},
+		manual: {
+			type: Boolean,
+			default: !1
 		}
 	},
 	emits: ["open", "close"],
-	setup(y, { emit: b }) {
-		let x = y, S = b, C = p(null), w = p(null), T = p(null), E = p(!1), D = p({
+	setup(x, { expose: S, emit: C }) {
+		let w = x, T = C, E = m(null), D = m(null), O = m(null), k = m(!1), A = m({
 			top: 0,
 			left: 0,
 			width: 0,
 			placement: "bottom",
-			maxHeight: x.maxHeight,
+			maxHeight: w.maxHeight,
 			arrowLeft: 0
-		}), O = n(() => ({
+		}), j = Symbol("dropdown"), M = n(() => ({
 			position: "fixed",
-			top: `${D.value.top}px`,
-			left: `${D.value.left}px`,
-			...x.matchWidth ? { width: `${D.value.width}px` } : {},
-			maxHeight: `${D.value.maxHeight}px`,
-			"--dropdown-arrow-left": `${D.value.arrowLeft}px`
+			top: `${A.value.top}px`,
+			left: `${A.value.left}px`,
+			...w.matchWidth ? { width: `${A.value.width}px` } : {},
+			maxHeight: `${A.value.maxHeight}px`,
+			"--dropdown-arrow-left": `${A.value.arrowLeft}px`
 		}));
-		function k(e) {
-			E.value = e;
+		function N(e) {
+			e && w.disabled || (e && window.dispatchEvent(new CustomEvent(b, { detail: j })), k.value = e);
 		}
-		function A() {
-			if (!C.value || !T.value) return;
-			let e = x.offset + 6, t = C.value.getBoundingClientRect(), n = T.value.getBoundingClientRect(), r = window.innerHeight, i = window.innerWidth, a = r - t.bottom - e, o = t.top - e, s = a >= n.height || a >= o ? "bottom" : "top", c = s === "bottom" ? a : o, l = Math.max(0, Math.min(x.maxHeight, c)), u = Math.min(n.height, l), d = s === "bottom" ? t.bottom + e : t.top - e - u, f = x.position === "left" ? t.left : t.right - n.width;
-			f = Math.max(8, Math.min(f, i - n.width - 8));
-			let p = t.left + t.width / 2 - f;
-			D.value = {
-				top: d,
-				left: f,
+		function P(e) {
+			e.detail !== j && N(!1);
+		}
+		async function F() {
+			if (!E.value || !O.value) return;
+			let e = w.offset + 10, t = E.value.getBoundingClientRect();
+			if (w.matchWidth && A.value.width !== t.width && (A.value.width = t.width, await c()), !O.value) return;
+			let n = O.value.getBoundingClientRect(), r = window.innerHeight, i = window.innerWidth, a = r - t.bottom - e, o = t.top - e, s = a >= n.height || a >= o ? "bottom" : "top", l = s === "bottom" ? a : o, u = Math.max(0, Math.min(w.maxHeight, l)), d = Math.min(n.height, u), f = s === "bottom" ? t.bottom + e : t.top - e - d, p = w.position === "left" ? t.left : t.right - n.width;
+			p = Math.max(8, Math.min(p, i - n.width - 8));
+			let m = t.left + t.width / 2 - p;
+			A.value = {
+				top: f,
+				left: p,
 				width: t.width,
 				placement: s,
-				maxHeight: l,
-				arrowLeft: p
+				maxHeight: u,
+				arrowLeft: m
 			};
 		}
-		function j(e) {
+		function I(e) {
 			let t = e.composedPath();
-			!t.includes(C.value) && !t.includes(T.value) && k(!1);
+			!t.includes(E.value) && !t.includes(O.value) && N(!1);
 		}
-		function M(e) {
-			e.key === "Escape" && E.value && k(!1);
+		function L(e) {
+			e.key === "Escape" && k.value && N(!1);
 		}
-		function N() {
-			E.value && A();
+		function R() {
+			k.value && F();
 		}
-		return h(E, async (e) => {
-			e ? (await c(), A(), document.addEventListener("click", j), document.addEventListener("keydown", M), window.addEventListener("resize", N), window.addEventListener("scroll", N, !0), S("open")) : (document.removeEventListener("click", j), document.removeEventListener("keydown", M), window.removeEventListener("resize", N), window.removeEventListener("scroll", N, !0), S("close"));
-		}, { immediate: !0 }), d(() => {
-			document.removeEventListener("click", j), document.removeEventListener("keydown", M), window.removeEventListener("resize", N), window.removeEventListener("scroll", N, !0);
-		}), (n, c) => (f(), a("div", {
+		return S({
+			open: () => N(!0),
+			close: () => N(!1),
+			updatePosition: F
+		}), g(k, async (e) => {
+			if (e) {
+				if (await c(), !k.value) return;
+				F(), document.addEventListener("click", I), document.addEventListener("keydown", L), window.addEventListener("resize", R), window.addEventListener("scroll", R, !0), T("open");
+			} else document.removeEventListener("click", I), document.removeEventListener("keydown", L), window.removeEventListener("resize", R), window.removeEventListener("scroll", R, !0), T("close");
+		}, { immediate: !0 }), f(() => {
+			window.addEventListener(b, P);
+		}), d(() => {
+			window.removeEventListener(b, P), document.removeEventListener("click", I), document.removeEventListener("keydown", L), window.removeEventListener("resize", R), window.removeEventListener("scroll", R, !0);
+		}), (n, c) => (p(), a("div", {
 			ref_key: "root",
-			ref: C,
+			ref: E,
 			class: "dropdown"
 		}, [o("div", {
 			ref_key: "trigger",
-			ref: w,
+			ref: D,
 			class: "dropdown__trigger",
-			onClick: c[0] ||= _((e) => k(!E.value), ["stop"])
-		}, [m(n.$slots, "trigger", { isOpen: E.value })], 512), (f(), r(e, { to: "body" }, [s(t, { name: "dropdown" }, {
-			default: g(() => [E.value ? (f(), a("div", {
+			onClick: c[0] ||= v((e) => !x.manual && N(!k.value), ["stop"])
+		}, [h(n.$slots, "trigger", { isOpen: k.value })], 512), (p(), r(e, { to: "body" }, [s(t, { name: "dropdown" }, {
+			default: _(() => [k.value ? (p(), a("div", {
 				key: 0,
 				ref_key: "content",
-				ref: T,
-				class: l(["dropdown__content", `dropdown__content--${D.value.placement}`]),
-				style: u(O.value)
-			}, [c[1] ||= o("div", { class: "dropdown__arrow" }, null, -1), o("div", v, [m(n.$slots, "default", { close: () => k(!1) })])], 6)) : i("", !0)]),
+				ref: O,
+				class: l(["dropdown__content", `dropdown__content--${A.value.placement}`]),
+				style: u(M.value)
+			}, [c[1] ||= o("div", { class: "dropdown__arrow" }, null, -1), o("div", y, [h(n.$slots, "default", { close: () => N(!1) })])], 6)) : i("", !0)]),
 			_: 3
 		})]))], 512));
 	}
 };
-export { y as default };
+export { x as default };

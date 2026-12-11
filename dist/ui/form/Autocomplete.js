@@ -1,12 +1,19 @@
-import { Fragment as e, Teleport as t, createBlock as n, createCommentVNode as r, createElementBlock as i, createTextVNode as a, createVNode as o, nextTick as s, normalizeClass as c, normalizeStyle as l, onBeforeUnmount as u, onMounted as d, openBlock as f, ref as p, renderList as m, renderSlot as h, watch as g, withCtx as _, withModifiers as v } from "vue";
-import y from "./Input.js";
-import b from "../progress/Progress.js";
-import { t as x } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
+import { Fragment as e, createBlock as t, createCommentVNode as n, createElementBlock as r, createElementVNode as i, createTextVNode as a, createVNode as o, nextTick as s, normalizeClass as c, onBeforeUnmount as l, openBlock as u, ref as d, renderList as f, renderSlot as p, watch as m, withCtx as h, withModifiers as g } from "vue";
+import _ from "./Input.js";
+import v from "../progress/Progress.js";
+import y from "../dropdown/Dropdown.js";
+import { t as b } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import '../../Autocomplete.css';// src/ui/form/Autocomplete.vue
-var S = ["onMousedown"], C = {
+var x = { class: "autocomplete__content" }, S = ["onMousedown"], C = {
 	key: 0,
-	class: "autocomplete-empty"
-}, w = /*#__PURE__*/ x({
+	class: "autocomplete__empty"
+}, w = {
+	key: 1,
+	class: "autocomplete__empty"
+}, T = {
+	key: 2,
+	class: "autocomplete__loading"
+}, E = /*#__PURE__*/ b({
 	__name: "Autocomplete",
 	props: {
 		modelValue: {
@@ -36,6 +43,14 @@ var S = ["onMousedown"], C = {
 		delay: {
 			type: Number,
 			default: 300
+		},
+		disabled: {
+			type: Boolean,
+			default: !1
+		},
+		maxHeight: {
+			type: Number,
+			default: 320
 		}
 	},
 	emits: [
@@ -44,129 +59,120 @@ var S = ["onMousedown"], C = {
 		"focus",
 		"blur"
 	],
-	setup(x, { expose: w, emit: T }) {
-		let E = x, D = T, O = p(null), k = p(null), A = p(null), j = p(E.modelValue), M = p([]), N = p(-1), P = p(!1), F = p(!1), I = p(!1), L = p({}), R = p({
-			"autocomplete-dropdown__top": !1,
-			"autocomplete-dropdown__bottom": !0
-		}), z = null, B = 0, V = () => {
-			P.value = !1, M.value = [], F.value = !1, N.value = -1;
-		}, H = async () => {
-			let e = j.value;
-			if (!E.autocomplete || e.length < E.minLength) {
+	setup(b, { expose: E, emit: D }) {
+		let O = b, k = D, A = d(null), j = d(null), M = d(O.modelValue), N = d([]), P = d(-1), F = d(!1), I = d(!1), L = d(!1), R = null, z = 0, B = () => String(M.value ?? "");
+		function V() {
+			A.value?.close(), N.value = [], F.value = !1, L.value = !1, P.value = -1;
+		}
+		async function H() {
+			let e = B();
+			if (!O.autocomplete || e.length < O.minLength) {
 				V();
 				return;
 			}
-			let t = ++B;
-			I.value = !0, P.value = !0, M.value = [], F.value = !1, N.value = -1;
+			let t = ++z;
+			I.value = !0, F.value = !1, L.value = !1, P.value = -1, A.value?.open();
 			try {
-				let n = await E.autocomplete(e);
-				if (t !== B) return;
-				M.value = n ?? [], F.value = M.value.length === 0, N.value = M.value.length ? 0 : -1;
+				let n = await O.autocomplete(e);
+				if (t !== z) return;
+				N.value = n ?? [], F.value = N.value.length === 0, P.value = N.value.length ? 0 : -1;
 			} catch {
-				if (t !== B) return;
-				M.value = [], F.value = !1, N.value = -1;
+				if (t !== z) return;
+				N.value = [], F.value = !1, L.value = !0, P.value = -1;
 			} finally {
-				t === B && (I.value = !1);
+				t === z && (I.value = !1);
 			}
-			await s(), Y();
-		}, U = () => {
-			clearTimeout(z), j.value.length < E.minLength ? (B++, V(), I.value = !1) : z = setTimeout(H, E.delay);
-		}, W = (e) => {
-			V(), D("select", e);
-		}, G = (e) => {
-			if (M.value.length) switch (e.key) {
+			await s(), A.value?.updatePosition();
+		}
+		function U() {
+			clearTimeout(R), z++, B().length < O.minLength ? (I.value = !1, V()) : R = setTimeout(H, O.delay);
+		}
+		function W(e) {
+			M.value = e, k("update:modelValue", e), U();
+		}
+		function G(e) {
+			z++, clearTimeout(R), V(), k("select", e);
+		}
+		function K(e) {
+			if (!N.value.length) e.key === "Escape" && V();
+			else switch (e.key) {
 				case "ArrowDown":
-					e.preventDefault(), N.value++, N.value >= M.value.length && (N.value = 0);
+					e.preventDefault(), P.value = (P.value + 1) % N.value.length;
 					break;
 				case "ArrowUp":
-					e.preventDefault(), N.value--, N.value < 0 && (N.value = M.value.length - 1);
+					e.preventDefault(), P.value = P.value <= 0 ? N.value.length - 1 : P.value - 1;
 					break;
 				case "Enter":
-					e.preventDefault(), N.value >= 0 && W(M.value[N.value]);
+					P.value >= 0 && (e.preventDefault(), G(N.value[P.value]));
 					break;
 				case "Escape": e.preventDefault(), V();
 			}
-		}, K = async (e) => {
-			D("focus", e), j.value.length >= E.minLength && (P.value = !0, await s(), Y());
-		}, q = (e) => {
-			D("blur", e);
-		}, J = (e) => {
-			O.value?.contains(e.target) || A.value?.contains(e.target) || V();
-		}, Y = () => {
-			if (!O.value) return;
-			let e = O.value.getBoundingClientRect(), t = A.value?.offsetHeight ?? 0, n = window.innerHeight - e.bottom, r = e.top;
-			t && n < t && r >= t ? (L.value = {
-				bottom: `${window.innerHeight - e.top}px`,
-				left: `${e.left}px`,
-				width: `${e.width}px`,
-				top: "auto"
-			}, R.value = {
-				"autocomplete-dropdown__top": !0,
-				"autocomplete-dropdown__bottom": !1
-			}) : (L.value = {
-				top: `${e.bottom}px`,
-				left: `${e.left}px`,
-				width: `${e.width}px`,
-				bottom: "auto"
-			}, R.value = {
-				"autocomplete-dropdown__top": !1,
-				"autocomplete-dropdown__bottom": !0
-			});
-		};
-		g(() => E.modelValue, (e) => {
-			j.value = e;
-		}), g(() => E.modelValue, (e) => {
-			j.value = e;
-		});
-		let X = (e) => {
-			j.value = e, D("update:modelValue", e), U();
-		};
-		return d(() => {
-			document.addEventListener("mousedown", J), window.addEventListener("resize", Y), window.addEventListener("scroll", Y, !0);
-		}), u(() => {
-			clearTimeout(z), document.removeEventListener("mousedown", J), window.removeEventListener("resize", Y), window.removeEventListener("scroll", Y, !0);
-		}), w({
-			focus: () => k.value?.focus(),
-			blur: () => k.value?.blur()
-		}), (s, u) => (f(), i("div", {
-			ref_key: "autocomplete",
-			ref: O,
-			class: c(["autocomplete", { "show-dropdown": P.value && (M.value.length || F.value) }])
-		}, [o(y, {
-			ref_key: "input",
-			ref: k,
-			"model-value": j.value,
-			label: x.label,
-			error: x.error,
-			required: x.required,
-			autocompleteOff: "",
-			"onUpdate:modelValue": X,
-			onFocus: K,
-			onBlur: q,
-			onKeydown: G
+		}
+		async function q(e) {
+			k("focus", e), B().length >= O.minLength && (N.value.length ? A.value?.open() : U());
+		}
+		function J(e) {
+			k("blur", e);
+		}
+		return m(() => O.modelValue, (e) => {
+			M.value = e;
+		}), m(() => O.disabled, (e) => {
+			e && (z++, clearTimeout(R), I.value = !1, V());
+		}), l(() => {
+			clearTimeout(R), z++;
+		}), E({
+			focus: () => j.value?.focus(),
+			blur: () => j.value?.blur(),
+			open: () => A.value?.open(),
+			close: V
+		}), (s, l) => (u(), t(y, {
+			ref_key: "dropdown",
+			ref: A,
+			class: "autocomplete",
+			manual: "",
+			disabled: b.disabled,
+			"max-height": b.maxHeight,
+			"match-width": !0
 		}, {
-			before: _(() => [h(s.$slots, "before", {}, void 0, !0)]),
-			after: _(() => [o(b, { show: I.value }, null, 8, ["show"]), (f(), n(t, { to: "body" }, [P.value && (M.value.length || F.value) ? (f(), i("div", {
-				key: 0,
-				ref_key: "dropdown",
-				ref: A,
-				class: c(["autocomplete-dropdown", R.value]),
-				style: l(L.value)
-			}, [(f(!0), i(e, null, m(M.value, (e, t) => (f(), i("div", {
-				key: e.id,
-				class: c({ active: t === N.value }),
-				onMousedown: v((t) => W(e), ["prevent"])
-			}, [h(s.$slots, "default", {
-				item: e,
-				index: t
-			}, void 0, !0)], 42, S))), 128)), F.value ? (f(), i("div", C, [h(s.$slots, "empty", {}, () => [u[0] ||= a(" Ничего не найдено ", -1)], !0)])) : r("", !0)], 6)) : r("", !0)]))]),
+			trigger: h(() => [o(_, {
+				ref_key: "input",
+				ref: j,
+				"model-value": M.value,
+				label: b.label,
+				error: b.error,
+				required: b.required,
+				disabled: b.disabled,
+				autocompleteOff: "",
+				"onUpdate:modelValue": W,
+				onFocus: q,
+				onBlur: J,
+				onKeydown: K
+			}, {
+				before: h(() => [p(s.$slots, "before", {}, void 0, !0)]),
+				after: h(() => [o(v, { show: I.value }, null, 8, ["show"])]),
+				_: 3
+			}, 8, [
+				"model-value",
+				"label",
+				"error",
+				"required",
+				"disabled"
+			])]),
+			default: h(() => [i("div", x, [
+				(u(!0), r(e, null, f(N.value, (e, t) => (u(), r("div", {
+					key: e.id ?? t,
+					class: c(["autocomplete__option", { "autocomplete__option--active": t === P.value }]),
+					onMousedown: g((t) => G(e), ["prevent"])
+				}, [p(s.$slots, "default", {
+					item: e,
+					index: t
+				}, void 0, !0)], 42, S))), 128)),
+				F.value ? (u(), r("div", C, [p(s.$slots, "empty", {}, () => [l[0] ||= a(" Ничего не найдено ", -1)], !0)])) : n("", !0),
+				L.value ? (u(), r("div", w, [p(s.$slots, "error", {}, () => [l[1] ||= a(" Не удалось загрузить данные ", -1)], !0)])) : n("", !0),
+				I.value && !N.value.length ? (u(), r("div", T, " Загрузка... ")) : n("", !0)
+			])]),
 			_: 3
-		}, 8, [
-			"model-value",
-			"label",
-			"error",
-			"required"
-		])], 2));
+		}, 8, ["disabled", "max-height"]));
 	}
-}, [["__scopeId", "data-v-3f27a41f"]]);
-export { w as default };
+}, [["__scopeId", "data-v-19f02b9b"]]);
+export { E as default };

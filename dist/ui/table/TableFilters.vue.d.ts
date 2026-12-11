@@ -16,6 +16,7 @@ declare const component: import('vue').DefineComponent<import('vue').ExtractProp
         default: boolean;
     };
 }>, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
+    search: (...args: any[]) => void;
     "update:filters": (...args: any[]) => void;
 }, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
     columns: {
@@ -35,6 +36,7 @@ declare const component: import('vue').DefineComponent<import('vue').ExtractProp
         default: boolean;
     };
 }>> & Readonly<{
+    onSearch?: (...args: any[]) => any;
     "onUpdate:filters"?: (...args: any[]) => any;
 }>, {
     filters: Record<string, any>;

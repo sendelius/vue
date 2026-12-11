@@ -9,6 +9,8 @@ declare function __VLS_template(): {
         }) => any;
     } & {
         empty?: (props: {}) => any;
+    } & {
+        error?: (props: {}) => any;
     };
 };
 declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
@@ -40,9 +42,19 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: NumberConstructor;
         default: number;
     };
+    disabled: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    maxHeight: {
+        type: NumberConstructor;
+        default: number;
+    };
 }>, {
-    focus: () => void;
-    blur: () => void;
+    focus: () => any;
+    blur: () => any;
+    open: () => any;
+    close: typeof hide;
 }, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
     "update:modelValue": (...args: any[]) => void;
     focus: (...args: any[]) => void;
@@ -77,6 +89,14 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: NumberConstructor;
         default: number;
     };
+    disabled: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    maxHeight: {
+        type: NumberConstructor;
+        default: number;
+    };
 }>> & Readonly<{
     "onUpdate:modelValue"?: (...args: any[]) => any;
     onFocus?: (...args: any[]) => any;
@@ -86,10 +106,13 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     label: string | boolean;
     required: boolean;
     modelValue: string | number;
+    disabled: boolean;
     error: string;
+    maxHeight: number;
     autocomplete: Function;
     minLength: number;
     delay: number;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
+declare function hide(): void;
 
 export default component;

@@ -2,7 +2,7 @@ import { Fragment as e, createCommentVNode as t, createElementBlock as n, create
 import y from "../form/Checkbox.js";
 import b from "../btn/Btn.js";
 import x from "../dropdown/Dropdown.js";
-import S from "./TableSettings.js";
+import { t as S } from "../../TableSettings-DQeF7sTq.js";
 import { t as C } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import '../../TableHeader.css';// src/ui/table/TableHeader.vue
 var w = ["onClick"], T = { class: "table-row__sortable-title" }, E = {
@@ -88,6 +88,8 @@ var w = ["onClick"], T = { class: "table-row__sortable-title" }, E = {
 		"update:defaultQuickFilter",
 		"update:columns",
 		"apply-filter",
+		"reset-filter",
+		"reset-quick-filter",
 		"reset-settings"
 	],
 	setup(C, { expose: O, emit: k }) {
@@ -183,13 +185,16 @@ var w = ["onClick"], T = { class: "table-row__sortable-title" }, E = {
 				onClick: (e) => W(o.key)
 			}, [
 				r("div", T, _(o.title), 1),
-				A.sort?.key === o.key && A.sort?.type === "desc" ? g(c.$slots, "iconHeaderSortDesc", {}, () => [d[5] ||= i("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"table-header-icon\" data-v-758ec9eb><path d=\"M4 6l9 0\" data-v-758ec9eb></path><path d=\"M4 12l7 0\" data-v-758ec9eb></path><path d=\"M4 18l7 0\" data-v-758ec9eb></path><path d=\"M15 15l3 3l3 -3\" data-v-758ec9eb></path><path d=\"M18 6l0 12\" data-v-758ec9eb></path></svg>", 1)], !0, 0) : t("", !0),
-				A.sort?.key === o.key && A.sort?.type === "asc" ? g(c.$slots, "iconHeaderSortAsc", {}, () => [d[6] ||= i("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"table-header-icon\" data-v-758ec9eb><path d=\"M4 6l7 0\" data-v-758ec9eb></path><path d=\"M4 12l7 0\" data-v-758ec9eb></path><path d=\"M4 18l9 0\" data-v-758ec9eb></path><path d=\"M15 9l3 -3l3 3\" data-v-758ec9eb></path><path d=\"M18 6l0 12\" data-v-758ec9eb></path></svg>", 1)], !0, 1) : t("", !0)
+				A.sort?.key === o.key && A.sort?.type === "desc" ? g(c.$slots, "iconHeaderSortDesc", {}, () => [d[7] ||= i("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"table-header-icon\" data-v-93d3eb0d><path d=\"M4 6l9 0\" data-v-93d3eb0d></path><path d=\"M4 12l7 0\" data-v-93d3eb0d></path><path d=\"M4 18l7 0\" data-v-93d3eb0d></path><path d=\"M15 15l3 3l3 -3\" data-v-93d3eb0d></path><path d=\"M18 6l0 12\" data-v-93d3eb0d></path></svg>", 1)], !0, 0) : t("", !0),
+				A.sort?.key === o.key && A.sort?.type === "asc" ? g(c.$slots, "iconHeaderSortAsc", {}, () => [d[8] ||= i("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"table-header-icon\" data-v-93d3eb0d><path d=\"M4 6l7 0\" data-v-93d3eb0d></path><path d=\"M4 12l7 0\" data-v-93d3eb0d></path><path d=\"M4 18l9 0\" data-v-93d3eb0d></path><path d=\"M15 9l3 -3l3 3\" data-v-93d3eb0d></path><path d=\"M18 6l0 12\" data-v-93d3eb0d></path></svg>", 1)], !0, 1) : t("", !0)
 			], 8, w)) : (p(), n(e, { key: 1 }, [a(_(o.title), 1)], 64))], 16))), 128)),
 			r("div", {
 				class: "table-actions",
 				style: u(L.value)
-			}, [o(x, { position: "right" }, {
+			}, [o(x, {
+				position: "right",
+				"max-height": "600"
+			}, {
 				trigger: v((e) => [o(b, {
 					class: l(["btn-settings", { isOpen: e.isOpen }]),
 					variant: e.isOpen ? "gray" : "transparent",
@@ -197,7 +202,7 @@ var w = ["onClick"], T = { class: "table-row__sortable-title" }, E = {
 					hover: "gray",
 					title: "Настройка таблицы"
 				}, {
-					default: v(() => [e.isOpen ? (p(), n("svg", D, [...d[8] ||= [r("path", { d: "M18 6l-12 12" }, null, -1), r("path", { d: "M6 6l12 12" }, null, -1)]])) : (p(), n("svg", E, [...d[7] ||= [r("path", { d: "M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065" }, null, -1), r("path", { d: "M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" }, null, -1)]]))]),
+					default: v(() => [e.isOpen ? (p(), n("svg", D, [...d[10] ||= [r("path", { d: "M18 6l-12 12" }, null, -1), r("path", { d: "M6 6l12 12" }, null, -1)]])) : (p(), n("svg", E, [...d[9] ||= [r("path", { d: "M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065" }, null, -1), r("path", { d: "M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" }, null, -1)]]))]),
 					_: 2
 				}, 1032, ["variant", "class"])]),
 				default: v(() => [o(S, {
@@ -209,7 +214,9 @@ var w = ["onClick"], T = { class: "table-row__sortable-title" }, E = {
 					"onUpdate:defaultQuickFilter": d[1] ||= (e) => j("update:defaultQuickFilter", e),
 					"onUpdate:columns": d[2] ||= (e) => j("update:columns", e),
 					onApplyFilter: d[3] ||= (e) => j("apply-filter", e),
-					onReset: d[4] ||= (e) => j("reset-settings")
+					onResetFilter: d[4] ||= (e) => j("reset-filter"),
+					onResetQuickFilter: d[5] ||= (e) => j("reset-quick-filter"),
+					onResetSettings: d[6] ||= (e) => j("reset-settings")
 				}, null, 8, [
 					"filters",
 					"quick-filters",
@@ -225,5 +232,5 @@ var w = ["onClick"], T = { class: "table-row__sortable-title" }, E = {
 			style: u(F.value)
 		}, null, 4)], 64));
 	}
-}, [["__scopeId", "data-v-758ec9eb"]]);
+}, [["__scopeId", "data-v-93d3eb0d"]]);
 export { O as default };

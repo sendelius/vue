@@ -9729,7 +9729,7 @@ var Nc = {
 		}, x = (e) => {
 			p.value = !1, f.value = !e;
 		}, S = (e) => {
-			i.required && f.value && (console.log("handleBlur", _.value, /* @__PURE__ */ new Date()), _.value = /* @__PURE__ */ new Date()), s("blur", e);
+			i.required && f.value && (_.value = /* @__PURE__ */ new Date()), s("blur", e);
 		};
 		t({
 			focus: () => c.value?.focus(),
@@ -9788,5 +9788,5 @@ var Nc = {
 			M(t.$slots, "after", {}, void 0, !0)
 		], 2));
 	}
-}, [["__scopeId", "data-v-cc71fe1c"]]);
+}, [["__scopeId", "data-v-0afb353b"]]);
 export { Lc as t };
