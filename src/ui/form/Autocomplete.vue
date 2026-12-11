@@ -1,7 +1,10 @@
+
 <script setup>
-import {nextTick, onBeforeUnmount, onMounted, ref, watch} from "vue"
-import Input from "./Input.vue"
-import Progress from "../progress/Progress.vue"
+import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
+
+import Input from './Input.vue'
+import Progress from '../progress/Progress.vue'
+import Dropdown from '../dropdown/Dropdown.vue'
 
 const props = defineProps({
   modelValue: { type: [String, Number], default: '' },
@@ -11,41 +14,43 @@ const props = defineProps({
   required: { type: Boolean, default: false },
   minLength: { type: Number, default: 2 },
   delay: { type: Number, default: 300 },
+  disabled: { type: Boolean, default: false },
+  maxHeight: { type: Number, default: 320 },
 })
 
-const emit = defineEmits(['update:modelValue', 'select', 'focus', 'blur'])
+const emit = defineEmits([
+  'update:modelValue',
+  'select',
+  'focus',
+  'blur',
+])
 
-/** @type {import('vue').Ref<HTMLElement|null>} */
-const autocomplete = ref(null)
-/** @type {import('vue').Ref<InstanceType<typeof Input>|null>} */
-const input = ref(null)
-/** @type {import('vue').Ref<HTMLElement|null>} */
 const dropdown = ref(null)
+const input = ref(null)
 
 const model = ref(props.modelValue)
 const items = ref([])
 const activeIndex = ref(-1)
-const show = ref(false)
 const empty = ref(false)
 const progress = ref(false)
-const dropdownStyle = ref({})
-const dropdownClasses = ref({
-  'autocomplete-dropdown__top': false,
-  'autocomplete-dropdown__bottom': true,
-})
+const loadError = ref(false)
 
 let timer = null
 let requestId = 0
 
-const hide = () => {
-  show.value = false
+const query = () => String(model.value ?? '')
+
+function hide() {
+  dropdown.value?.close()
+
   items.value = []
   empty.value = false
+  loadError.value = false
   activeIndex.value = -1
 }
 
-const load = async () => {
-  const value = model.value
+async function load() {
+  const value = query()
 
   if (!props.autocomplete || value.length < props.minLength) {
     hide()
@@ -53,22 +58,28 @@ const load = async () => {
   }
 
   const id = ++requestId
+
   progress.value = true
-  show.value = true
-  items.value = []
   empty.value = false
+  loadError.value = false
   activeIndex.value = -1
+
+  dropdown.value?.open()
 
   try {
     const response = await props.autocomplete(value)
+
     if (id !== requestId) return
+
     items.value = response ?? []
     empty.value = items.value.length === 0
     activeIndex.value = items.value.length ? 0 : -1
   } catch {
     if (id !== requestId) return
+
     items.value = []
     empty.value = false
+    loadError.value = true
     activeIndex.value = -1
   } finally {
     if (id === requestId) {
@@ -77,48 +88,64 @@ const load = async () => {
   }
 
   await nextTick()
-  updateDropdownPosition()
+  dropdown.value?.updatePosition()
 }
 
-const schedule = () => {
+function schedule() {
   clearTimeout(timer)
-  if (model.value.length < props.minLength) {
-    requestId++
-    hide()
+  requestId++
+
+  const value = query()
+
+  if (value.length < props.minLength) {
     progress.value = false
+    hide()
     return
   }
+
   timer = setTimeout(load, props.delay)
 }
 
-const select = (item) => {
+function change(value) {
+  model.value = value
+  emit('update:modelValue', value)
+  schedule()
+}
+
+function select(item) {
+  requestId++
+  clearTimeout(timer)
+
   hide()
   emit('select', item)
 }
 
-const keydown = (event) => {
-  if (!items.value.length) return
+function keydown(event) {
+  if (!items.value.length) {
+    if (event.key === 'Escape') hide()
+    return
+  }
+
   switch (event.key) {
     case 'ArrowDown':
       event.preventDefault()
-      activeIndex.value++
-      if (activeIndex.value >= items.value.length) {
-        activeIndex.value = 0
-      }
+      activeIndex.value = (activeIndex.value + 1) % items.value.length
       break
+
     case 'ArrowUp':
       event.preventDefault()
-      activeIndex.value--
-      if (activeIndex.value < 0) {
-        activeIndex.value = items.value.length - 1
-      }
+      activeIndex.value = activeIndex.value <= 0
+          ? items.value.length - 1
+          : activeIndex.value - 1
       break
+
     case 'Enter':
-      event.preventDefault()
       if (activeIndex.value >= 0) {
+        event.preventDefault()
         select(items.value[activeIndex.value])
       }
       break
+
     case 'Escape':
       event.preventDefault()
       hide()
@@ -126,196 +153,174 @@ const keydown = (event) => {
   }
 }
 
-const focus = async (event) => {
+async function focus(event) {
   emit('focus', event)
-  if (model.value.length >= props.minLength) {
-    show.value = true
-    await nextTick()
-    updateDropdownPosition()
+
+  if (query().length >= props.minLength) {
+    if (!items.value.length) {
+      schedule()
+    } else {
+      dropdown.value?.open()
+    }
   }
 }
 
-const blur = (event) => {
+function blur(event) {
   emit('blur', event)
 }
 
-const clickOutside = (event) => {
-  if (autocomplete.value?.contains(event.target)) return
-  if (dropdown.value?.contains(event.target)) return
-  hide()
-}
+watch(() => props.modelValue, value => {
+  model.value = value
+})
 
-const updateDropdownPosition = () => {
-  if (!autocomplete.value) return
-  const rect = autocomplete.value.getBoundingClientRect()
-  const dropdownHeight = dropdown.value?.offsetHeight ?? 0
-  const spaceBelow = window.innerHeight - rect.bottom
-  const spaceAbove = rect.top
-  if (dropdownHeight && spaceBelow < dropdownHeight && spaceAbove >= dropdownHeight) {
-    dropdownStyle.value = {
-      bottom: `${window.innerHeight - rect.top}px`,
-      left: `${rect.left}px`,
-      width: `${rect.width}px`,
-      top: 'auto',
-    }
-    dropdownClasses.value = {
-      'autocomplete-dropdown__top': true,
-      'autocomplete-dropdown__bottom': false,
-    }
-  } else {
-    dropdownStyle.value = {
-      top: `${rect.bottom}px`,
-      left: `${rect.left}px`,
-      width: `${rect.width}px`,
-      bottom: 'auto',
-    }
-    dropdownClasses.value = {
-      'autocomplete-dropdown__top': false,
-      'autocomplete-dropdown__bottom': true,
-    }
+watch(() => props.disabled, value => {
+  if (value) {
+    requestId++
+    clearTimeout(timer)
+    progress.value = false
+    hide()
   }
-}
-
-watch(() => props.modelValue, value => {
-  model.value = value
-})
-
-watch(() => props.modelValue, value => {
-  model.value = value
-})
-
-const change = value => {
-  model.value = value
-  emit('update:modelValue', value)
-  schedule()
-}
-
-onMounted(() => {
-  document.addEventListener('mousedown', clickOutside)
-  window.addEventListener('resize', updateDropdownPosition)
-  window.addEventListener('scroll', updateDropdownPosition, true)
 })
 
 onBeforeUnmount(() => {
   clearTimeout(timer)
-  document.removeEventListener('mousedown', clickOutside)
-  window.removeEventListener('resize', updateDropdownPosition)
-  window.removeEventListener('scroll', updateDropdownPosition, true)
+  requestId++
 })
 
 defineExpose({
   focus: () => input.value?.focus(),
   blur: () => input.value?.blur(),
+  open: () => dropdown.value?.open(),
+  close: hide,
 })
 </script>
 
 <template>
-  <div ref="autocomplete" class="autocomplete" :class="{'show-dropdown': show && (items.length || empty)}">
-    <Input
-        ref="input"
-        :model-value="model"
-        :label="label"
-        :error="error"
-        :required="required"
-        autocompleteOff
-        @update:model-value="change"
-        @focus="focus"
-        @blur="blur"
-        @keydown="keydown">
-      <template #before>
-        <slot name="before"/>
-      </template>
-      <template #after>
-        <Progress :show="progress"/>
-        <Teleport to="body">
-          <div ref="dropdown" v-if="show && (items.length || empty)" class="autocomplete-dropdown" :class="dropdownClasses" :style="dropdownStyle">
-            <div v-for="(item, index) in items" :key="item.id" :class="{ active: index === activeIndex }" @mousedown.prevent="select(item)">
-              <slot :item="item" :index="index"/>
-            </div>
-            <div v-if="empty" class="autocomplete-empty">
-              <slot name="empty">
-                Ничего не найдено
-              </slot>
-            </div>
-          </div>
-        </Teleport>
-      </template>
-    </Input>
-  </div>
+  <Dropdown
+      ref="dropdown"
+      class="autocomplete"
+      manual
+      :disabled="disabled"
+      :max-height="maxHeight"
+      :match-width="true"
+  >
+    <template #trigger>
+      <Input
+          ref="input"
+          :model-value="model"
+          :label="label"
+          :error="error"
+          :required="required"
+          :disabled="disabled"
+          autocompleteOff
+          @update:model-value="change"
+          @focus="focus"
+          @blur="blur"
+          @keydown="keydown"
+      >
+        <template #before>
+          <slot name="before" />
+        </template>
+
+        <template #after>
+          <Progress :show="progress" />
+        </template>
+      </Input>
+    </template>
+
+    <template #default>
+      <div class="autocomplete__content">
+        <div
+            v-for="(item, index) in items"
+            :key="item.id ?? index"
+            class="autocomplete__option"
+            :class="{ 'autocomplete__option--active': index === activeIndex }"
+            @mousedown.prevent="select(item)"
+        >
+          <slot :item="item" :index="index" />
+        </div>
+
+        <div v-if="empty" class="autocomplete__empty">
+          <slot name="empty">
+            Ничего не найдено
+          </slot>
+        </div>
+
+        <div v-if="loadError" class="autocomplete__empty">
+          <slot name="error">
+            Не удалось загрузить данные
+          </slot>
+        </div>
+
+        <div v-if="progress && !items.length" class="autocomplete__loading">
+          Загрузка...
+        </div>
+      </div>
+    </template>
+  </Dropdown>
 </template>
 
 <style scoped lang="scss">
 .autocomplete {
-  position: relative;
+  display: block;
   width: 100%;
-  z-index: 4;
-  &.show-dropdown {
-    z-index: 51;
+
+  :deep(.dropdown__trigger) {
+    display: block;
+    width: 100%;
   }
+
   :deep(.input) {
     input {
       padding-right: 30px;
     }
   }
+
   :deep(.progress) {
     position: absolute;
     top: 13px;
     right: 10px;
     z-index: 3;
   }
-  &-dropdown {
-    position: fixed;
-    z-index: 50;
-    text-align: left;
-    border-radius: 8px;
-    background: var(--snd-input);
-    font-size: 0.9231rem;
-    box-shadow: 0 8px 24px var(--snd-shadow-secondary);
+
+  &__content {
     display: flex;
     flex-direction: column;
     gap: 2px;
-    padding: 2px;
-    & > div {
-      padding: 3px 5px;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.1538rem;
-      font-weight: 600;
-      color: var(--snd-text-primary);
+  }
+
+  &__option {
+    padding: 3px 5px;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1538rem;
+    font-weight: 600;
+    color: var(--snd-text-primary);
+    border-radius: 5px;
+    cursor: pointer;
+
+    :deep(small) {
+      font-size: 0.8461rem;
+      font-weight: normal;
+      color: var(--autocomplete-small-color);
+    }
+
+    &--active,
+    &:hover {
+      background: var(--snd-accent-primary);
+      color: var(--snd-text-white);
+
       :deep(small) {
-        font-size: 0.8461rem;
-        font-weight: normal;
-        color: var(--autocomplete-small-color);
-      }
-      &.active,
-      &:hover {
-        background: var(--snd-accent-primary);
-        color: var(--snd-text-white);
-        border-radius: 5px;
-        cursor: pointer;
-        :deep(small) {
-          color: var(--autocomplete-small-hover-color);
-        }
-      }
-      &.autocomplete-empty {
-        font-weight: normal;
-        &.active,
-        &:hover {
-          background: none;
-          border-radius: 0;
-          cursor: default;
-          color: var(--snd-text-primary);
-        }
+        color: var(--autocomplete-small-hover-color);
       }
     }
-    &__bottom {
-      padding: 20px 2px 7px 2px;
-      margin-top: -14px;
-    }
-    &__top {
-      padding: 7px 2px 30px 2px;
-      margin-bottom: -14px;
-    }
+  }
+
+  &__empty,
+  &__loading {
+    padding: 8px 5px;
+    color: var(--snd-text-secondary);
+    font-weight: normal;
   }
 }
 </style>

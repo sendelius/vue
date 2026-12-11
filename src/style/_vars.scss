@@ -87,10 +87,10 @@
     --snd-table-block-bg: #122136;
     --snd-table-shadow-header: rgba(17, 20, 36, 0.8);
     --snd-table-shadow-items: rgba(18, 33, 54, 0.8);
-    --snd-date-bg: #122136;
+    --snd-date-bg: color-mix(in srgb, #14182c 99%, #fff);
     --snd-date-hover: #1e3452;
     --snd-warning: #f0bd4f;
-    --snd-dropdown: #122136;
+    --snd-dropdown: color-mix(in srgb, #14182c 99%, #fff);
     --snd-dropdown-shadow: rgba(0, 0, 0, 0.25);
   }
 }

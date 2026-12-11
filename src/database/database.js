@@ -14,7 +14,7 @@ function matchesDateRange(value, range) {
 export function applyFilters(items, filters, config) {
     return items.filter(item => {
         for (const [key, value] of Object.entries(filters)) {
-            if (value === '' || value === null || value === undefined) {
+            if (value === '' || value === null || value === undefined || (Array.isArray(value) && value.length === 0)) {
                 continue
             }
 
@@ -32,7 +32,19 @@ export function applyFilters(items, filters, config) {
                     }
                     break
                 case 'select':
-                    if (String(itemValue ?? '') !== String(value)) {
+                    const selected = Array.isArray(value) ? value : [value]
+                    if (definition.matchField) {
+                        const matchValues = selected.flatMap(selectedValue => {
+                            const option = definition.options?.find(
+                                option => String(option.value) === String(selectedValue)
+                            )
+                            const match = option?.[definition.matchField]
+                            return Array.isArray(match) ? match : match != null ? [match] : []
+                        })
+                        if (!matchValues.some(match => String(itemValue ?? '') === String(match))) {
+                            return false
+                        }
+                    } else if (!selected.some(selected => String(itemValue ?? '') === String(selected))) {
                         return false
                     }
                     break
@@ -63,8 +75,8 @@ export function applyFilters(items, filters, config) {
 }
 
 export function applySort(items, config) {
-    const key = config.sort.key || ''
-    const type = config.sort.type || 'asc'
+    const key = config.sort.key || config.defaultSort.key || ''
+    const type = config.sort.type || config.defaultSort.type || 'asc'
 
     if (!config.allowed.includes(key)) {
         throw new Error('Недопустимое поле сортировки')

@@ -1,24 +1,12 @@
-
 <script setup>
 import {computed, ref} from 'vue'
+import draggable from 'vuedraggable'
 
 const props = defineProps({
-  filters: {
-    type: Object,
-    default: () => ({})
-  },
-  quickFilters: {
-    type: Array,
-    default: () => []
-  },
-  defaultQuickFilter: {
-    type: [String, Boolean],
-    default: false
-  },
-  columns: {
-    type: Array,
-    required: true,
-  },
+  filters: { type: Object, default: () => ({}) },
+  quickFilters: { type: Array, default: () => [] },
+  defaultQuickFilter: { type: [String, Boolean], default: false },
+  columns: { type: Array, required: true },
 })
 
 const emit = defineEmits([
@@ -26,14 +14,14 @@ const emit = defineEmits([
   'update:defaultQuickFilter',
   'update:columns',
   'apply-filter',
-  'reset',
+  'reset-filter',
+  'reset-quick-filter',
+  'reset-settings',
 ])
 
-const isEditing = ref(false)
 const isCreating = ref(false)
 const editingId = ref(null)
 const filterTitle = ref('')
-const draggedFilter = ref(null)
 
 const canSave = computed(() => {
   return Object.values(props.filters).some(value => {
@@ -43,10 +31,29 @@ const canSave = computed(() => {
 const editableColumns = computed(() => {
   return props.columns.filter(column => !column.locked)
 })
+const draggableColumns = computed({
+  get: () => editableColumns.value,
+  set: (columns) => {
+    let index = 0
+
+    const result = props.columns.map(column => {
+      if (column.locked) return column
+
+      return columns[index++]
+    })
+
+    emit('update:columns', result)
+  },
+})
 
 const updateFilters = (filters) => {
   emit('update:quickFilters', filters)
 }
+
+const draggableQuickFilters = computed({
+  get: () => props.quickFilters,
+  set: updateFilters,
+})
 
 const saveFilter = () => {
   const title = filterTitle.value.trim()
@@ -61,13 +68,13 @@ const saveFilter = () => {
     filters[index] = {
       ...filters[index],
       title,
-      values: {...props.filters},
+      values: { ...props.filters },
     }
   } else {
     filters.push({
       id: globalThis.crypto?.randomUUID?.() || `${Date.now()}`,
       title,
-      values: {...props.filters},
+      values: { ...props.filters },
     })
   }
 
@@ -145,7 +152,7 @@ const toggleColumn = (key, visible) => {
 
   emit('update:columns', props.columns.map(column => {
     return column.key === key
-        ? {...column, visible}
+        ? { ...column, visible }
         : column
   }))
 }
@@ -157,13 +164,19 @@ const setDefaultFilter = (id) => {
   )
 }
 
-const applyCurrentFilters = (filter) => {
-  emit('apply-filter', {...filter.values})
+const resetFilter = () => {
+  cancelEdit()
+  emit('reset-filter')
 }
 
-const reset = () => {
+const resetQuickFilter = () => {
   cancelEdit()
-  emit('reset')
+  emit('reset-quick-filter')
+}
+
+const resetSettings = () => {
+  cancelEdit()
+  emit('reset-settings')
 }
 </script>
 
@@ -176,65 +189,79 @@ const reset = () => {
         Быстрые фильтры
       </div>
 
-      <div v-if="quickFilters.length" class="table-settings-list">
-        <div
-            v-for="(filter, index) in quickFilters"
-            :key="filter.id"
-            class="table-settings-item"
-        >
-          <div class="table-settings-item-info">
-            <span class="table-settings-item-name">
-              {{ filter.title }}
-            </span>
+      <draggable
+          v-if="quickFilters.length"
+          v-model="draggableQuickFilters"
+          item-key="id"
+          tag="div"
+          class="table-settings-list"
+          handle=".table-settings-drag"
+          :animation="150"
+          ghost-class="table-settings-ghost"
+          chosen-class="table-settings-chosen"
+      >
+        <template #item="{element: filter, index}">
+          <div class="table-settings-item">
+            <div class="table-settings-item-info">
+        <span class="table-settings-item-name">
+          {{ filter.title }}
+        </span>
 
-            <span
-                v-if="defaultQuickFilter === filter.id"
-                class="table-settings-default"
-            >
-              Стартовый
-            </span>
-          </div>
+              <span
+                  v-if="defaultQuickFilter === filter.id"
+                  class="table-settings-default"
+              >
+          Стартовый
+        </span>
+            </div>
 
-          <template v-if="isEditing">
             <div class="table-settings-actions">
+          <span
+              class="table-settings-drag"
+              title="Перетащить"
+          >⠿</span>
+
               <button
                   type="button"
                   title="Переместить вверх"
                   :disabled="index === 0"
                   @click="moveFilter(index, -1)"
-              >↑</button>
+              >↑
+              </button>
 
               <button
                   type="button"
                   title="Переместить вниз"
                   :disabled="index === quickFilters.length - 1"
                   @click="moveFilter(index, 1)"
-              >↓</button>
+              >↓
+              </button>
+
+              <button
+                  type="button"
+                  title="Сделать стартовым"
+                  :class="{active: defaultQuickFilter === filter.id}"
+                  @click="setDefaultFilter(filter.id)"
+              >★
+              </button>
 
               <button
                   type="button"
                   title="Редактировать"
                   @click="editFilter(filter)"
-              >✎</button>
+              >✎
+              </button>
 
               <button
                   type="button"
                   title="Удалить"
                   @click="deleteFilter(filter.id)"
-              >×</button>
+              >×
+              </button>
             </div>
-          </template>
-
-          <template v-else>
-            <button
-                type="button"
-                title="Сделать стартовым"
-                :class="{active: defaultQuickFilter === filter.id}"
-                @click="setDefaultFilter(filter.id)"
-            >★</button>
-          </template>
-        </div>
-      </div>
+          </div>
+        </template>
+      </draggable>
 
       <div v-else class="table-settings-empty">
         Нет сохранённых фильтров
@@ -270,14 +297,14 @@ const reset = () => {
         >
           + Сохранить текущие фильтры
         </button>
-
-        <button
-            type="button"
-            @click="isEditing = !isEditing"
-        >
-          {{ isEditing ? 'Готово' : 'Редактировать' }}
-        </button>
       </div>
+      <button
+          type="button"
+          class="table-settings-reset"
+          @click="resetQuickFilter"
+      >
+        Сбросить настройки быстрых фильтров
+      </button>
     </section>
 
     <!-- Колонки -->
@@ -286,51 +313,67 @@ const reset = () => {
         Колонки
       </div>
 
-      <div class="table-settings-list">
-        <div
-            v-for="(column, index) in editableColumns"
-            :key="column.key"
-            class="table-settings-item"
-        >
-          <label class="table-settings-column">
-            <input
-                type="checkbox"
-                :checked="column.visible !== false"
-                :disabled="column.locked"
-                @change="toggleColumn(column.key, $event.target.checked)"
-            />
-            {{ column.title }}
-          </label>
+      <draggable
+          v-model="draggableColumns"
+          item-key="key"
+          tag="div"
+          class="table-settings-list"
+          handle=".table-settings-drag"
+          :animation="150"
+          ghost-class="table-settings-ghost"
+          chosen-class="table-settings-chosen"
+      >
+        <template #item="{element: column, index}">
+          <div class="table-settings-item">
+            <label class="table-settings-column">
+              <input
+                  type="checkbox"
+                  :checked="column.visible !== false"
+                  @change="toggleColumn(column.key, $event.target.checked)"
+              />
+              {{ column.title }}
+            </label>
 
-          <div class="table-settings-actions">
-            <button
-                type="button"
-                :disabled="index === 0"
-                title="Переместить вверх"
-                @click="moveColumn(index, -1)"
-            >↑</button>
+            <div class="table-settings-actions">
+        <span
+            class="table-settings-drag"
+            title="Перетащить"
+        >⠿</span>
 
-            <button
-                type="button"
-                :disabled="index === editableColumns.length - 1"
-                title="Переместить вниз"
-                @click="moveColumn(index, 1)"
-            >↓</button>
+              <button
+                  type="button"
+                  :disabled="index === 0"
+                  title="Переместить вверх"
+                  @click="moveColumn(index, -1)"
+              >↑
+              </button>
+
+              <button
+                  type="button"
+                  :disabled="index === editableColumns.length - 1"
+                  title="Переместить вниз"
+                  @click="moveColumn(index, 1)"
+              >↓
+              </button>
+            </div>
           </div>
-        </div>
-      </div>
+        </template>
+      </draggable>
+      <button
+          type="button"
+          class="table-settings-reset"
+          @click="resetSettings"
+      >
+        Сбросить настройки колонок
+      </button>
     </section>
 
     <!-- Сброс -->
     <section class="table-settings-section">
-      <div class="table-settings-title">
-        Сброс настроек
-      </div>
-
       <button
           type="button"
           class="table-settings-reset"
-          @click="reset"
+          @click="resetFilter"
       >
         Сбросить фильтры и сортировку
       </button>
@@ -405,6 +448,30 @@ const reset = () => {
       width: 25px;
       height: 25px;
     }
+  }
+
+  &-drag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    color: var(--snd-text-secondary);
+    cursor: grab;
+    user-select: none;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  &-ghost {
+    opacity: .35;
+  }
+
+  &-chosen {
+    background: var(--snd-filters);
   }
 
   button {

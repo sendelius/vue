@@ -10,7 +10,10 @@ const props = defineProps({
   isActions: { type: Boolean, default: false },
 })
 
-const emit = defineEmits(['update:filters'])
+const emit = defineEmits([
+  'update:filters',
+  'search',
+])
 
 const getFilter = (column) => {
   if (!column.filter) return null
@@ -22,7 +25,13 @@ const getFilterKey = (column) => {
 }
 
 const getValue = (column) => {
-  return props.filters[getFilterKey(column)] ?? ''
+  const value = props.filters[getFilterKey(column)]
+
+  if (getFilter(column)?.multiple) {
+    return Array.isArray(value) ? value : []
+  }
+
+  return value ?? ''
 }
 
 const getColumnStyle = (column) => {
@@ -45,18 +54,18 @@ const updateFilter = (column, value) => {
       <div v-if="isBulk" class="table-bulk"/>
       <div v-for="col in columns" :key="col.key" :class="{'table-row__grow': col.grow}" :style="getColumnStyle(col)">
         <template v-if="getFilter(col)">
-          <Select v-if="getFilter(col).type === 'select'"
-                  :model-value="getValue(col)"
-                  :placeholder="getFilter(col).placeholder || 'фильтр...'"
-                  @update:model-value="updateFilter(col, $event)">
-            <template #options>
-              <option value="">
-                {{ getFilter(col).placeholder || 'Все' }}
-              </option>
-              <option v-for="option in getFilter(col).options || []" :key="option.value" :value="option.value">
-                {{ option.label }}
-              </option>
-            </template>
+          <Select
+              v-if="getFilter(col).type === 'select'"
+              :model-value="getValue(col)"
+              :placeholder="getFilter(col).placeholder || 'фильтр...'"
+              :options="getFilter(col).options || []"
+              :multiple="getFilter(col).multiple || false"
+              :searchable="getFilter(col).searchable || false"
+              :search-placeholder="getFilter(col).searchPlaceholder || 'Поиск...'"
+              :clearable="getFilter(col).clearable || false"
+              :remote="getFilter(col).remote || false"
+              @search="$emit('search', getFilterKey(col), $event)"
+              @update:model-value="updateFilter(col, $event)">
           </Select>
           <InputDate v-else-if="getFilter(col).type === 'date'"
                      :type="getFilter(col).type || 'text'"
@@ -126,8 +135,21 @@ const updateFilter = (column, value) => {
         right: 0;
       }
     }
-    :deep(input),
-    :deep(select) {
+    :deep(.select){
+      --snd-select-height: 30px;
+    }
+    :deep(.select__trigger){
+      color: var(--snd-text-secondary);
+      background: var(--snd-filters);
+      font-size: 0.867rem;
+      width: 100%;
+      border: none;
+    }
+    :deep(.select__placeholder){
+      color: var(--snd-text-secondary);
+      opacity: 1;
+    }
+    :deep(input) {
       width: 100%;
       border: none;
       font-size: 0.867rem;

@@ -30,7 +30,7 @@ const tableSettings = ref({
 })
 
 const settingsColumns = computed(() => {
-  const {order, hidden} = tableSettings.value.columns
+  const { order, hidden } = tableSettings.value.columns
 
   const columns = props.columns.map(col => ({
     ...col,
@@ -53,7 +53,11 @@ const visibleColumns = computed(() => {
   return settingsColumns.value.filter(col => col.visible)
 })
 
-const emit = defineEmits(['update:sort', 'update:filters'])
+const emit = defineEmits([
+  'update:sort',
+  'update:filters',
+  'search',
+])
 
 /** @type {import('vue').Ref<HTMLElement|null>} */
 const tableWrap = ref(null)
@@ -71,7 +75,7 @@ const isBulk = computed(() => {
 const isActions = computed(() => {
   return !!slots['actions']
 })
-const actionsWidth = (props.actionsWidth<50) ? 50 : props.actionsWidth;
+const actionsWidth = (props.actionsWidth < 50) ? 50 : props.actionsWidth;
 const wrapStyle = {
   '--table-bulk-width': (isBulk.value) ? `${props.bulkWidth}px` : null,
   '--table-actions-width': `${actionsWidth}px`,
@@ -104,7 +108,6 @@ const initTable = async () => {
 }
 
 const settingsKey = `snd-table-settings:${props.id}`
-
 
 const loadSettings = () => {
   try {
@@ -161,15 +164,12 @@ const applyDefaultQuickFilter = () => {
     return
   }
 
-  updateFilters({...filter.values})
+  updateFilters({ ...filter.values })
 }
 
 const saveSettings = () => {
   try {
-    localStorage.setItem(
-        settingsKey,
-        JSON.stringify(tableSettings.value)
-    )
+    localStorage.setItem(settingsKey, JSON.stringify(tableSettings.value))
   } catch {
     // Ошибка хранения не должна ломать таблицу
   }
@@ -190,11 +190,22 @@ const updateColumns = (value) => {
   }
 }
 
-const resetSettings = () => {
+const resetFilter = async () => {
   emit('update:filters', {})
   emit('update:sort', {})
-
   localStorage.removeItem(`snd-table-sort:${props.id}`)
+}
+
+const resetQuickFilter = async () => {
+  tableSettings.value.quickFilters = []
+  tableSettings.value.defaultQuickFilter = null
+}
+
+const resetSettings = async () => {
+  tableSettings.value.columns = {
+    order: [],
+    hidden: [],
+  }
 }
 
 watch(() => props.items.length, async () => {
@@ -221,7 +232,7 @@ onMounted(async () => {
 
 watch(tableSettings, () => {
   saveSettings()
-}, {deep: true})
+}, { deep: true })
 
 onBeforeUnmount(() => {
   tableWrap.value?.removeEventListener('scroll', syncScroll)
@@ -242,7 +253,8 @@ onBeforeUnmount(() => {
           :filters="filters"
           :isBulk="isBulk"
           :isActions="isActions"
-          @update:filters="updateFilters"/>
+          @update:filters="updateFilters"
+          @search="(...args) => emit('search', ...args)"/>
       <TableHeader
           ref="header"
           :id="id"
@@ -261,8 +273,10 @@ onBeforeUnmount(() => {
           @update:defaultQuickFilter="updateDefaultQuickFilter"
           @update:columns="updateColumns"
           @apply-filter="updateFilters"
+          @reset-filter="resetFilter"
+          @reset-quick-filter="resetQuickFilter"
           @reset-settings="resetSettings"
-          v-model:selected="selected" >
+          v-model:selected="selected">
         <template #iconHeaderSortDesc>
           <slot name="iconHeaderSortDesc"/>
         </template>
@@ -284,7 +298,9 @@ onBeforeUnmount(() => {
           <slot name="actions" v-bind="slotProps"/>
         </template>
       </TableItems>
-      <slot v-else class="table-not-found" name="notFound">нет записей</slot>
+      <div v-else class="table-not-found">
+        <slot name="notFound">нет записей</slot>
+      </div>
       <TableFooter
           ref="footer"
           :pagination="pagination"
@@ -306,7 +322,9 @@ onBeforeUnmount(() => {
       </TableFooter>
     </div>
   </div>
-  <slot v-else class="table-empty" name="empty">нет записей</slot>
+  <div v-else class="table-empty">
+    <slot name="empty">нет записей</slot>
+  </div>
 </template>
 
 <style scoped lang="scss">

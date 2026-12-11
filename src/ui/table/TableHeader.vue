@@ -27,6 +27,8 @@ const emit = defineEmits([
   'update:defaultQuickFilter',
   'update:columns',
   'apply-filter',
+  'reset-filter',
+  'reset-quick-filter',
   'reset-settings',
 ])
 
@@ -221,7 +223,7 @@ onBeforeUnmount(() => {
         <template v-else>{{ col.title }}</template>
       </div>
       <div class="table-actions" :style="actionsStyle">
-        <Dropdown position="right">
+        <Dropdown position="right" max-height="600">
           <template #trigger="slotProps">
             <Btn class="btn-settings" :variant="(slotProps.isOpen) ? 'gray' : 'transparent'" size="small" hover="gray" title="Настройка таблицы" :class="{'isOpen': slotProps.isOpen}">
               <svg v-if="!slotProps.isOpen"
@@ -263,7 +265,9 @@ onBeforeUnmount(() => {
               @update:default-quick-filter="emit('update:defaultQuickFilter', $event)"
               @update:columns="emit('update:columns', $event)"
               @apply-filter="emit('apply-filter', $event)"
-              @reset="emit('reset-settings')"
+              @reset-filter="emit('reset-filter')"
+              @reset-quick-filter="emit('reset-quick-filter')"
+              @reset-settings="emit('reset-settings')"
           />
         </Dropdown>
       </div>

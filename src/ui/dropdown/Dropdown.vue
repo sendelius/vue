@@ -1,11 +1,13 @@
 <script setup>
-import {computed, nextTick, onBeforeUnmount, ref, watch} from 'vue'
+import {computed, nextTick, onBeforeUnmount, onMounted, ref, watch} from 'vue'
 
 const props = defineProps({
   position: { type: String, default: 'left', validator: value => ['left', 'right'].includes(value) },
   offset: { type: Number, default: 0 },
   maxHeight: { type: Number, default: 320 },
   matchWidth: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false},
+  manual: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['open', 'close'])
@@ -22,6 +24,8 @@ const position = ref({
   maxHeight: props.maxHeight,
   arrowLeft: 0,
 })
+const instanceId = Symbol('dropdown')
+const dropdownEvent = 'snd-dropdown-open'
 
 const contentStyle = computed(() => ({
   position: 'fixed',
@@ -33,26 +37,67 @@ const contentStyle = computed(() => ({
 }))
 
 function toggle(value) {
+  if (value && props.disabled) return
+  if (value) {
+    window.dispatchEvent(new CustomEvent(dropdownEvent, {
+      detail: instanceId,
+    }))
+  }
   isOpen.value = value
 }
 
-function updatePosition() {
+function handleAnotherOpen(event) {
+  if (event.detail !== instanceId) {
+    toggle(false)
+  }
+}
+
+async function updatePosition() {
   if (!root.value || !content.value) return
-  const offset = props.offset + 6
+
+  const offset = props.offset + 10
   const wrapRect = root.value.getBoundingClientRect()
+
+  // Сначала устанавливаем ширину выпадающего меню.
+  if (props.matchWidth && position.value.width !== wrapRect.width) {
+    position.value.width = wrapRect.width
+    await nextTick()
+  }
+
+  if (!content.value) return
+
+  // Теперь измеряем уже с правильной шириной.
   const contentRect = content.value.getBoundingClientRect()
+
   const viewportHeight = window.innerHeight
   const viewportWidth = window.innerWidth
+
   const spaceBelow = viewportHeight - wrapRect.bottom - offset
   const spaceAbove = wrapRect.top - offset
-  const placement = spaceBelow >= contentRect.height || spaceBelow >= spaceAbove ? 'bottom' : 'top'
-  const availableHeight = placement === 'bottom' ? spaceBelow : spaceAbove
+
+  const placement = spaceBelow >= contentRect.height || spaceBelow >= spaceAbove
+      ? 'bottom'
+      : 'top'
+
+  const availableHeight = placement === 'bottom'
+      ? spaceBelow
+      : spaceAbove
+
   const maxHeight = Math.max(0, Math.min(props.maxHeight, availableHeight))
   const height = Math.min(contentRect.height, maxHeight)
-  const top = placement === 'bottom' ? wrapRect.bottom + offset : wrapRect.top - offset - height
-  let left = props.position === 'left' ? wrapRect.left : wrapRect.right - contentRect.width
+
+  const top = placement === 'bottom'
+      ? wrapRect.bottom + offset
+      : wrapRect.top - offset - height
+
+  let left = props.position === 'left'
+      ? wrapRect.left
+      : wrapRect.right - contentRect.width
+
   left = Math.max(8, Math.min(left, viewportWidth - contentRect.width - 8))
+
   const arrowLeft = wrapRect.left + wrapRect.width / 2 - left
+
   position.value = {
     top,
     left,
@@ -80,25 +125,43 @@ function handleScroll() {
   if (isOpen.value) updatePosition()
 }
 
+defineExpose({
+  open: () => toggle(true),
+  close: () => toggle(false),
+  updatePosition,
+})
+
 watch(isOpen, async value => {
   if (value) {
     await nextTick()
+
+    if (!isOpen.value) return
+
     updatePosition()
+
     document.addEventListener('click', handleOutsideClick)
     document.addEventListener('keydown', handleKeydown)
     window.addEventListener('resize', handleScroll)
     window.addEventListener('scroll', handleScroll, true)
+
     emit('open')
   } else {
     document.removeEventListener('click', handleOutsideClick)
     document.removeEventListener('keydown', handleKeydown)
     window.removeEventListener('resize', handleScroll)
     window.removeEventListener('scroll', handleScroll, true)
+
     emit('close')
   }
 }, { immediate: true })
 
+onMounted(() => {
+  window.addEventListener(dropdownEvent, handleAnotherOpen)
+})
+
 onBeforeUnmount(() => {
+  window.removeEventListener(dropdownEvent, handleAnotherOpen)
+
   document.removeEventListener('click', handleOutsideClick)
   document.removeEventListener('keydown', handleKeydown)
   window.removeEventListener('resize', handleScroll)
@@ -108,7 +171,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="root" class="dropdown">
-    <div ref="trigger" class="dropdown__trigger" @click.stop="toggle(!isOpen)">
+    <div ref="trigger" class="dropdown__trigger" @click.stop="!manual && toggle(!isOpen)">
       <slot name="trigger" :is-open="isOpen"/>
     </div>
     <Teleport to="body">
@@ -155,7 +218,11 @@ onBeforeUnmount(() => {
     background: var(--snd-dropdown);
     transform: translateX(-50%) rotate(45deg);
     pointer-events: none;
-    top: -3px;
+    top: -5px;
+    .dropdown__content--top & {
+      top: auto;
+      bottom: -5px;
+    }
   }
   &-enter-active,
   &-leave-active {

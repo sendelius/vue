@@ -83,7 +83,6 @@ const handleModelUpdate = value => {
 
 const handleBlur = (event) => {
   if (props.required && textEmpty.value) {
-    console.log('handleBlur', model.value, new Date())
     model.value = new Date()
   }
   emit('blur', event)
