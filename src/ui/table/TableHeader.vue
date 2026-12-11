@@ -1,21 +1,34 @@
 <script setup>
 import {nextTick, onBeforeUnmount, onMounted, ref} from 'vue'
-
 import Checkbox from "../form/Checkbox.vue"
+import Btn from "../btn/Btn.vue"
+import Dropdown from "../dropdown/Dropdown.vue"
+import TableSettings from "./TableSettings.vue"
 
 const props = defineProps({
-  tableId: { type: String, required: true },
+  id: { type: String, required: true },
   columns: { type: Array, required: true },
   items: { type: Array, required: true },
-  bulk: { type: Boolean, default: false },
-  actions: { type: Boolean, default: false },
   selected: { type: Array, required: true },
   tableWrap: { type: Object, required: true },
   table: { type: Object, required: true },
   sort: { type: Object, default: {} },
+  isBulk: { type: Boolean, default: false },
+  settingsColumns: { type: Array, default: () => [] },
+  filters: { type: Object, default: () => ({}) },
+  quickFilters: { type: Array, default: () => [] },
+  defaultQuickFilter: { type: [String, null], default: null },
 })
 
-const emit = defineEmits(['update:selected', 'update:sort'])
+const emit = defineEmits([
+  'update:selected',
+  'update:sort',
+  'update:quickFilters',
+  'update:defaultQuickFilter',
+  'update:columns',
+  'apply-filter',
+  'reset-settings',
+])
 
 /** @type {import('vue').Ref<HTMLElement|null>} */
 const header = ref(null)
@@ -28,7 +41,7 @@ const actionsStyle = ref({})
 const bulkStyle = ref({})
 const placeholder = ref(null)
 
-const storageKey = `snd-table-sort:${props.tableId}`
+const storageKey = `snd-table-sort:${props.id}`
 
 const bulkCheckAll = (event) => {
   if (!event.target) return
@@ -45,30 +58,24 @@ const loadSort = () => {
   try {
     const saved = localStorage.getItem(storageKey)
     if (!saved) return
-
     const sort = JSON.parse(saved)
     if (!sort?.key || !['asc', 'desc'].includes(sort.type)) {
       return
     }
-
     if (!getSortableColumn(sort.key)) {
       return
     }
-
     emit('update:sort', sort)
   } catch {
-    // битое значение в localStorage просто игнорируем
   }
 }
 
 const sort = (columnKey) => {
   if (!getSortableColumn(columnKey)) return
-
   const sort = {
     key: columnKey,
     type: props.sort?.key === columnKey && props.sort?.type === 'asc' ? 'desc' : 'asc',
   }
-
   localStorage.setItem(storageKey, JSON.stringify(sort))
   emit('update:sort', sort)
 }
@@ -98,27 +105,21 @@ const fixed = () => {
 
 const position = () => {
   if (!props.tableWrap || !props.table || !isFixed.value) return
-
   const wrap = props.tableWrap
   const table = props.table
   const rect = wrap.getBoundingClientRect()
-
   style.value = {
     width: `${wrap.clientWidth}px`,
     left: `${rect.left}px`,
     overflow: 'hidden',
   }
-
   const bulkWidth = table.querySelector('.table-bulk')?.offsetWidth || 0
-
   innerStyle.value = {
     width: `${table.offsetWidth}px`,
     transform: `translate3d(${bulkWidth - wrap.scrollLeft}px, 0, 0)`,
   }
-
   const firstBulk = table.querySelector('.table-item .table-bulk')
   const firstActions = table.querySelector('.table-item .table-actions')
-
   if (firstBulk) {
     const bulkRect = firstBulk.getBoundingClientRect()
     bulkStyle.value = {
@@ -126,7 +127,6 @@ const position = () => {
       left: `${bulkRect.left - rect.left + wrap.scrollLeft - bulkWidth}px`,
     }
   }
-
   if (firstActions) {
     const actionsRect = firstActions.getBoundingClientRect()
     actionsStyle.value = {
@@ -142,12 +142,8 @@ const sync = () => {
   position()
 }
 
-const syncScroll = (scrollLeft) => {
-  position()
-}
-
 defineExpose({
-  syncScroll,
+  position,
 })
 
 let resizeObserver = null
@@ -158,15 +154,8 @@ onMounted(async () => {
   window.addEventListener('resize', sync)
   await nextTick()
   sync()
-
-  requestAnimationFrame(() => {
-    sync()
-  })
-
-  // синхронизации при ресайзе таблицы
-  resizeObserver = new ResizeObserver(() => {
-    sync()
-  })
+  requestAnimationFrame(sync)
+  resizeObserver = new ResizeObserver(sync)
   if (props.tableWrap) {
     resizeObserver.observe(props.tableWrap)
   }
@@ -182,7 +171,7 @@ onBeforeUnmount(() => {
 <template>
   <div ref="header" class="table-header" :class="{ fixed: isFixed }" :style="style">
     <div class="table-header-inner" :style="innerStyle">
-      <div v-if="bulk" class="table-bulk" :style="bulkStyle">
+      <div v-if="isBulk" class="table-bulk" :style="bulkStyle">
         <Checkbox :model-value="selected.length === items.length && items.length > 0" @change="bulkCheckAll"/>
       </div>
       <div v-for="col in columns" :key="col.key" :class="{'table-row__grow': col.grow}" :style="{ width: col.width + 'px', minWidth: col.width + 'px', maxWidth: col.width + 'px', sortable: col.sortable }" v-bind="col.label ? { title: col.label } : {}">
@@ -231,7 +220,53 @@ onBeforeUnmount(() => {
         </div>
         <template v-else>{{ col.title }}</template>
       </div>
-      <div v-if="actions" class="table-actions" :style="actionsStyle"></div>
+      <div class="table-actions" :style="actionsStyle">
+        <Dropdown position="right">
+          <template #trigger="slotProps">
+            <Btn class="btn-settings" :variant="(slotProps.isOpen) ? 'gray' : 'transparent'" size="small" hover="gray" title="Настройка таблицы" :class="{'isOpen': slotProps.isOpen}">
+              <svg v-if="!slotProps.isOpen"
+                   xmlns="http://www.w3.org/2000/svg"
+                   width="18"
+                   height="18"
+                   viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="2"
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   class="icon icon-setings icon-stroke">
+                <path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065"/>
+                <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/>
+              </svg>
+              <svg v-else
+                   xmlns="http://www.w3.org/2000/svg"
+                   width="18"
+                   height="18"
+                   viewBox="0 0 24 24"
+                   fill="none"
+                   stroke="currentColor"
+                   stroke-width="2"
+                   stroke-linecap="round"
+                   stroke-linejoin="round"
+                   class="icon icon-close icon-stroke">
+                <path d="M18 6l-12 12"/>
+                <path d="M6 6l12 12"/>
+              </svg>
+            </Btn>
+          </template>
+          <TableSettings
+              :filters="filters"
+              :quick-filters="quickFilters"
+              :default-quick-filter="defaultQuickFilter"
+              :columns="settingsColumns"
+              @update:quick-filters="emit('update:quickFilters', $event)"
+              @update:default-quick-filter="emit('update:defaultQuickFilter', $event)"
+              @update:columns="emit('update:columns', $event)"
+              @apply-filter="emit('apply-filter', $event)"
+              @reset="emit('reset-settings')"
+          />
+        </Dropdown>
+      </div>
     </div>
   </div>
   <div ref="placeholder" class="table-header-placeholder" :style="placeholderStyle"/>
@@ -245,7 +280,13 @@ onBeforeUnmount(() => {
   border-bottom: 4px solid transparent;
   .table-header-icon {
     display: block;
-    color: var(--snd-text-primary);
+    color: var(--snd-text-secondary);
+  }
+  .btn-settings {
+    color: var(--snd-text-secondary);
+    &:hover {
+      color: var(--snd-text-primary);
+    }
   }
   &.fixed {
     position: fixed;
@@ -288,16 +329,19 @@ onBeforeUnmount(() => {
         flex-shrink: 0;
       }
       &.table-actions {
-        box-shadow: -4px 0 4px 0 var(--snd-shadow-quaternary);
+        box-shadow: -4px 0 4px 0 var(--snd-table-shadow-header);
         width: var(--table-actions-width);
         min-width: var(--table-actions-width);
         max-width: var(--table-actions-width);
         gap: 6px;
         margin-left: auto;
         right: 0;
+        .btn-settings:not(.isOpen) {
+          visibility: hidden;
+        }
       }
       &.table-bulk {
-        box-shadow: 4px 0 4px 0 var(--snd-shadow-quaternary);
+        box-shadow: 4px 0 4px 0 var(--snd-table-shadow-header);
         width: var(--table-bulk-width);
         min-width: var(--table-bulk-width);
         max-width: var(--table-bulk-width);
@@ -341,6 +385,11 @@ onBeforeUnmount(() => {
       & > div {
         &.table-bulk {
           * {
+            visibility: visible;
+          }
+        }
+        &.table-actions {
+          .btn-settings {
             visibility: visible;
           }
         }

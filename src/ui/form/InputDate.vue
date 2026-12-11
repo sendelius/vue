@@ -240,6 +240,8 @@ onMounted(() => {
     --dp-secondary-color: var(--snd-text-secondary);
     --dp-background-color: var(--snd-date-bg);
     --dp-hover-color: var(--snd-date-hover);
+    --dp-hover-text-color: var(--snd-text-primary);
+    --dp-menu-border-color: var(--snd-date-bg);
   }
   :global(.dp--menu-wrapper) {
     z-index: 100600;
@@ -254,7 +256,14 @@ onMounted(() => {
   :global(.dp--menu) {
     border-radius: 8px;
     border-color: transparent;
-    box-shadow: 0 0 6px var(--snd-shadow-tertiary);
+    filter: drop-shadow(0 0 3px var(--snd-dropdown-shadow));
+  }
+  :global(.dp--menu:focus){
+    border-color: transparent;
+  }
+  :global(.dp--arrow-top){
+    width: 10px;
+    height: 10px;
   }
 }
 </style>

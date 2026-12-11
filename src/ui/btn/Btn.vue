@@ -6,8 +6,8 @@ const props = defineProps({
   href: { type: String, default: '' },
   to: { type: String, default: '' },
   size: { type: String, default: '', validator: value => ['', 'small', 'big'].includes(value) },
-  variant: { type: String, default: '', validator: value => ['', 'outline', 'gray', 'red', 'green'].includes(value) },
-  hover: { type: String, default: '', validator: value => ['', 'blue', 'red', 'green'].includes(value) },
+  variant: { type: String, default: '', validator: value => ['', 'outline', 'gray', 'red', 'green', 'transparent'].includes(value) },
+  hover: { type: String, default: '', validator: value => ['', 'blue', 'red', 'green', 'gray'].includes(value) },
   progressLabel: { type: String, default: '' },
   progressShow: { type: Boolean, default: false },
 })
@@ -19,9 +19,11 @@ const classes = computed(() => [{
   'btn-gray': props.variant === 'gray',
   'btn-red': props.variant === 'red',
   'btn-green': props.variant === 'green',
+  'btn-transparent': props.variant === 'transparent',
   'btn-hover-blue': props.hover === 'blue',
   'btn-hover-red': props.hover === 'red',
   'btn-hover-green': props.hover === 'green',
+  'btn-hover-gray': props.hover === 'gray',
   'btn-progress': props.progressLabel,
 }])
 </script>
@@ -95,9 +97,6 @@ const classes = computed(() => [{
       --snd-progress: var(--snd-accent-primary);
     }
     &:hover {
-      color: var(--snd-text-primary);
-      border-color: var(--snd-btn-gray);
-      background: var(--snd-btn-gray);
       opacity: 0.8;
     }
   }
@@ -117,9 +116,12 @@ const classes = computed(() => [{
       opacity: 0.8;
     }
   }
-  &.btn-outline.btn-hover-blue,
-  &.btn-gray.btn-hover-blue,
-  &.btn-hover-blue {
+  &-transparent {
+    color: var(--snd-text-white);
+    border-color: transparent;
+    background: transparent;
+  }
+  &-hover-blue {
     &:hover {
       color: var(--snd-text-white);
       background: var(--snd-accent-primary);
@@ -127,9 +129,7 @@ const classes = computed(() => [{
       opacity: 1;
     }
   }
-  &.btn-outline.btn-hover-red,
-  &.btn-gray.btn-hover-red,
-  &.btn-hover-red {
+  &-hover-red {
     &:hover {
       color: var(--snd-text-white);
       background: var(--snd-btn-red);
@@ -137,13 +137,19 @@ const classes = computed(() => [{
       opacity: 1;
     }
   }
-  &.btn-outline.btn-hover-green,
-  &.btn-gray.btn-hover-green,
-  &.btn-hover-green {
+  &-hover-green {
     &:hover {
       color: var(--snd-text-white);
       background: var(--snd-btn-green);
       border-color: var(--snd-btn-green);
+      opacity: 1;
+    }
+  }
+  &-hover-gray {
+    &:hover {
+      color: var(--snd-text-primary);
+      border-color: var(--snd-btn-gray);
+      background: var(--snd-btn-gray);
       opacity: 1;
     }
   }

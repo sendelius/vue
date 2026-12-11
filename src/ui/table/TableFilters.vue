@@ -6,8 +6,8 @@ import InputDate from "../form/InputDate.vue"
 const props = defineProps({
   columns: { type: Array, required: true },
   filters: { type: Object, default: () => ({}) },
-  bulk: { type: Boolean, default: false },
-  actions: { type: Boolean, default: false },
+  isBulk: { type: Boolean, default: false },
+  isActions: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['update:filters'])
@@ -42,7 +42,7 @@ const updateFilter = (column, value) => {
 <template>
   <div class="table-column-filters">
     <div class="table-column-filters-inner">
-      <div v-if="bulk" class="table-bulk"/>
+      <div v-if="isBulk" class="table-bulk"/>
       <div v-for="col in columns" :key="col.key" :class="{'table-row__grow': col.grow}" :style="getColumnStyle(col)">
         <template v-if="getFilter(col)">
           <Select v-if="getFilter(col).type === 'select'"
@@ -71,7 +71,7 @@ const updateFilter = (column, value) => {
                  @update:model-value="updateFilter(col, $event)"/>
         </template>
       </div>
-      <div v-if="actions" class="table-actions"/>
+      <div v-if="isActions" class="table-actions"/>
     </div>
   </div>
 </template>
@@ -110,7 +110,7 @@ const updateFilter = (column, value) => {
         background: var(--snd-background);
       }
       &.table-bulk {
-        box-shadow: 4px 0 4px 0 var(--snd-shadow-quaternary);
+        box-shadow: 4px 0 4px 0 var(--snd-table-shadow-header);
         width: var(--table-bulk-width);
         min-width: var(--table-bulk-width);
         max-width: var(--table-bulk-width);
@@ -118,7 +118,7 @@ const updateFilter = (column, value) => {
         padding: 0;
       }
       &.table-actions {
-        box-shadow: -4px 0 4px 0 var(--snd-shadow-quaternary);
+        box-shadow: -4px 0 4px 0 var(--snd-table-shadow-header);
         width: var(--table-actions-width);
         min-width: var(--table-actions-width);
         max-width: var(--table-actions-width);

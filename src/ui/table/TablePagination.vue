@@ -1,15 +1,15 @@
 <script setup>
+import {getConfig} from "../../config/index.ts"
 import Input from "../form/Input.vue"
 import Btn from "../btn/Btn.vue"
 
+const router = getConfig().router
 const props = defineProps({
   pagination: { type: Object, default: {} },
-  navigate: { type: Function, default: null },
 })
 
 const getPageUrl = (page) => {
   const path = window.location.pathname.replace(/\/page\/\d+\/?$/, '').replace(/\/+$/, '')
-
   return `${path}/page/${page}`
 }
 
@@ -18,7 +18,7 @@ const goToPage = () => {
   if (!page || page < 1) page = 1
   if (page > props.pagination.last) page = props.pagination.last
   if (props.pagination.page !== page) props.pagination.page = page
-  props.navigate?.(getPageUrl(page))
+  router.push(getPageUrl(page))
 }
 
 const focusInput = (event) => {

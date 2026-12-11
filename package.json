@@ -58,7 +58,8 @@
     "date-fns": "^4.4.0",
     "maska": "^3.2.0",
     "pinia": "^4.0.2",
-    "vue-router": "^5.6.1"
+    "vue-router": "^5.6.1",
+    "vuedraggable": "^4.1.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.1.1",

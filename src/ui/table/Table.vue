@@ -1,28 +1,56 @@
 <script setup>
-import {nextTick, onBeforeUnmount, onMounted, ref, watch} from 'vue'
-
+import {nextTick, onBeforeUnmount, onMounted, ref, watch, computed, useSlots} from 'vue'
+import {isEmpty} from "../../helpers/index.ts"
 import TableFilters from "./TableFilters.vue"
 import TableFiltersQuick from "./TableFiltersQuick.vue"
 import TableFooter from "./TableFooter.vue"
 import TableHeader from "./TableHeader.vue"
 import TableItems from "./TableItems.vue"
 
+const slots = useSlots()
 const props = defineProps({
-  tableId: { type: String, required: true },
+  id: { type: String, required: true },
   columns: { type: Array, required: true },
   items: { type: Array, required: true },
   allCount: { type: Number, default: 0 },
   pagination: { type: Object, default: {} },
-  bulk: { type: Boolean, default: false },
-  actions: { type: Boolean, default: false },
-  bulkActions: { type: Array, default: () => [] },
   sort: { type: Object, default: {} },
-  textEmpty: { type: String, default: 'нет записей' },
-  navigate: { type: Function, default: null },
+  bulk: { type: Array, default: () => [] },
   bulkWidth: { type: [Number, String], default: 30 },
   actionsWidth: { type: [Number, String], default: 100 },
   filters: { type: Object, default: () => ({}) },
-  filtersConfig: { type: Array, default: () => [] },
+})
+const tableSettings = ref({
+  quickFilters: [],
+  defaultQuickFilter: null,
+  columns: {
+    order: [],
+    hidden: [],
+  },
+})
+
+const settingsColumns = computed(() => {
+  const {order, hidden} = tableSettings.value.columns
+
+  const columns = props.columns.map(col => ({
+    ...col,
+    visible: col.locked || !hidden.includes(col.key),
+  }))
+
+  return columns.sort((a, b) => {
+    const indexA = order.indexOf(a.key)
+    const indexB = order.indexOf(b.key)
+
+    if (indexA === -1 && indexB === -1) return 0
+    if (indexA === -1) return 1
+    if (indexB === -1) return -1
+
+    return indexA - indexB
+  })
+})
+
+const visibleColumns = computed(() => {
+  return settingsColumns.value.filter(col => col.visible)
 })
 
 const emit = defineEmits(['update:sort', 'update:filters'])
@@ -37,6 +65,17 @@ const header = ref(null)
 const footer = ref(null)
 
 const selected = ref([])
+const isBulk = computed(() => {
+  return !isEmpty(props.bulk)
+})
+const isActions = computed(() => {
+  return !!slots['actions']
+})
+const actionsWidth = (props.actionsWidth<50) ? 50 : props.actionsWidth;
+const wrapStyle = {
+  '--table-bulk-width': (isBulk.value) ? `${props.bulkWidth}px` : null,
+  '--table-actions-width': `${actionsWidth}px`,
+}
 
 const updateFilters = (value) => {
   emit('update:filters', value)
@@ -45,7 +84,6 @@ const updateFilters = (value) => {
 const syncScroll = () => {
   if (!tableWrap.value) return
   const scrollLeft = tableWrap.value.scrollLeft
-  header.value?.syncScroll(scrollLeft)
   footer.value?.syncScroll(scrollLeft)
 }
 
@@ -65,6 +103,100 @@ const initTable = async () => {
   tableWrap.value.addEventListener('scroll', syncScroll)
 }
 
+const settingsKey = `snd-table-settings:${props.id}`
+
+
+const loadSettings = () => {
+  try {
+    const saved = localStorage.getItem(settingsKey)
+    if (!saved) return
+
+    const data = JSON.parse(saved)
+
+    tableSettings.value = {
+      quickFilters: Array.isArray(data.quickFilters)
+          ? data.quickFilters
+          : [],
+
+      defaultQuickFilter: data.defaultQuickFilter || null,
+
+      columns: {
+        order: Array.isArray(data.columns?.order)
+            ? data.columns.order
+            : [],
+
+        hidden: Array.isArray(data.columns?.hidden)
+            ? data.columns.hidden
+            : [],
+      },
+    }
+  } catch {
+    // Игнорируем повреждённые настройки
+  }
+}
+
+const hasFilterValues = (value) => {
+  if (Array.isArray(value)) {
+    return value.some(hasFilterValues)
+  }
+
+  if (value && typeof value === 'object') {
+    return Object.values(value).some(hasFilterValues)
+  }
+
+  return value !== '' && value !== null && value !== undefined
+}
+
+const applyDefaultQuickFilter = () => {
+  const id = tableSettings.value.defaultQuickFilter
+
+  if (!id || hasFilterValues(props.filters)) return
+
+  const filter = tableSettings.value.quickFilters.find(
+      item => item.id === id
+  )
+
+  if (!filter) {
+    tableSettings.value.defaultQuickFilter = null
+    return
+  }
+
+  updateFilters({...filter.values})
+}
+
+const saveSettings = () => {
+  try {
+    localStorage.setItem(
+        settingsKey,
+        JSON.stringify(tableSettings.value)
+    )
+  } catch {
+    // Ошибка хранения не должна ломать таблицу
+  }
+}
+
+const updateQuickFilters = (value) => {
+  tableSettings.value.quickFilters = value
+}
+
+const updateDefaultQuickFilter = (value) => {
+  tableSettings.value.defaultQuickFilter = value
+}
+
+const updateColumns = (value) => {
+  tableSettings.value.columns = {
+    order: value.map(col => col.key),
+    hidden: value.filter(col => !col.locked && !col.visible).map(col => col.key),
+  }
+}
+
+const resetSettings = () => {
+  emit('update:filters', {})
+  emit('update:sort', {})
+
+  localStorage.removeItem(`snd-table-sort:${props.id}`)
+}
+
 watch(() => props.items.length, async () => {
   if (!props.items.length) {
     selected.value = []
@@ -78,8 +210,18 @@ watch(() => [props.sort?.key, props.sort?.type, props.pagination?.page,], () => 
 })
 
 onMounted(async () => {
+  loadSettings()
+
+  await nextTick()
+
+  applyDefaultQuickFilter()
+
   await initTable()
 })
+
+watch(tableSettings, () => {
+  saveSettings()
+}, {deep: true})
 
 onBeforeUnmount(() => {
   tableWrap.value?.removeEventListener('scroll', syncScroll)
@@ -88,32 +230,39 @@ onBeforeUnmount(() => {
 
 <template>
   <TableFiltersQuick
-      :table-id="tableId"
+      v-if="allCount"
       :filters="filters"
-      :filters-config="filtersConfig"
+      :quick-filters="tableSettings.quickFilters"
       @update:filters="updateFilters"
   />
-  <div v-if="allCount" ref="tableWrap" class="table-wrap" :style="{ '--table-bulk-width': `${bulkWidth}px`, '--table-actions-width': `${actionsWidth}px` }">
+  <div v-if="allCount" ref="tableWrap" class="table-wrap" :style="wrapStyle">
     <div ref="table" class="table">
       <TableFilters
-          :columns="columns"
-          :bulk="bulk"
-          :actions="actions"
+          :columns="visibleColumns"
           :filters="filters"
-          @update:filters="updateFilters"
-      />
+          :isBulk="isBulk"
+          :isActions="isActions"
+          @update:filters="updateFilters"/>
       <TableHeader
           ref="header"
-          :table-id="tableId"
-          :columns="columns"
+          :id="id"
+          :columns="visibleColumns"
+          :settings-columns="settingsColumns"
           :items="items"
-          :bulk="bulk"
-          :actions="actions"
           :table-wrap="tableWrap"
           :table="table"
           :sort="sort"
+          :filters="filters"
+          :quick-filters="tableSettings.quickFilters"
+          :default-quick-filter="tableSettings.defaultQuickFilter"
+          :isBulk="isBulk"
           @update:sort="updateSort"
-          v-model:selected="selected">
+          @update:quickFilters="updateQuickFilters"
+          @update:defaultQuickFilter="updateDefaultQuickFilter"
+          @update:columns="updateColumns"
+          @apply-filter="updateFilters"
+          @reset-settings="resetSettings"
+          v-model:selected="selected" >
         <template #iconHeaderSortDesc>
           <slot name="iconHeaderSortDesc"/>
         </template>
@@ -123,10 +272,10 @@ onBeforeUnmount(() => {
       </TableHeader>
       <TableItems
           v-if="items.length"
-          :columns="columns"
+          :columns="visibleColumns"
           :items="items"
-          :bulk="bulk"
-          :actions="actions"
+          :isBulk="isBulk"
+          :isActions="isActions"
           v-model:selected="selected">
         <template v-for="col in columns" :key="col.key" #[`cell-${col.key}`]="slotProps">
           <slot :name="`cell-${col.key}`" v-bind="slotProps"/>
@@ -135,18 +284,14 @@ onBeforeUnmount(() => {
           <slot name="actions" v-bind="slotProps"/>
         </template>
       </TableItems>
-      <div v-else class="table-empty">{{ textEmpty }}</div>
+      <slot v-else class="table-not-found" name="notFound">нет записей</slot>
       <TableFooter
           ref="footer"
-          :columns="columns"
-          :items="items"
           :pagination="pagination"
-          :bulk="bulk"
-          :actions="actions"
-          :bulk-actions="bulkActions"
           :table-wrap="tableWrap"
           :table="table"
-          :navigate="navigate"
+          :bulk="bulk"
+          :isBulk="isBulk"
           v-model:selected="selected"
           @update:scroll-left="syncComponentScroll">
         <template #iconPaginationPrev>
@@ -161,7 +306,7 @@ onBeforeUnmount(() => {
       </TableFooter>
     </div>
   </div>
-  <div v-else class="table-empty">{{ textEmpty }}</div>
+  <slot v-else class="table-empty" name="empty">нет записей</slot>
 </template>
 
 <style scoped lang="scss">

@@ -1,20 +1,15 @@
 <script setup>
 import {nextTick, onBeforeUnmount, onMounted, ref, computed, watch} from 'vue'
-
 import Select from "../form/Select.vue"
 import TablePagination from "./TablePagination.vue"
 
 const props = defineProps({
-  columns: { type: Array, required: true },
-  items: { type: Array, required: true },
   pagination: { type: Object, default: {} },
-  bulk: { type: Boolean, default: false },
-  actions: { type: Boolean, default: false },
   selected: { type: Array, required: true },
   tableWrap: { type: Object, required: true },
   table: { type: Object, required: true },
-  navigate: { type: Function, default: null },
-  bulkActions: { type: Array, default: [] },
+  bulk: { type: Array, default: [] },
+  isBulk: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['update:scroll-left', 'update:selected'])
@@ -29,19 +24,13 @@ const style = ref({})
 const placeholderStyle = ref({})
 const scrollContentStyle = ref({})
 const selectedBulkOption = ref(null)
-const bulkOptions = computed(() => [
-  { title: 'Действие с выбранными', value: null },
-  ...props.bulkActions,
-])
+const bulkOptions = computed(() => [{ title: 'Действие с выбранными', value: null }, ...props.bulk])
 const pageRange = computed(() => {
   const { total, page, per_page, last } = props.pagination
   if (!total || !last || !per_page) {
     return { from: 0, to: 0 }
   }
-  const currentPage = Math.min(
-      Math.max(Math.trunc(Number(page) || 1), 1),
-      last
-  )
+  const currentPage = Math.min(Math.max(Math.trunc(Number(page) || 1), 1), last)
   return {
     from: (currentPage - 1) * per_page + 1,
     to: Math.min(currentPage * per_page, total),
@@ -52,13 +41,11 @@ const to = computed(() => pageRange.value.to)
 
 const fixed = () => {
   if (!footer.value || !props.tableWrap) return
-
   const rect = props.tableWrap.getBoundingClientRect()
   const footerHeight = footer.value.offsetHeight
   const viewportHeight = window.innerHeight
   const tableBottom = rect.bottom
   const tableTop = rect.top
-
   if (tableBottom > viewportHeight && tableTop < viewportHeight - footerHeight) {
     if (!isFixed.value) {
       isFixed.value = true
@@ -96,13 +83,11 @@ const sync = () => {
 
 const syncComponentScroll = () => {
   if (!footerScroll.value) return
-
   emit('update:scroll-left', footerScroll.value.scrollLeft)
 }
 
 const syncScroll = (scrollLeft) => {
   if (!footerScroll.value) return
-
   if (footerScroll.value.scrollLeft !== scrollLeft) {
     footerScroll.value.scrollLeft = scrollLeft
   }
@@ -114,9 +99,7 @@ defineExpose({
 
 watch(selectedBulkOption, async (value) => {
   if (!value) return
-
-  const option = props.bulkActions.find(item => item.value === value)
-
+  const option = props.bulk.find(item => item.value === value)
   try {
     if (typeof option?.action === 'function') {
       await option.action([...props.selected])
@@ -133,18 +116,10 @@ onMounted(async () => {
   window.addEventListener('scroll', sync)
   window.addEventListener('resize', sync)
   footerScroll.value?.addEventListener('scroll', syncComponentScroll)
-
   await nextTick()
   sync()
-
-  requestAnimationFrame(() => {
-    sync()
-  })
-
-  // синхронизации при ресайзе таблицы
-  resizeObserver = new ResizeObserver(() => {
-    sync()
-  })
+  requestAnimationFrame(sync)
+  resizeObserver = new ResizeObserver(sync)
   if (props.tableWrap) {
     resizeObserver.observe(props.tableWrap)
   }
@@ -160,7 +135,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="footer" class="table-footer" :class="{ fixed: isFixed }" :style="style">
-    <div v-if="bulk && selected.length" class="table-footer-actions__left">
+    <div v-if="isBulk && selected.length" class="table-footer-actions__left">
       <slot name="iconFooterActions">
         <svg xmlns="http://www.w3.org/2000/svg"
              width="24"
@@ -181,7 +156,7 @@ onBeforeUnmount(() => {
       <div class="table-footer-info" v-if="pagination.total">
         {{ from }}–{{ to }} из <strong>{{ pagination.total }}</strong>
       </div>
-      <TablePagination v-if="pagination && pagination.last>1" :pagination="pagination" :navigate="navigate">
+      <TablePagination v-if="pagination && pagination.last>1" :pagination="pagination">
         <template #iconPaginationPrev>
           <slot name="iconPaginationPrev"/>
         </template>

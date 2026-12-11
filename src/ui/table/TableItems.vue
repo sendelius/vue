@@ -5,9 +5,9 @@ import Checkbox from "../form/Checkbox.vue"
 const props = defineProps({
   columns: { type: Array, required: true },
   items: { type: Array, required: true },
-  bulk: { type: Boolean, default: false },
-  actions: { type: Boolean, default: false },
   selected: { type: Array, required: true },
+  isBulk: { type: Boolean, default: false },
+  isActions: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['update:selected'])
@@ -78,7 +78,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="table-items">
     <div v-for="(item, index) in items" :key="index" class="table-item" :class="{'table-item__selected': selected.includes(item.id)}">
-      <div v-if="bulk" class="table-bulk" @mousedown="startSelection(item)" @mouseenter="handleMouseEnter(item)" @click="handleClick">
+      <div v-if="isBulk" class="table-bulk" @mousedown="startSelection(item)" @mouseenter="handleMouseEnter(item)" @click="handleClick">
         <Checkbox :model-value="selected" :value="item.id" @update:model-value="emit('update:selected', $event)"/>
       </div>
       <div v-for="col in columns" :key="col.key" :class="{'table-row__grow': col.grow}" :style="{ width: col.width + 'px', minWidth: col.width + 'px', maxWidth: col.width + 'px' }">
@@ -86,7 +86,7 @@ onBeforeUnmount(() => {
           {{ cellValue(col, item) }}
         </slot>
       </div>
-      <div v-if="actions" class="table-actions">
+      <div v-if="isActions" class="table-actions">
         <slot name="actions" :item="item"/>
       </div>
     </div>
@@ -137,7 +137,7 @@ onBeforeUnmount(() => {
       }
     }
     &.table-actions {
-      box-shadow: -10px 0 10px -6px var(--snd-shadow-quinary);
+      box-shadow: -10px 0 10px -6px var(--snd-table-shadow-items);
       width: var(--table-actions-width);
       min-width: var(--table-actions-width);
       max-width: var(--table-actions-width);
@@ -146,7 +146,7 @@ onBeforeUnmount(() => {
       right: 0;
     }
     &.table-bulk {
-      box-shadow: 10px 0 10px -6px var(--snd-shadow-quinary);
+      box-shadow: 10px 0 10px -6px var(--snd-table-shadow-items);
       width: var(--table-bulk-width);
       min-width: var(--table-bulk-width);
       max-width: var(--table-bulk-width);
