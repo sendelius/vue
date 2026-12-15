@@ -24,7 +24,6 @@ const style = ref({})
 const placeholderStyle = ref({})
 const scrollContentStyle = ref({})
 const selectedBulkOption = ref(null)
-const bulkOptions = computed(() => [{ title: 'Действие с выбранными', value: null }, ...props.bulk])
 const pageRange = computed(() => {
   const { total, page, per_page, last } = props.pagination
   if (!total || !last || !per_page) {
@@ -150,7 +149,7 @@ onBeforeUnmount(() => {
           <path d="M6 6v6a3 3 0 0 0 3 3h10l-4 -4m0 8l4 -4"/>
         </svg>
       </slot>
-      <Select v-model="selectedBulkOption" :options="bulkOptions"/>
+      <Select v-model="selectedBulkOption" :options="bulk" placeholder="Действие с выбранными..."/>
     </div>
     <div v-if="(pagination && pagination.last>1) || pagination.total" class="table-footer-actions__right">
       <div class="table-footer-info" v-if="pagination.total">

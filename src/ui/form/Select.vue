@@ -2,6 +2,8 @@
 import {computed, nextTick, ref, watch} from 'vue'
 
 import Dropdown from '../dropdown/Dropdown.vue'
+import Checkbox from '../form/Checkbox.vue'
+import Input from '../form/Input.vue'
 
 const props = defineProps({
   modelValue: { type: [String, Array], default: '' },
@@ -15,23 +17,19 @@ const props = defineProps({
   searchPlaceholder: { type: String, default: 'Поиск...' },
   multiple: { type: Boolean, default: false },
   maxHeight: { type: Number, default: 320 },
-  clearable: { type: Boolean, default: false },
   remote: { type: Boolean, default: false },
 })
 
-const emit = defineEmits([
-  'update:modelValue',
-  'search',
-])
+const emit = defineEmits(['update:modelValue', 'search'])
 
 const dropdown = ref(null)
 const trigger = ref(null)
 const searchInput = ref(null)
 const nativeSelect = ref(null)
-
 const search = ref('')
 const browserError = ref('')
 const isOpen = ref(false)
+const optionsCache = ref([])
 
 const model = computed({
   get: () => props.modelValue,
@@ -41,13 +39,11 @@ const model = computed({
   }
 })
 
-// Значение для нативного select и HTML-формы.
 const nativeModel = computed({
   get: () => {
     if (props.multiple) {
       return Array.isArray(model.value) ? model.value : []
     }
-
     return model.value
   },
   set: value => {
@@ -56,14 +52,15 @@ const nativeModel = computed({
 })
 
 const selectedOptions = computed(() => {
+  const options = props.remote && props.multiple ? optionsCache.value : props.options
   if (props.multiple) {
     const values = Array.isArray(model.value) ? model.value : []
-
-    return props.options.filter(option => values.includes(option.value))
+    const selected = new Set(values.map(value => value?.id ?? value))
+    return options.filter(option => selected.has(getOptionValue(option)))
   }
-
-  const option = props.options.find(option => option.value === model.value)
-
+  const option = options.find(option =>
+      getOptionValue(option) === getOptionValue({ value: model.value })
+  )
   return option ? [option] : []
 })
 
@@ -72,15 +69,16 @@ const selectedValue = computed(() => {
 })
 
 const filteredOptions = computed(() => {
+  if (props.remote && props.multiple) {
+    const selected = selectedOptions.value
+    const selectedValues = new Set(selected.map(getOptionValue))
+    const results = props.options.filter(option => !selectedValues.has(getOptionValue(option)))
+    return [...selected, ...results]
+  }
   if (props.remote) return props.options
-
   const query = search.value.trim().toLocaleLowerCase()
-
   if (!query) return props.options
-
-  return props.options.filter(option =>
-      String(option.title).toLocaleLowerCase().includes(query)
-  )
+  return props.options.filter(option => String(option.title).toLocaleLowerCase().includes(query))
 })
 
 const classes = computed(() => [{
@@ -90,35 +88,32 @@ const classes = computed(() => [{
   'select-multiple': props.multiple,
 }])
 
-function isSelected(option) {
-  if (props.multiple) {
-    return Array.isArray(model.value) &&
-        model.value.includes(option.value)
-  }
+function getOptionValue(option) {
+  return option.value?.id ?? option.value
+}
 
-  return model.value === option.value
+function isSelected(option) {
+  const value = getOptionValue(option)
+  if (props.multiple) {
+    return Array.isArray(model.value) && model.value.some(item => (item?.id ?? item) === value)
+  }
+  return (model.value?.id ?? model.value) === value
 }
 
 function selectOption(option, close) {
   if (option.disabled) return
-
+  const value = getOptionValue(option)
   if (props.multiple) {
-    const values = Array.isArray(model.value)
-        ? [...model.value]
-        : []
-
-    const index = values.indexOf(option.value)
-
+    const values = Array.isArray(model.value) ? [...model.value] : []
+    const index = values.findIndex(item => (item?.id ?? item) === value)
     if (index === -1) {
       values.push(option.value)
     } else {
       values.splice(index, 1)
     }
-
     model.value = values
     return
   }
-
   model.value = option.value
   search.value = ''
   close?.()
@@ -126,7 +121,6 @@ function selectOption(option, close) {
 
 async function handleOpen(value) {
   isOpen.value = value
-
   if (value && props.searchable) {
     await nextTick()
     searchInput.value?.focus()
@@ -136,13 +130,8 @@ async function handleOpen(value) {
 }
 
 function validate() {
-  const empty = props.multiple
-      ? !Array.isArray(model.value) || model.value.length === 0
-      : model.value === '' || model.value === null || model.value === undefined
-
-  browserError.value = props.required && empty
-      ? 'Выберите значение'
-      : ''
+  const empty = props.multiple ? !Array.isArray(model.value) || model.value.length === 0 : model.value === '' || model.value === null || model.value === undefined
+  browserError.value = props.required && empty ? 'Выберите значение' : ''
 }
 
 function handleInvalid() {
@@ -163,6 +152,13 @@ function clearSelection(close) {
   close?.()
 }
 
+watch(() => props.options, options => {
+  if (!props.remote || !props.multiple) return
+  const map = new Map(optionsCache.value.map(option => [getOptionValue(option), option]))
+  options.forEach(option => { map.set(getOptionValue(option), option) })
+  optionsCache.value = [...map.values()]
+}, { immediate: true })
+
 watch(search, value => {
   emit('search', value)
 })
@@ -179,160 +175,89 @@ defineExpose({
 <template>
   <div class="select" :class="classes">
     <slot name="before"/>
-
-    <Dropdown
-        ref="dropdown"
-        class="select__dropdown"
-        :disabled="disabled"
-        :max-height="maxHeight"
-        :match-width="true"
-        @open="handleOpen(true)"
-        @close="handleOpen(false)"
-    >
+    <Dropdown ref="dropdown"
+              class="select__dropdown"
+              :disabled="disabled"
+              :max-height="maxHeight"
+              :match-width="true"
+              @open="handleOpen(true)"
+              @close="handleOpen(false)">
       <template #trigger>
-        <button
-            ref="trigger"
-            type="button"
-            class="select__trigger"
-            :disabled="disabled"
-            role="combobox"
-            :aria-expanded="isOpen"
-            aria-haspopup="listbox"
-            :aria-required="required"
-            :aria-invalid="!!(error || browserError)"
-        >
-          <span
-              class="select__value"
-              :class="{ 'select__placeholder': !selectedOptions.length }"
-          >
+        <button ref="trigger"
+                type="button"
+                class="select__trigger"
+                :disabled="disabled"
+                :title="selectedValue || placeholder"
+                role="combobox"
+                :aria-expanded="isOpen"
+                aria-haspopup="listbox"
+                :aria-required="required"
+                :aria-invalid="!!(error || browserError)">
+          <span class="select__value" :class="{ 'select__placeholder': !selectedOptions.length }">
             {{ selectedValue || placeholder }}
           </span>
-
-          <svg
-              class="select__arrow"
-              :class="{ 'select__arrow--open': isOpen }"
-              viewBox="0 0 24 24"
-              fill="none"
-          >
-            <path
-                d="M6 9L12 15L18 9"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-            />
+          <svg class="select__arrow" :class="{ 'select__arrow--open': isOpen }" viewBox="0 0 24 24" fill="none">
+            <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
       </template>
-
       <template #default="{ close }">
         <div class="select__content" @click.stop>
           <div v-if="searchable" class="select__search">
-            <input
-                ref="searchInput"
-                v-model="search"
-                type="text"
-                :placeholder="searchPlaceholder"
-                @keydown.esc="close"
-            />
+            <Input ref="searchInput" v-model="search" :placeholder="searchPlaceholder" @keydown.esc="close"/>
           </div>
-
-          <div
-              class="select__options"
-              role="listbox"
-              :aria-multiselectable="multiple"
-          >
-            <div
-                v-if="clearable"
-                class="select__option select__option--clear"
-                @click="clearSelection(close)"
-            >
-              Все
-            </div>
-            <div
-                v-for="option in filteredOptions"
-                :key="option.value"
-                class="select__option"
-                :class="{
-                'select__option--selected': isSelected(option),
-                'select__option--disabled': option.disabled
-              }"
-                role="option"
-                :aria-selected="isSelected(option)"
-                :aria-disabled="!!option.disabled"
-                tabindex="0"
-                @click="selectOption(option, close)"
-                @keydown="handleKeydown($event, option, close)"
-            >
-              <input
-                  v-if="multiple"
-                  class="select__checkbox"
-                  type="checkbox"
-                  :checked="isSelected(option)"
-                  :disabled="option.disabled"
-                  :aria-label="option.title"
-                  tabindex="-1"
-                  @click.stop="selectOption(option, close)"
-              />
-
+          <div v-if="filteredOptions.length || (search.trim() && !filteredOptions.length) || selectedOptions.length" class="select__options" role="listbox" :aria-multiselectable="multiple">
+            <div v-for="option in filteredOptions"
+                 :key="option.value"
+                 class="select__option"
+                 :class="{ 'select__option--selected': isSelected(option), 'select__option--disabled': option.disabled }"
+                 role="option"
+                 :aria-selected="isSelected(option)"
+                 :aria-disabled="!!option.disabled"
+                 tabindex="0"
+                 @click="selectOption(option, close)"
+                 @keydown="handleKeydown($event, option, close)">
+              <Checkbox v-if="multiple" :model-value="nativeModel" :value="option.value" :disabled="option.disabled" @click.stop @update:model-value="model = $event"/>
               <span class="select__option-title">
-                <slot
-                    name="option"
-                    :option="option"
-                    :selected="isSelected(option)"
-                >
+                <slot name="option" :option="option" :selected="isSelected(option)">
                   {{ option.title }}
                 </slot>
               </span>
             </div>
-
-            <div
-                v-if="search.trim() && !filteredOptions.length"
-                class="select__empty"
-            >
+            <div v-if="search.trim() && !filteredOptions.length" class="select__empty">
               Ничего не найдено
+            </div>
+            <div v-if="selectedOptions.length" class="select__option select__option--clear">
+              <button @click="clearSelection(close)">Сбросить</button>
             </div>
           </div>
         </div>
       </template>
     </Dropdown>
-
-    <!-- Нативный select для HTML-форм и required -->
-    <select
-        ref="nativeSelect"
-        v-model="nativeModel"
-        class="select__native"
-        :multiple="multiple"
-        :required="required"
-        :disabled="disabled"
-        :name="$attrs.name"
-        tabindex="-1"
-        aria-hidden="true"
-        @invalid.prevent="handleInvalid"
-        @change="validate"
-    >
+    <select ref="nativeSelect"
+            v-model="nativeModel"
+            class="select__native"
+            :multiple="multiple"
+            :required="required"
+            :disabled="disabled"
+            :name="$attrs.name"
+            tabindex="-1"
+            aria-hidden="true"
+            @invalid.prevent="handleInvalid"
+            @change="validate">
       <option v-if="!multiple" value="">
         Выберите значение
       </option>
-
-      <option
-          v-for="option in options"
-          :key="option.value"
-          :value="option.value"
-          :disabled="option.disabled"
-      >
+      <option v-for="option in options" :key="option.value" :value="option.value" :disabled="option.disabled">
         {{ option.title }}
       </option>
     </select>
-
     <div v-if="label" class="label">
       {{ label }}
     </div>
-
     <div v-if="error || browserError" class="error">
       {{ error || browserError }}
     </div>
-
     <slot name="after"/>
   </div>
 </template>
@@ -345,7 +270,6 @@ defineExpose({
     display: block;
     width: 100%;
   }
-
   &__trigger {
     display: flex;
     align-items: center;
@@ -363,123 +287,80 @@ defineExpose({
     font-size: 0.9231rem;
     text-align: left;
     outline: none;
-
     &:focus-visible {
       border-color: var(--snd-accent-primary);
     }
-
     &:disabled {
       opacity: 0.5;
       cursor: not-allowed;
     }
   }
-
   &__value {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
   }
-
-  &__placeholder {
-    opacity: 0.6;
-  }
-
   &__arrow {
     flex-shrink: 0;
     width: 16px;
     height: 16px;
     transition: transform .15s ease;
-
     &--open {
       transform: rotate(180deg);
     }
   }
-
   &__content {
     display: flex;
     flex-direction: column;
     gap: 6px;
   }
-
   &__search {
     position: sticky;
     top: 0;
-    padding-bottom: 6px;
     background: var(--snd-dropdown);
     z-index: 1;
-
-    input {
-      width: 100%;
-      height: 36px;
-      padding: 0 9px;
-      border: 1px solid var(--snd-input-border);
-      border-radius: 6px;
-      outline: none;
-      background: var(--snd-input);
-      color: var(--snd-text-primary);
-      font: inherit;
-      font-size: 0.9231rem;
-
-      &:focus {
-        border-color: var(--snd-accent-primary);
-      }
-    }
+    font-size: 0.9231rem;
+    --snd-input-height: 30px;
   }
-
   &__options {
     display: flex;
     flex-direction: column;
     gap: 2px;
   }
-
   &__option {
     display: flex;
     align-items: center;
     gap: 9px;
     width: 100%;
-    padding: 8px 10px;
-    border-radius: 5px;
+    padding: 5px;
+    border-radius: 8px;
     color: var(--snd-text-primary);
     font-size: 0.9231rem;
     cursor: pointer;
     outline: none;
-
-    &:hover:not(.select__option--disabled),
+    &:hover:not(.select__option--disabled):not(.select__option--clear),
     &:focus-visible {
       background: var(--snd-input);
     }
-
     &--selected {
       background: var(--snd-input);
     }
-
     &--disabled {
       opacity: 0.4;
       cursor: not-allowed;
     }
   }
-
-  &__checkbox {
-    flex-shrink: 0;
-    width: 16px;
-    height: 16px;
-    margin: 0;
-    accent-color: var(--snd-accent-primary);
-    cursor: inherit;
-  }
-
   &__option-title {
     flex: 1;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-
   &__empty {
     color: var(--snd-text-secondary);
     text-align: left;
-    font-size: 0.8rem;
-    padding: 8px 10px;
+    padding: 5px 0;
+    font-size: .8461rem;
   }
   &__native {
     position: absolute;
@@ -492,17 +373,14 @@ defineExpose({
     white-space: nowrap;
     border: 0;
   }
-
   &-error {
     .select__trigger {
       border-color: var(--snd-input-error);
-
       &:focus-visible {
         border-color: var(--snd-input-error);
       }
     }
   }
-
   &-label {
     .label {
       pointer-events: none;
@@ -523,18 +401,35 @@ defineExpose({
       margin: 0;
     }
   }
-
   &-disabled .label {
     opacity: 0.5;
   }
-
   &__option--clear {
-    color: var(--snd-text-secondary);
-    border-bottom: 1px solid var(--snd-input-border);
+    border-top: 1px solid var(--snd-input-border);
+    background: var(--snd-dropdown);
+    margin-top: 4px;
+    position: sticky;
+    bottom: -9px;
+    padding-top: 3px;
     border-radius: 0;
-    margin-bottom: 4px;
+    cursor: default;
+    padding: 3px 0 0 0;
+    button {
+      background: none;
+      border: none;
+      border-radius: 0;
+      color: var(--snd-text-secondary);
+      border-radius: 8px;
+      cursor: pointer;
+      padding: 5px;
+      text-align: left;
+      font-size: 0.9231rem;
+      width: 100%;
+      &:hover {
+        background: var(--snd-input);
+      }
+    }
   }
-
   .error {
     color: var(--snd-input-error);
     text-align: left;

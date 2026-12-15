@@ -62,7 +62,6 @@ const updateFilter = (column, value) => {
               :multiple="getFilter(col).multiple || false"
               :searchable="getFilter(col).searchable || false"
               :search-placeholder="getFilter(col).searchPlaceholder || 'Поиск...'"
-              :clearable="getFilter(col).clearable || false"
               :remote="getFilter(col).remote || false"
               @search="$emit('search', getFilterKey(col), $event)"
               @update:model-value="updateFilter(col, $event)">

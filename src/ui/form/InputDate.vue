@@ -219,8 +219,8 @@ onMounted(() => {
     color: var(--snd-input-error);
     text-align: left;
     padding: 0 7px;
-    font-size: 0.8rem;
-    line-height: 0.933rem;
+    font-size: 0.8461rem;
+    line-height: 1rem;
   }
   :global(.dp--input) {
     --dp-border-color-hover: var(--snd-input-border);

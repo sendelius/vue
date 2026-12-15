@@ -162,7 +162,7 @@ onBeforeUnmount(() => {
   }
   &:first-child {
     border-radius: 10px 10px 0 0;
-    margin-top: -4px;
+    margin-top: -3px;
     & > div {
       border-top: 4px solid var(--snd-table-border-main);
       &:first-child {
@@ -177,7 +177,7 @@ onBeforeUnmount(() => {
   }
   &:last-child {
     border-radius: 0 0 10px 10px;
-    margin-bottom: -4px;
+    margin-bottom: -3px;
     border-bottom: none;
     & > div {
       border-bottom: 4px solid var(--snd-table-border-main);
