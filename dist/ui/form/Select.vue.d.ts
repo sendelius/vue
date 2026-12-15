@@ -4,7 +4,7 @@ declare function __VLS_template(): {
         before?: (props: {}) => any;
     } & {
         option?: (props: {
-            option: unknown;
+            option: any;
             selected: boolean;
         }) => any;
     } & {
@@ -55,10 +55,6 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     maxHeight: {
         type: NumberConstructor;
         default: number;
-    };
-    clearable: {
-        type: BooleanConstructor;
-        default: boolean;
     };
     remote: {
         type: BooleanConstructor;
@@ -118,10 +114,6 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: NumberConstructor;
         default: number;
     };
-    clearable: {
-        type: BooleanConstructor;
-        default: boolean;
-    };
     remote: {
         type: BooleanConstructor;
         default: boolean;
@@ -141,7 +133,6 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     searchable: boolean;
     searchPlaceholder: string;
     multiple: boolean;
-    clearable: boolean;
     remote: boolean;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
 declare function validate(): void;

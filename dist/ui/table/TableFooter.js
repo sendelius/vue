@@ -42,10 +42,7 @@ var S = {
 	},
 	emits: ["update:scroll-left", "update:selected"],
 	setup(x, { expose: T, emit: E }) {
-		let D = x, O = E, k = m(null), A = m(null), j = m(!1), M = m({}), N = m({}), P = m({}), F = m(null), I = t(() => [{
-			title: "Действие с выбранными",
-			value: null
-		}, ...D.bulk]), L = t(() => {
+		let D = x, O = E, k = m(null), A = m(null), j = m(!1), M = m({}), N = m({}), P = m({}), F = m(null), I = t(() => {
 			let { total: e, page: t, per_page: n, last: r } = D.pagination;
 			if (!e || !r || !n) return {
 				from: 0,
@@ -56,14 +53,14 @@ var S = {
 				from: (i - 1) * n + 1,
 				to: Math.min(i * n, e)
 			};
-		}), R = t(() => L.value.from), z = t(() => L.value.to), B = () => {
+		}), L = t(() => I.value.from), R = t(() => I.value.to), z = () => {
 			if (!k.value || !D.tableWrap) return;
 			let e = D.tableWrap.getBoundingClientRect(), t = k.value.offsetHeight, n = window.innerHeight, r = e.bottom, i = e.top;
 			r > n && i < n - t ? j.value || (j.value = !0, N.value = {
 				height: `${t}px`,
 				display: "block"
 			}) : (j.value = !1, M.value = {}, N.value = { display: "none" });
-		}, V = () => {
+		}, B = () => {
 			if (!j.value || !D.tableWrap || !D.table) return;
 			let e = D.tableWrap.getBoundingClientRect();
 			M.value = {
@@ -71,9 +68,9 @@ var S = {
 				left: `${e.left}px`,
 				overflow: "hidden"
 			}, P.value = { width: `${D.table.offsetWidth}px` };
+		}, V = () => {
+			z(), B();
 		}, H = () => {
-			B(), V();
-		}, U = () => {
 			A.value && O("update:scroll-left", A.value.scrollLeft);
 		};
 		T({ syncScroll: (e) => {
@@ -87,11 +84,11 @@ var S = {
 				F.value = null;
 			}
 		});
-		let W = null;
+		let U = null;
 		return f(async () => {
-			window.addEventListener("scroll", H), window.addEventListener("resize", H), A.value?.addEventListener("scroll", U), await c(), H(), requestAnimationFrame(H), W = new ResizeObserver(H), D.tableWrap && W.observe(D.tableWrap);
+			window.addEventListener("scroll", V), window.addEventListener("resize", V), A.value?.addEventListener("scroll", H), await c(), V(), requestAnimationFrame(V), U = new ResizeObserver(V), D.tableWrap && U.observe(D.tableWrap);
 		}), d(() => {
-			window.removeEventListener("scroll", H), window.removeEventListener("resize", H), A.value?.removeEventListener("scroll", U), W?.disconnect();
+			window.removeEventListener("scroll", V), window.removeEventListener("resize", V), A.value?.removeEventListener("scroll", H), U?.disconnect();
 		}), (t, c) => (p(), i(e, null, [a("div", {
 			ref_key: "footer",
 			ref: k,
@@ -112,9 +109,10 @@ var S = {
 			}, [a("path", { d: "M6 6v6a3 3 0 0 0 3 3h10l-4 -4m0 8l4 -4" })], -1)], !0), s(y, {
 				modelValue: F.value,
 				"onUpdate:modelValue": c[0] ||= (e) => F.value = e,
-				options: I.value
+				options: x.bulk,
+				placeholder: "Действие с выбранными..."
 			}, null, 8, ["modelValue", "options"])])) : r("", !0),
-			x.pagination && x.pagination.last > 1 || x.pagination.total ? (p(), i("div", C, [x.pagination.total ? (p(), i("div", w, [o(g(R.value) + "–" + g(z.value) + " из ", 1), a("strong", null, g(x.pagination.total), 1)])) : r("", !0), x.pagination && x.pagination.last > 1 ? (p(), n(b, {
+			x.pagination && x.pagination.last > 1 || x.pagination.total ? (p(), i("div", C, [x.pagination.total ? (p(), i("div", w, [o(g(L.value) + "–" + g(R.value) + " из ", 1), a("strong", null, g(x.pagination.total), 1)])) : r("", !0), x.pagination && x.pagination.last > 1 ? (p(), n(b, {
 				key: 1,
 				pagination: x.pagination
 			}, {
@@ -135,5 +133,5 @@ var S = {
 			style: u(N.value)
 		}, null, 4)], 64));
 	}
-}, [["__scopeId", "data-v-752a88c2"]]);
+}, [["__scopeId", "data-v-1c3269a1"]]);
 export { T as default };

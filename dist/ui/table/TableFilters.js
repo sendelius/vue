@@ -1,7 +1,7 @@
 import { Fragment as e, createBlock as t, createCommentVNode as n, createElementBlock as r, createElementVNode as i, normalizeClass as a, normalizeStyle as o, openBlock as s, renderList as c } from "vue";
 import l from "../form/Select.js";
 import u from "../form/Input.js";
-import { t as d } from "../../InputDate-CxNieHcX.js";
+import { t as d } from "../../InputDate-BNIb4Scq.js";
 import { t as f } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import '../../TableFilters.css';// src/ui/table/TableFilters.vue
 var p = { class: "table-column-filters" }, m = { class: "table-column-filters-inner" }, h = {
@@ -59,7 +59,6 @@ var p = { class: "table-column-filters" }, m = { class: "table-column-filters-in
 				multiple: b(i).multiple || !1,
 				searchable: b(i).searchable || !1,
 				"search-placeholder": b(i).searchPlaceholder || "Поиск...",
-				clearable: b(i).clearable || !1,
 				remote: b(i).remote || !1,
 				onSearch: (e) => _.$emit("search", x(i), e),
 				"onUpdate:modelValue": (e) => w(i, e)
@@ -70,7 +69,6 @@ var p = { class: "table-column-filters" }, m = { class: "table-column-filters-in
 				"multiple",
 				"searchable",
 				"search-placeholder",
-				"clearable",
 				"remote",
 				"onSearch",
 				"onUpdate:modelValue"
@@ -101,5 +99,5 @@ var p = { class: "table-column-filters" }, m = { class: "table-column-filters-in
 			f.isActions ? (s(), r("div", g)) : n("", !0)
 		])]));
 	}
-}, [["__scopeId", "data-v-ef2c85f3"]]);
+}, [["__scopeId", "data-v-3fe480cd"]]);
 export { _ as default };

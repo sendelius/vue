@@ -61,8 +61,8 @@ declare const component: import('vue').DefineComponent<import('vue').ExtractProp
 }>, {
     label: string | boolean;
     error: string;
-    autocomplete: Function;
     country: string;
+    autocomplete: Function;
     city: string | number;
     region: string | number;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;

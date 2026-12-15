@@ -79,5 +79,5 @@ var g = { class: "table-items" }, _ = ["onMousedown", "onMouseenter"], v = {
 			h.isActions ? (l(), n("div", v, [f(s.$slots, "actions", { item: u }, void 0, !0)])) : t("", !0)
 		], 2))), 128))]));
 	}
-}, [["__scopeId", "data-v-cfa3bdd3"]]);
+}, [["__scopeId", "data-v-300775dd"]]);
 export { y as default };
