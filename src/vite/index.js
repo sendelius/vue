@@ -28,13 +28,19 @@ function localLibraries(root) {
     const vendor = path.resolve(root, 'vendor')
     if (!existsSync(vendor)) return {}
     const libraries = {}
+
     function scan(dir, namespace = []) {
-        for (const entry of readdirSync(dir, {withFileTypes: true})) {
+        for (const entry of readdirSync(dir, { withFileTypes: true })) {
             if (!entry.isDirectory()) continue
             const libraryPath = path.resolve(dir, entry.name)
             const src = path.resolve(libraryPath, 'src')
             if (existsSync(src)) {
-                libraries[`@${[...namespace, entry.name].join('/')}`] = src
+                const name = `@${[...namespace, entry.name].join('/')}`
+                const style = path.resolve(src, 'style/index.scss')
+                if (existsSync(style)) {
+                    libraries[`${name}/style`] = style
+                }
+                libraries[name] = src
                 continue
             }
             scan(libraryPath, [...namespace, entry.name])
