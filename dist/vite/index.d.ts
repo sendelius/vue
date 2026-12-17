@@ -2,9 +2,7 @@ export function sendelius(options?: {}): {
     name: string;
     config(config: any): {
         resolve: {
-            alias: {
-                '@sendelius/vue/style': any;
-            };
+            alias: {};
         };
     };
     transformIndexHtml: {
