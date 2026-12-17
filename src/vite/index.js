@@ -81,8 +81,19 @@ export function sendelius(options = {}) {
                 if (head.length) {
                     html = html.replace(/<head\b[^>]*>/i, match => `${match}\n${head.join('\n')}`)
                 }
-                if (body.length) {
-                    html = html.replace(/<body\b[^>]*>/i, match => `${match}\n${body.join('\n')}`)
+                if (body.length || selected.includes('preloader')) {
+                    html = html.replace(/<body\b([^>]*)>/i, (match, attrs) => {
+                        if (selected.includes('preloader')) {
+                            if (/\bclass\s*=/.test(attrs)) {
+                                attrs = attrs.replace(/\bclass\s*=\s*(["'])(.*?)\1/i, (match, quote, value) =>
+                                    `class=${quote}${value.includes('isLoading') ? value : `${value} isLoading`}${quote}`
+                                )
+                            } else {
+                                attrs += ' class="isLoading"'
+                            }
+                        }
+                        return `<body${attrs}>${body.length ? `\n${body.join('\n')}` : ''}`
+                    })
                 }
                 return html
             }
