@@ -1,7 +1,7 @@
-// src/inline/theme.js?raw
-var e = (/* @__PURE__ */ ((e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e = null), t.exports))(((e, t) => {
-	t.exports = {};
-})))(), t = {
+import { existsSync as e, readdirSync as t } from "node:fs";
+import n from "node:path";
+// src/vite/index.js
+var r = {
 	theme: { head: [{
 		type: "script",
 		content: "(() => {\n    const theme = localStorage.getItem('snd-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')\n    document.documentElement.setAttribute('data-theme', theme)\n})()"
@@ -18,42 +18,39 @@ var e = (/* @__PURE__ */ ((e, t) => () => (t || (e((t = { exports: {} }).exports
 		body: "<div id=\"preloader\">\n  <div class=\"preloader__spinner\"></div>\n  <div class=\"preloader__label\">&nbsp;</div>\n</div>"
 	}
 };
-function n(t) {
-	let n = (0, e.resolve)(t, "vendor");
-	if (!(0, e.existsSync)(n)) return {};
-	let r = {};
-	function i(t, n = []) {
-		for (let a of (0, e.readdirSync)(t, { withFileTypes: !0 })) {
-			if (!a.isDirectory()) continue;
-			let o = (0, e.resolve)(t, a.name), s = (0, e.resolve)(o, "src");
-			if ((0, e.existsSync)(s)) {
-				let e = [...n, a.name].join("/");
-				r[`@${e}`] = s;
-			} else i(o, [...n, a.name]);
+function i(r) {
+	let i = n.resolve(r, "vendor");
+	if (!e(i)) return {};
+	let a = {};
+	function o(r, i = []) {
+		for (let s of t(r, { withFileTypes: !0 })) {
+			if (!s.isDirectory()) continue;
+			let t = n.resolve(r, s.name), c = n.resolve(t, "src");
+			e(c) ? a[`@${[...i, s.name].join("/")}`] = c : o(t, [...i, s.name]);
 		}
 	}
-	return i(n), r;
+	return o(i), a;
 }
-function r(e = {}) {
-	let r = e.components || ["theme", "critical"];
+function a(e = {}) {
+	let t = e.components || ["theme", "critical"];
 	return {
 		name: "sendelius",
 		config(e) {
-			return { resolve: { alias: { ...n(e.root || ".") } } };
+			return { resolve: { alias: { ...i(e.root || ".") } } };
 		},
 		transformIndexHtml: {
 			order: "pre",
 			handler(e) {
 				let n = [], i = [];
-				for (let e of r) {
-					let r = t[e];
-					if (!r) throw Error(`Unknown Sendelius component: ${e}`);
-					if (r.head) for (let e of r.head) n.push(`<${e.type}>${e.content}</${e.type}>`);
-					r.body && i.push(r.body);
+				for (let e of t) {
+					let t = r[e];
+					if (!t) throw Error(`Unknown Sendelius component: ${e}`);
+					if (t.head) for (let e of t.head) n.push(`<${e.type}>${e.content}</${e.type}>`);
+					t.body && i.push(t.body);
 				}
-				return n.length && (e = e.replace(/<head\b[^>]*>/i, (e) => `${e}\n${n.join("\n")}`)), (i.length || r.includes("preloader")) && (e = e.replace(/<body\b([^>]*)>/i, (e, t) => (r.includes("preloader") && (/\bclass\s*=/.test(t) ? t = t.replace(/\bclass\s*=\s*(["'])(.*?)\1/i, (e, t, n) => `class=${t}${n.includes("isLoading") ? n : `${n} isLoading`}${t}`) : t += " class=\"isLoading\""), `<body${t}>${i.length ? `\n${i.join("\n")}` : ""}`))), e;
+				return n.length && (e = e.replace(/<head\b[^>]*>/i, (e) => `${e}\n${n.join("\n")}`)), (i.length || t.includes("preloader")) && (e = e.replace(/<body\b([^>]*)>/i, (e, n) => (t.includes("preloader") && (/\bclass\s*=/.test(n) ? n = n.replace(/\bclass\s*=\s*(["'])(.*?)\1/i, (e, t, n) => `class=${t}${n.includes("isLoading") ? n : `${n} isLoading`}${t}`) : n += " class=\"isLoading\""), `<body${n}>${i.length ? `\n${i.join("\n")}` : ""}`))), e;
 			}
 		}
 	};
 }
-export { r as sendelius };
+export { a as sendelius };
