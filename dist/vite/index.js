@@ -1,5 +1,7 @@
-// src/vite/index.js
-var e = {
+// src/inline/theme.js?raw
+var e = (/* @__PURE__ */ ((e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e = null), t.exports))(((e, t) => {
+	t.exports = {};
+})))(), t = {
 	theme: { head: [{
 		type: "script",
 		content: "(() => {\n    const theme = localStorage.getItem('snd-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')\n    document.documentElement.setAttribute('data-theme', theme)\n})()"
@@ -16,23 +18,34 @@ var e = {
 		body: "<div id=\"preloader\">\n  <div class=\"preloader__spinner\"></div>\n  <div class=\"preloader__label\">&nbsp;</div>\n</div>"
 	}
 };
-function t(t = {}) {
-	let n = t.components || ["theme", "critical"];
+function n(t) {
+	let n = (0, e.resolve)(t, "vendor");
+	return (0, e.existsSync)(n) ? Object.fromEntries((0, e.readdirSync)(n, { withFileTypes: !0 }).filter((e) => e.isDirectory()).map((t) => [t.name, (0, e.resolve)(n, t.name)]).filter(([t, n]) => (0, e.existsSync)((0, e.resolve)(n, "src"))).map(([t, n]) => [`@sendelius/${t}`, (0, e.resolve)(n, "src")])) : {};
+}
+function r(r = {}) {
+	let i = r.components || ["theme", "critical"];
 	return {
 		name: "sendelius",
+		config(t) {
+			let r = n(t.root || ".");
+			return { resolve: { alias: {
+				"@sendelius/vue/style": r["@sendelius/vue"] ? (0, e.resolve)(r["@sendelius/vue"], "style/index.scss") : "@sendelius/vue/style",
+				...r
+			} } };
+		},
 		transformIndexHtml: {
 			order: "pre",
-			handler(t) {
-				let r = [], i = [];
-				for (let t of n) {
-					let n = e[t];
-					if (!n) throw Error(`Unknown Sendelius component: ${t}`);
-					if (n.head) for (let e of n.head) r.push(`<${e.type}>${e.content}</${e.type}>`);
-					n.body && i.push(n.body);
+			handler(e) {
+				let n = [], r = [];
+				for (let e of i) {
+					let i = t[e];
+					if (!i) throw Error(`Unknown Sendelius component: ${e}`);
+					if (i.head) for (let e of i.head) n.push(`<${e.type}>${e.content}</${e.type}>`);
+					i.body && r.push(i.body);
 				}
-				return r.length && (t = t.replace(/<head\b[^>]*>/i, (e) => `${e}\n${r.join("\n")}`)), i.length && (t = t.replace(/<body\b[^>]*>/i, (e) => `${e}\n${i.join("\n")}`)), t;
+				return n.length && (e = e.replace(/<head\b[^>]*>/i, (e) => `${e}\n${n.join("\n")}`)), r.length && (e = e.replace(/<body\b[^>]*>/i, (e) => `${e}\n${r.join("\n")}`)), e;
 			}
 		}
 	};
 }
-export { t as sendelius };
+export { r as sendelius };
