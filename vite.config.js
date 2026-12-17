@@ -78,7 +78,9 @@ export default defineConfig({
                 'pinia',
                 'axios',
                 'maska',
-                'vue-router'
+                'vue-router',
+                'node:fs',
+                'node:path',
             ],
             output: {
                 assetFileNames: assetInfo => {

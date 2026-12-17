@@ -1,5 +1,5 @@
 import {readdirSync, existsSync} from 'node:fs'
-import {resolve} from 'node:path'
+import path from 'node:path'
 import themeInit from '../inline/theme.js?raw'
 import criticalStyles from '../inline/critical.css?raw'
 import preloaderHtml from '../inline/preloader.html?raw'
@@ -25,18 +25,16 @@ const components = {
 }
 
 function localLibraries(root) {
-    const vendor = resolve(root, 'vendor')
+    const vendor = path.resolve(root, 'vendor')
     if (!existsSync(vendor)) return {}
     const libraries = {}
-
-    function scan(path, namespace = []) {
-        for (const entry of readdirSync(path, { withFileTypes: true })) {
+    function scan(dir, namespace = []) {
+        for (const entry of readdirSync(dir, {withFileTypes: true})) {
             if (!entry.isDirectory()) continue
-            const libraryPath = resolve(path, entry.name)
-            const src = resolve(libraryPath, 'src')
+            const libraryPath = path.resolve(dir, entry.name)
+            const src = path.resolve(libraryPath, 'src')
             if (existsSync(src)) {
-                const name = [...namespace, entry.name].join('/')
-                libraries[`@${name}`] = src
+                libraries[`@${[...namespace, entry.name].join('/')}`] = src
                 continue
             }
             scan(libraryPath, [...namespace, entry.name])
