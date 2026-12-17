@@ -26,7 +26,10 @@ function i(r) {
 		for (let s of t(r, { withFileTypes: !0 })) {
 			if (!s.isDirectory()) continue;
 			let t = n.resolve(r, s.name), c = n.resolve(t, "src");
-			e(c) ? a[`@${[...i, s.name].join("/")}`] = c : o(t, [...i, s.name]);
+			if (e(c)) {
+				let t = `@${[...i, s.name].join("/")}`, r = n.resolve(c, "style/index.scss");
+				e(r) && (a[`${t}/style`] = r), a[t] = c;
+			} else o(t, [...i, s.name]);
 		}
 	}
 	return o(i), a;
