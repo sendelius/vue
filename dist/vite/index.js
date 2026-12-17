@@ -51,7 +51,7 @@ function r(e = {}) {
 					if (r.head) for (let e of r.head) n.push(`<${e.type}>${e.content}</${e.type}>`);
 					r.body && i.push(r.body);
 				}
-				return n.length && (e = e.replace(/<head\b[^>]*>/i, (e) => `${e}\n${n.join("\n")}`)), i.length && (e = e.replace(/<body\b[^>]*>/i, (e) => `${e}\n${i.join("\n")}`)), e;
+				return n.length && (e = e.replace(/<head\b[^>]*>/i, (e) => `${e}\n${n.join("\n")}`)), (i.length || r.includes("preloader")) && (e = e.replace(/<body\b([^>]*)>/i, (e, t) => (r.includes("preloader") && (/\bclass\s*=/.test(t) ? t = t.replace(/\bclass\s*=\s*(["'])(.*?)\1/i, (e, t, n) => `class=${t}${n.includes("isLoading") ? n : `${n} isLoading`}${t}`) : t += " class=\"isLoading\""), `<body${t}>${i.length ? `\n${i.join("\n")}` : ""}`))), e;
 			}
 		}
 	};
