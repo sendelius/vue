@@ -27,9 +27,24 @@ const components = {
 function localLibraries(root) {
     const vendor = resolve(root, 'vendor')
     if (!existsSync(vendor)) return {}
-    return Object.fromEntries(
-        readdirSync(vendor, { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => [entry.name, resolve(vendor, entry.name)]).filter(([name, path]) => existsSync(resolve(path, 'src'))).map(([name, path]) => [`@sendelius/${name}`, resolve(path, 'src')])
-    )
+    const libraries = {}
+
+    function scan(path, namespace = []) {
+        for (const entry of readdirSync(path, { withFileTypes: true })) {
+            if (!entry.isDirectory()) continue
+            const libraryPath = resolve(path, entry.name)
+            const src = resolve(libraryPath, 'src')
+            if (existsSync(src)) {
+                const name = [...namespace, entry.name].join('/')
+                libraries[`@${name}`] = src
+                continue
+            }
+            scan(libraryPath, [...namespace, entry.name])
+        }
+    }
+
+    scan(vendor)
+    return libraries
 }
 
 export function sendelius(options = {}) {
@@ -41,9 +56,6 @@ export function sendelius(options = {}) {
             return {
                 resolve: {
                     alias: {
-                        '@sendelius/vue/style': libraries['@sendelius/vue']
-                            ? resolve(libraries['@sendelius/vue'], 'style/index.scss')
-                            : '@sendelius/vue/style',
                         ...libraries,
                     },
                 },
