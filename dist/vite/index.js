@@ -20,30 +20,38 @@ var e = (/* @__PURE__ */ ((e, t) => () => (t || (e((t = { exports: {} }).exports
 };
 function n(t) {
 	let n = (0, e.resolve)(t, "vendor");
-	return (0, e.existsSync)(n) ? Object.fromEntries((0, e.readdirSync)(n, { withFileTypes: !0 }).filter((e) => e.isDirectory()).map((t) => [t.name, (0, e.resolve)(n, t.name)]).filter(([t, n]) => (0, e.existsSync)((0, e.resolve)(n, "src"))).map(([t, n]) => [`@sendelius/${t}`, (0, e.resolve)(n, "src")])) : {};
+	if (!(0, e.existsSync)(n)) return {};
+	let r = {};
+	function i(t, n = []) {
+		for (let a of (0, e.readdirSync)(t, { withFileTypes: !0 })) {
+			if (!a.isDirectory()) continue;
+			let o = (0, e.resolve)(t, a.name), s = (0, e.resolve)(o, "src");
+			if ((0, e.existsSync)(s)) {
+				let e = [...n, a.name].join("/");
+				r[`@${e}`] = s;
+			} else i(o, [...n, a.name]);
+		}
+	}
+	return i(n), r;
 }
-function r(r = {}) {
-	let i = r.components || ["theme", "critical"];
+function r(e = {}) {
+	let r = e.components || ["theme", "critical"];
 	return {
 		name: "sendelius",
-		config(t) {
-			let r = n(t.root || ".");
-			return { resolve: { alias: {
-				"@sendelius/vue/style": r["@sendelius/vue"] ? (0, e.resolve)(r["@sendelius/vue"], "style/index.scss") : "@sendelius/vue/style",
-				...r
-			} } };
+		config(e) {
+			return { resolve: { alias: { ...n(e.root || ".") } } };
 		},
 		transformIndexHtml: {
 			order: "pre",
 			handler(e) {
-				let n = [], r = [];
-				for (let e of i) {
-					let i = t[e];
-					if (!i) throw Error(`Unknown Sendelius component: ${e}`);
-					if (i.head) for (let e of i.head) n.push(`<${e.type}>${e.content}</${e.type}>`);
-					i.body && r.push(i.body);
+				let n = [], i = [];
+				for (let e of r) {
+					let r = t[e];
+					if (!r) throw Error(`Unknown Sendelius component: ${e}`);
+					if (r.head) for (let e of r.head) n.push(`<${e.type}>${e.content}</${e.type}>`);
+					r.body && i.push(r.body);
 				}
-				return n.length && (e = e.replace(/<head\b[^>]*>/i, (e) => `${e}\n${n.join("\n")}`)), r.length && (e = e.replace(/<body\b[^>]*>/i, (e) => `${e}\n${r.join("\n")}`)), e;
+				return n.length && (e = e.replace(/<head\b[^>]*>/i, (e) => `${e}\n${n.join("\n")}`)), i.length && (e = e.replace(/<body\b[^>]*>/i, (e) => `${e}\n${i.join("\n")}`)), e;
 			}
 		}
 	};
