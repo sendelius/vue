@@ -251,7 +251,7 @@ onBeforeUnmount(() => {
       :quick-filters="tableSettings.quickFilters"
       @update:filters="updateFilters"
   />
-  <div v-if="allCount" ref="tableWrap" class="table-wrap" :style="wrapStyle">
+  <div v-if="allCount" ref="tableWrap" class="table__wrap" :style="wrapStyle">
     <div ref="table" class="table">
       <TableFilters
           :columns="visibleColumns"
@@ -303,7 +303,7 @@ onBeforeUnmount(() => {
           <slot name="actions" v-bind="slotProps"/>
         </template>
       </TableItems>
-      <div v-else class="table-not-found">
+      <div v-else class="table__not-found">
         <slot name="notFound">нет записей</slot>
       </div>
       <TableFooter
@@ -327,18 +327,48 @@ onBeforeUnmount(() => {
       </TableFooter>
     </div>
   </div>
-  <div v-else class="table-empty">
+  <div v-else class="table__empty">
     <slot name="empty">нет записей</slot>
   </div>
 </template>
 
 <style scoped lang="scss">
-.table-wrap {
+.table__wrap {
   overflow-x: auto;
   font-size: 0.933rem;
-  .table {
-    width: fit-content;
-    min-width: 100%;
+}
+.table {
+  width: fit-content;
+  min-width: 100%;
+  &__not-found {
+    background: var(--snd-block);
+    border-radius: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 60px;
+    display: flex;
+    max-width: 535px;
+    h2 {
+      margin: 0;
+      font-weight: normal;
+      font-size: 1.667rem;
+    }
+    p {
+      margin: 0;
+      color: var(--snd-text-secondary);
+    }
+  }
+  &__empty {
+    background: var(--snd-block);
+    border-radius: 8px;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 20px;
+    display: flex;
+    margin: 10px 0;
+    width: 100%;
   }
 }
 </style>
