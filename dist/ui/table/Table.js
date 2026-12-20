@@ -1,19 +1,19 @@
-import { Comment as e, Fragment as t, computed as n, createBlock as r, createCommentVNode as i, createElementBlock as a, createElementVNode as o, createSlots as s, createTextVNode as c, createVNode as l, guardReactiveProps as u, nextTick as d, normalizeProps as f, onBeforeUnmount as p, onMounted as m, openBlock as h, ref as g, renderList as _, renderSlot as v, useSlots as y, watch as b, withCtx as x } from "vue";
-import { t as S } from "../../helpers-BikzVAzd.js";
-import C from "./TableFilters.js";
-import ee from "./TableFiltersQuick.js";
-import w from "./TableFooter.js";
-import T from "./TableHeader.js";
-import E from "./TableItems.js";
-import { t as D } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
+import { Comment as e, Fragment as t, Text as n, computed as r, createBlock as i, createCommentVNode as a, createElementBlock as o, createElementVNode as s, createSlots as c, createTextVNode as l, createVNode as u, guardReactiveProps as d, nextTick as f, normalizeProps as p, normalizeStyle as m, onBeforeUnmount as h, onMounted as g, openBlock as _, ref as v, renderList as y, renderSlot as b, useSlots as x, watch as S, withCtx as C } from "vue";
+import { t as w } from "../../helpers-BikzVAzd.js";
+import ee from "./TableFilters.js";
+import T from "./TableFiltersQuick.js";
+import te from "./TableFooter.js";
+import E from "./TableHeader.js";
+import D from "./TableItems.js";
+import { t as O } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import '../../Table.css';// src/ui/table/Table.vue
-var O = {
+var ne = {
 	key: 1,
 	class: "table__not-found"
 }, k = {
 	key: 2,
 	class: "table__empty"
-}, A = /*#__PURE__*/ D({
+}, A = /*#__PURE__*/ O({
 	__name: "Table",
 	props: {
 		id: {
@@ -62,15 +62,15 @@ var O = {
 		"update:filters",
 		"search"
 	],
-	setup(D, { emit: A }) {
-		let j = y(), M = D, N = g({
+	setup(O, { emit: A }) {
+		let j = x(), M = O, N = v({
 			quickFilters: [],
 			defaultQuickFilter: null,
 			columns: {
 				order: [],
 				hidden: []
 			}
-		}), P = n(() => {
+		}), P = r(() => {
 			let { order: e, hidden: t } = N.value.columns;
 			return M.columns.map((e) => ({
 				...e,
@@ -79,24 +79,28 @@ var O = {
 				let r = e.indexOf(t.key), i = e.indexOf(n.key);
 				return r === -1 && i === -1 ? 0 : r === -1 ? 1 : i === -1 ? -1 : r - i;
 			});
-		}), F = n(() => P.value.filter((e) => e.visible)), I = A, L = g(null), R = g(null), z = g(null), B = g(null), V = g([]), H = n(() => !S(M.bulk)), U = n(() => !!j.actions), W = n(() => M.actionsWidth === void 0 ? (j.actions?.() || []).filter((t) => t.type !== e).length * 50 : M.actionsWidth), G = {
+		}), F = r(() => P.value.filter((e) => e.visible)), I = A, L = v(null), R = v(null), z = v(null), B = v(null), V = v([]), H = r(() => !w(M.bulk)), U = r(() => !!j.actions), W = (r = []) => r.reduce((r, i) => i.type === e || i.type === n && !i.children?.trim() ? r : i.type === t ? r + W(i.children) : r + 1, 0), G = () => {
+			if (M.actionsWidth !== null) return Number(M.actionsWidth);
+			let e = j.actions?.({ item: {} }) || [];
+			return W(e) * 50;
+		}, K = r(() => ({
 			"--table-bulk-width": H.value ? `${M.bulkWidth}px` : null,
-			"--table-actions-width": n(() => `${Math.max(0, W.value)}px`).value
-		}, K = (e) => {
+			"--table-actions-width": `${G()}px`
+		})), q = (e) => {
 			I("update:filters", e);
-		}, q = () => {
+		}, J = () => {
 			if (!L.value) return;
 			let e = L.value.scrollLeft;
 			B.value?.syncScroll(e);
-		}, J = (e) => {
-			L.value && (L.value.scrollLeft = e);
 		}, Y = (e) => {
+			L.value && (L.value.scrollLeft = e);
+		}, X = (e) => {
 			I("update:sort", e);
-		}, X = async () => {
-			await d(), L.value && (L.value.removeEventListener("scroll", q), L.value.addEventListener("scroll", q));
-		}, Z = `snd-table-settings:${M.id}`, Q = () => {
+		}, Z = async () => {
+			await f(), L.value && (L.value.removeEventListener("scroll", J), L.value.addEventListener("scroll", J));
+		}, Q = `snd-table-settings:${M.id}`, re = () => {
 			try {
-				let e = localStorage.getItem(Z);
+				let e = localStorage.getItem(Q);
 				if (!e) return;
 				let t = JSON.parse(e);
 				N.value = {
@@ -108,70 +112,70 @@ var O = {
 					}
 				};
 			} catch {}
-		}, $ = (e) => Array.isArray(e) ? e.some($) : e && typeof e == "object" ? Object.values(e).some($) : e !== "" && e != null, te = () => {
+		}, $ = (e) => Array.isArray(e) ? e.some($) : e && typeof e == "object" ? Object.values(e).some($) : e !== "" && e != null, ie = () => {
 			let e = N.value.defaultQuickFilter;
 			if (!e || $(M.filters)) return;
 			let t = N.value.quickFilters.find((t) => t.id === e);
-			t ? K({ ...t.values }) : N.value.defaultQuickFilter = null;
-		}, ne = () => {
+			t ? q({ ...t.values }) : N.value.defaultQuickFilter = null;
+		}, ae = () => {
 			try {
-				localStorage.setItem(Z, JSON.stringify(N.value));
+				localStorage.setItem(Q, JSON.stringify(N.value));
 			} catch {}
-		}, re = (e) => {
+		}, oe = (e) => {
 			N.value.quickFilters = e;
-		}, ie = (e) => {
+		}, se = (e) => {
 			N.value.defaultQuickFilter = e;
-		}, ae = (e) => {
+		}, ce = (e) => {
 			N.value.columns = {
 				order: e.map((e) => e.key),
 				hidden: e.filter((e) => !e.locked && !e.visible).map((e) => e.key)
 			};
-		}, oe = async () => {
+		}, le = async () => {
 			I("update:filters", {}), I("update:sort", {}), localStorage.removeItem(`snd-table-sort:${M.id}`);
-		}, se = async () => {
+		}, ue = async () => {
 			N.value.quickFilters = [], N.value.defaultQuickFilter = null;
-		}, ce = async () => {
+		}, de = async () => {
 			N.value.columns = {
 				order: [],
 				hidden: []
 			};
 		};
-		return b(() => M.items.length, async () => {
-			M.items.length ? await X() : V.value = [];
-		}), b(() => [
+		return S(() => M.items.length, async () => {
+			M.items.length ? await Z() : V.value = [];
+		}), S(() => [
 			M.sort?.key,
 			M.sort?.type,
 			M.pagination?.page
 		], () => {
 			V.value = [];
-		}), m(async () => {
-			Q(), await d(), te(), await X();
-		}), b(N, () => {
-			ne();
-		}, { deep: !0 }), p(() => {
-			L.value?.removeEventListener("scroll", q);
-		}), (e, n) => (h(), a(t, null, [D.allCount ? (h(), r(ee, {
+		}), g(async () => {
+			re(), await f(), ie(), await Z();
+		}), S(N, () => {
+			ae();
+		}, { deep: !0 }), h(() => {
+			L.value?.removeEventListener("scroll", J);
+		}), (e, n) => (_(), o(t, null, [O.allCount ? (_(), i(T, {
 			key: 0,
-			filters: D.filters,
+			filters: O.filters,
 			"quick-filters": N.value.quickFilters,
-			"onUpdate:filters": K
-		}, null, 8, ["filters", "quick-filters"])) : i("", !0), D.allCount ? (h(), a("div", {
+			"onUpdate:filters": q
+		}, null, 8, ["filters", "quick-filters"])) : a("", !0), O.allCount ? (_(), o("div", {
 			key: 1,
 			ref_key: "tableWrap",
 			ref: L,
 			class: "table__wrap",
-			style: G
-		}, [o("div", {
+			style: m(K.value)
+		}, [s("div", {
 			ref_key: "table",
 			ref: R,
 			class: "table"
 		}, [
-			l(C, {
+			u(ee, {
 				columns: F.value,
-				filters: D.filters,
+				filters: O.filters,
 				isBulk: H.value,
 				isActions: U.value,
-				"onUpdate:filters": K,
+				"onUpdate:filters": q,
 				onSearch: n[0] ||= (...e) => I("search", ...e)
 			}, null, 8, [
 				"columns",
@@ -179,33 +183,33 @@ var O = {
 				"isBulk",
 				"isActions"
 			]),
-			l(T, {
+			u(E, {
 				ref_key: "header",
 				ref: z,
-				id: D.id,
+				id: O.id,
 				columns: F.value,
 				"settings-columns": P.value,
-				items: D.items,
+				items: O.items,
 				"table-wrap": L.value,
 				table: R.value,
-				sort: D.sort,
-				filters: D.filters,
+				sort: O.sort,
+				filters: O.filters,
 				"quick-filters": N.value.quickFilters,
 				"default-quick-filter": N.value.defaultQuickFilter,
 				isBulk: H.value,
-				"onUpdate:sort": Y,
-				"onUpdate:quickFilters": re,
-				"onUpdate:defaultQuickFilter": ie,
-				"onUpdate:columns": ae,
-				onApplyFilter: K,
-				onResetFilter: oe,
-				onResetQuickFilter: se,
-				onResetSettings: ce,
+				"onUpdate:sort": X,
+				"onUpdate:quickFilters": oe,
+				"onUpdate:defaultQuickFilter": se,
+				"onUpdate:columns": ce,
+				onApplyFilter: q,
+				onResetFilter: le,
+				onResetQuickFilter: ue,
+				onResetSettings: de,
 				selected: V.value,
 				"onUpdate:selected": n[1] ||= (e) => V.value = e
 			}, {
-				iconHeaderSortDesc: x(() => [v(e.$slots, "iconHeaderSortDesc", {}, void 0, !0)]),
-				iconHeaderSortAsc: x(() => [v(e.$slots, "iconHeaderSortAsc", {}, void 0, !0)]),
+				iconHeaderSortDesc: C(() => [b(e.$slots, "iconHeaderSortDesc", {}, void 0, !0)]),
+				iconHeaderSortAsc: C(() => [b(e.$slots, "iconHeaderSortAsc", {}, void 0, !0)]),
 				_: 3
 			}, 8, [
 				"id",
@@ -221,42 +225,42 @@ var O = {
 				"isBulk",
 				"selected"
 			]),
-			D.items.length ? (h(), r(E, {
+			O.items.length ? (_(), i(D, {
 				key: 0,
 				columns: F.value,
-				items: D.items,
+				items: O.items,
 				isBulk: H.value,
 				isActions: U.value,
 				selected: V.value,
 				"onUpdate:selected": n[2] ||= (e) => V.value = e
-			}, s({
-				actions: x((t) => [v(e.$slots, "actions", f(u(t)), void 0, !0)]),
+			}, c({
+				actions: C((t) => [b(e.$slots, "actions", p(d(t)), void 0, !0)]),
 				_: 2
-			}, [_(D.columns, (t) => ({
+			}, [y(O.columns, (t) => ({
 				name: `cell-${t.key}`,
-				fn: x((n) => [v(e.$slots, `cell-${t.key}`, f(u(n)), void 0, !0)])
+				fn: C((n) => [b(e.$slots, `cell-${t.key}`, p(d(n)), void 0, !0)])
 			}))]), 1032, [
 				"columns",
 				"items",
 				"isBulk",
 				"isActions",
 				"selected"
-			])) : (h(), a("div", O, [v(e.$slots, "notFound", {}, () => [n[4] ||= c("нет записей", -1)], !0)])),
-			l(w, {
+			])) : (_(), o("div", ne, [b(e.$slots, "notFound", {}, () => [n[4] ||= l("нет записей", -1)], !0)])),
+			u(te, {
 				ref_key: "footer",
 				ref: B,
-				pagination: D.pagination,
+				pagination: O.pagination,
 				"table-wrap": L.value,
 				table: R.value,
-				bulk: D.bulk,
+				bulk: O.bulk,
 				isBulk: H.value,
 				selected: V.value,
 				"onUpdate:selected": n[3] ||= (e) => V.value = e,
-				"onUpdate:scrollLeft": J
+				"onUpdate:scrollLeft": Y
 			}, {
-				iconPaginationPrev: x(() => [v(e.$slots, "iconPaginationPrev", {}, void 0, !0)]),
-				iconPaginationNext: x(() => [v(e.$slots, "iconPaginationNext", {}, void 0, !0)]),
-				iconFooterActions: x(() => [v(e.$slots, "iconFooterActions", {}, void 0, !0)]),
+				iconPaginationPrev: C(() => [b(e.$slots, "iconPaginationPrev", {}, void 0, !0)]),
+				iconPaginationNext: C(() => [b(e.$slots, "iconPaginationNext", {}, void 0, !0)]),
+				iconFooterActions: C(() => [b(e.$slots, "iconFooterActions", {}, void 0, !0)]),
 				_: 3
 			}, 8, [
 				"pagination",
@@ -266,7 +270,7 @@ var O = {
 				"isBulk",
 				"selected"
 			])
-		], 512)], 512)) : (h(), a("div", k, [v(e.$slots, "empty", {}, () => [n[5] ||= c("нет записей", -1)], !0)]))], 64));
+		], 512)], 4)) : (_(), o("div", k, [b(e.$slots, "empty", {}, () => [n[5] ||= l("нет записей", -1)], !0)]))], 64));
 	}
-}, [["__scopeId", "data-v-bb24c335"]]);
+}, [["__scopeId", "data-v-fc241761"]]);
 export { A as default };
