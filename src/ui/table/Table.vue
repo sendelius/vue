@@ -1,5 +1,5 @@
 <script setup>
-import {Comment, nextTick, onBeforeUnmount, onMounted, ref, watch, computed, useSlots} from 'vue'
+import {Comment, Fragment, Text, computed, nextTick, onBeforeUnmount, onMounted, ref, watch, useSlots} from 'vue'
 import {isEmpty} from "../../helpers/index.ts"
 import TableFilters from "./TableFilters.vue"
 import TableFiltersQuick from "./TableFiltersQuick.vue"
@@ -75,16 +75,22 @@ const isBulk = computed(() => {
 const isActions = computed(() => {
   return !!slots['actions']
 })
-const actionsWidth = computed(() => {
-  if (props.actionsWidth !== undefined) return props.actionsWidth
-  const nodes = slots.actions?.() || []
-  const count = nodes.filter(node => node.type !== Comment).length
-  return count * 50
-})
-const wrapStyle = {
-  '--table-bulk-width': isBulk.value ? `${props.bulkWidth}px` : null,
-  '--table-actions-width': computed(() => `${Math.max(0, actionsWidth.value)}px`).value,
+const getSlotElements = (nodes = []) => {
+  return nodes.reduce((count, node) => {
+    if (node.type === Comment || (node.type === Text && !node.children?.trim())) return count
+    if (node.type === Fragment) return count + getSlotElements(node.children)
+    return count + 1
+  }, 0)
 }
+const actionsWidth = () => {
+  if (props.actionsWidth !== null) return Number(props.actionsWidth)
+  const nodes = slots.actions?.({ item: {} }) || []
+  return getSlotElements(nodes) * 50
+}
+const wrapStyle = computed(() => ({
+  '--table-bulk-width': isBulk.value ? `${props.bulkWidth}px` : null,
+  '--table-actions-width': `${actionsWidth()}px`,
+}))
 
 const updateFilters = (value) => {
   emit('update:filters', value)
