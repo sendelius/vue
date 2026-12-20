@@ -268,5 +268,5 @@ var O = {
 			])
 		], 512)], 512)) : (h(), a("div", k, [v(e.$slots, "empty", {}, () => [n[5] ||= c("нет записей", -1)], !0)]))], 64));
 	}
-}, [["__scopeId", "data-v-8d08b464"]]);
+}, [["__scopeId", "data-v-bb24c335"]]);
 export { A as default };
