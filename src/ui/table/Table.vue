@@ -1,5 +1,5 @@
 <script setup>
-import {nextTick, onBeforeUnmount, onMounted, ref, watch, computed, useSlots} from 'vue'
+import {Comment, nextTick, onBeforeUnmount, onMounted, ref, watch, computed, useSlots} from 'vue'
 import {isEmpty} from "../../helpers/index.ts"
 import TableFilters from "./TableFilters.vue"
 import TableFiltersQuick from "./TableFiltersQuick.vue"
@@ -17,7 +17,7 @@ const props = defineProps({
   sort: { type: Object, default: {} },
   bulk: { type: Array, default: () => [] },
   bulkWidth: { type: [Number, String], default: 30 },
-  actionsWidth: { type: [Number, String], default: 100 },
+  actionsWidth: { type: [Number, String], default: null },
   filters: { type: Object, default: () => ({}) },
 })
 const tableSettings = ref({
@@ -75,10 +75,15 @@ const isBulk = computed(() => {
 const isActions = computed(() => {
   return !!slots['actions']
 })
-const actionsWidth = (props.actionsWidth < 50) ? 50 : props.actionsWidth;
+const actionsWidth = computed(() => {
+  if (props.actionsWidth !== undefined) return props.actionsWidth
+  const nodes = slots.actions?.() || []
+  const count = nodes.filter(node => node.type !== Comment).length
+  return count * 50
+})
 const wrapStyle = {
-  '--table-bulk-width': (isBulk.value) ? `${props.bulkWidth}px` : null,
-  '--table-actions-width': `${actionsWidth}px`,
+  '--table-bulk-width': isBulk.value ? `${props.bulkWidth}px` : null,
+  '--table-actions-width': computed(() => `${Math.max(0, actionsWidth.value)}px`).value,
 }
 
 const updateFilters = (value) => {
