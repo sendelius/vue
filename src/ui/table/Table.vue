@@ -342,6 +342,17 @@ onBeforeUnmount(() => {
   min-width: 100%;
   &__not-found {
     background: var(--snd-block);
+    border-radius: 8px;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 20px;
+    display: flex;
+    margin: 10px 0;
+    width: 100%;
+  }
+  &__empty {
+    background: var(--snd-block);
     border-radius: 20px;
     flex-direction: column;
     align-items: flex-start;
@@ -358,17 +369,6 @@ onBeforeUnmount(() => {
       margin: 0;
       color: var(--snd-text-secondary);
     }
-  }
-  &__empty {
-    background: var(--snd-block);
-    border-radius: 8px;
-    flex-direction: column;
-    align-items: center;
-    gap: 30px;
-    padding: 20px;
-    display: flex;
-    margin: 10px 0;
-    width: 100%;
   }
 }
 </style>
