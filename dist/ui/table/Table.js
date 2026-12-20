@@ -9,10 +9,10 @@ import { t as D } from "../../_plugin-vue_export-helper-Djzt4Yr7.js";
 import '../../Table.css';// src/ui/table/Table.vue
 var O = {
 	key: 1,
-	class: "table-not-found"
+	class: "table__not-found"
 }, k = {
 	key: 2,
-	class: "table-empty"
+	class: "table__empty"
 }, A = /*#__PURE__*/ D({
 	__name: "Table",
 	props: {
@@ -159,7 +159,7 @@ var O = {
 			key: 1,
 			ref_key: "tableWrap",
 			ref: L,
-			class: "table-wrap",
+			class: "table__wrap",
 			style: G
 		}, [o("div", {
 			ref_key: "table",
@@ -268,5 +268,5 @@ var O = {
 			])
 		], 512)], 512)) : (h(), a("div", k, [v(e.$slots, "empty", {}, () => [n[5] ||= c("нет записей", -1)], !0)]))], 64));
 	}
-}, [["__scopeId", "data-v-b26b861e"]]);
+}, [["__scopeId", "data-v-8d08b464"]]);
 export { A as default };
