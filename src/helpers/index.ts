@@ -4,8 +4,9 @@ export {
 } from './strings.js'
 
 export {
-    setTitle
-} from './title.js'
+    setTitle,
+    setDescription
+} from './seo.js'
 
 export {
     isEmpty

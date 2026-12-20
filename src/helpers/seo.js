@@ -6,3 +6,7 @@ export function setTitle(pageTitle, mainTitle, sep) {
     if (!mainTitle) sep = ''
     document.title = pageTitle ? `${pageTitle}${sep}${mainTitle}` : mainTitle
 }
+
+export function setDescription(description) {
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description ?? getConfig().description.default)
+}
