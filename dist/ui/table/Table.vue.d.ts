@@ -60,7 +60,7 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     };
     actionsWidth: {
         type: (StringConstructor | NumberConstructor)[];
-        default: number;
+        default: any;
     };
     filters: {
         type: ObjectConstructor;
@@ -105,7 +105,7 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     };
     actionsWidth: {
         type: (StringConstructor | NumberConstructor)[];
-        default: number;
+        default: any;
     };
     filters: {
         type: ObjectConstructor;
