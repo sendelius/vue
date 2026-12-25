@@ -10,8 +10,8 @@ var s = { class: "badges" }, c = /*#__PURE__*/ o({
 	setup(o) {
 		return (c, l) => (r(), t("div", s, [(r(!0), t(e, null, i(o.items, (e, i) => (r(), t("span", {
 			key: e.id || i,
-			class: n(["badge", `badge--${e.color || "secondary"}`])
+			class: n(["badge", `badge__${e.color || "secondary"}`])
 		}, a(e.label), 3))), 128))]));
 	}
-}, [["__scopeId", "data-v-0353cd83"]]);
+}, [["__scopeId", "data-v-e7f7743e"]]);
 export { c as default };
