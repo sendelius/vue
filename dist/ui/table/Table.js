@@ -272,5 +272,5 @@ var ne = {
 			])
 		], 512)], 4)) : (_(), o("div", k, [b(e.$slots, "empty", {}, () => [n[5] ||= l("нет записей", -1)], !0)]))], 64));
 	}
-}, [["__scopeId", "data-v-fc241761"]]);
+}, [["__scopeId", "data-v-4418a8d5"]]);
 export { A as default };

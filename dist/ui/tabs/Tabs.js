@@ -8,10 +8,7 @@ var l = {
 	"disabled",
 	"aria-selected",
 	"onClick"
-], d = {
-	key: 0,
-	class: "tabs__badge"
-}, f = /*#__PURE__*/ c({
+], d = /*#__PURE__*/ c({
 	__name: "Tabs",
 	props: {
 		modelValue: {
@@ -24,12 +21,12 @@ var l = {
 		}
 	},
 	emits: ["update:modelValue", "change"],
-	setup(c, { emit: f }) {
-		let p = c, m = f;
-		function h(e) {
-			e.disabled || e.value === p.modelValue || (m("update:modelValue", e.value), m("change", e.value, e));
+	setup(c, { emit: d }) {
+		let f = c, p = d;
+		function m(e) {
+			e.disabled || e.value === f.modelValue || (p("update:modelValue", e.value), p("change", e.value, e));
 		}
-		return (f, p) => (a(), n("div", l, [(a(!0), n(e, null, o(c.items, (e) => (a(), n("button", {
+		return (d, f) => (a(), n("div", l, [(a(!0), n(e, null, o(c.items, (e) => (a(), n("button", {
 			key: e.value,
 			type: "button",
 			class: i(["tabs__item", {
@@ -39,8 +36,15 @@ var l = {
 			disabled: e.disabled,
 			"aria-selected": e.value === c.modelValue,
 			role: "tab",
-			onClick: (t) => h(e)
-		}, [r("span", null, s(e.label), 1), e.badge !== void 0 && e.badge ? (a(), n("span", d, s(e.badge), 1)) : t("", !0)], 10, u))), 128))]));
+			onClick: (t) => m(e)
+		}, [r("span", null, s(e.label), 1), e.badge !== void 0 && e.badge ? (a(), n("span", {
+			key: 0,
+			class: i(["tabs__badge", {
+				"tabs__badge-green": e.badgeType !== void 0 && e.badgeType === "green",
+				"tabs__badge-red": e.badgeType !== void 0 && e.badgeType === "red",
+				"tabs__badge-blue": e.badgeType !== void 0 && e.badgeType === "blue"
+			}])
+		}, s(e.badge), 3)) : t("", !0)], 10, u))), 128))]));
 	}
-}, [["__scopeId", "data-v-cd65311d"]]);
-export { f as default };
+}, [["__scopeId", "data-v-a57567d9"]]);
+export { d as default };
