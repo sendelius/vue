@@ -349,13 +349,10 @@ onBeforeUnmount(() => {
   &__not-found {
     background: var(--snd-block);
     border-radius: 8px;
-    flex-direction: column;
-    align-items: center;
-    gap: 30px;
-    padding: 20px;
-    display: flex;
+    width: auto;
     margin: 10px 0;
-    width: 100%;
+    padding: 20px;
+    display: inline-block;
   }
   &__empty {
     background: var(--snd-block);
@@ -365,13 +362,12 @@ onBeforeUnmount(() => {
     gap: 30px;
     padding: 60px;
     display: flex;
-    max-width: 535px;
-    h2 {
+    :deep(h2) {
       margin: 0;
       font-weight: normal;
       font-size: 1.667rem;
     }
-    p {
+    :deep(p) {
       margin: 0;
       color: var(--snd-text-secondary);
     }

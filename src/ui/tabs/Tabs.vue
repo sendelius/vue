@@ -26,7 +26,11 @@ function selectTab(item) {
         role="tab"
         @click="selectTab(item)">
       <span>{{ item.label }}</span>
-      <span v-if="item.badge !== undefined && item.badge" class="tabs__badge">{{ item.badge }}</span>
+      <span v-if="item.badge !== undefined && item.badge" class="tabs__badge" :class="{
+        'tabs__badge-green': item.badgeType !== undefined && item.badgeType==='green',
+        'tabs__badge-red': item.badgeType !== undefined && item.badgeType==='red',
+        'tabs__badge-blue': item.badgeType !== undefined && item.badgeType==='blue',
+      }">{{ item.badge }}</span>
     </button>
   </div>
 </template>
@@ -80,6 +84,18 @@ function selectTab(item) {
     font-size: 0.733rem;
     font-weight: 600;
     background: var(--snd-notice-bg);
+    &-green{
+      background: var(--snd-notice-green);
+      color: var(--snd-text-white);
+    }
+    &-red{
+      background: var(--snd-notice-red);
+      color: var(--snd-text-white);
+    }
+    &-blue{
+      background: var(--snd-accent-primary);
+      color: var(--snd-text-white);
+    }
   }
 }
 </style>

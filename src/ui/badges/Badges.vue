@@ -6,7 +6,7 @@ defineProps({
 
 <template>
   <div class="badges">
-    <span v-for="(item, index) in items" :key="item.id || index" class="badge" :class="`badge--${item.color || 'secondary'}`">
+    <span v-for="(item, index) in items" :key="item.id || index" class="badge" :class="`badge__${item.color || 'secondary'}`">
       {{ item.label }}
     </span>
   </div>
@@ -28,23 +28,23 @@ defineProps({
   font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;
-  &--success {
+  &__success {
     color: var(--snd-notice-green);
     background: color-mix(in srgb, var(--snd-notice-green) 12%, transparent);
   }
-  &--warning {
+  &__warning {
     color: var(--snd-warning);
     background: color-mix(in srgb, var(--snd-warning) 12%, transparent);
   }
-  &--danger {
+  &__danger {
     color: var(--snd-notice-red);
     background: color-mix(in srgb, var(--snd-notice-red) 12%, transparent);
   }
-  &--info {
+  &__info {
     color: var(--snd-links);
     background: color-mix(in srgb, var(--snd-accent-primary) 12%, transparent);
   }
-  &--secondary {
+  &__secondary {
     color: var(--snd-text-secondary);
     background: var(--snd-notice-bg);
   }

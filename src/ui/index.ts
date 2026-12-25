@@ -9,6 +9,7 @@ export {default as SndInputDate} from './form/InputDate.vue'
 export {default as SndInputPassword} from './form/InputPassword.vue'
 export {default as SndCheckbox} from './form/Checkbox.vue'
 export {default as SndSelect} from './form/Select.vue'
+export {default as SndTextarea} from './form/Textarea.vue'
 // notice
 export {default as SndWarning} from './notice/Warning.vue'
 export {default as SndError} from './notice/Error.vue'
