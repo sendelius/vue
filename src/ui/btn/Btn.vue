@@ -59,6 +59,7 @@ const classes = computed(() => [{
   height: 30px;
   min-width: 30px;
   gap: 8px;
+  box-shadow: 0 1px 2px 0 var(--snd-btn-shadow);
   :deep(.progress) {
     --snd-progress: var(--snd-btn-color);
   }
