@@ -18,6 +18,7 @@ const props = defineProps({
   multiple: { type: Boolean, default: false },
   maxHeight: { type: Number, default: 320 },
   remote: { type: Boolean, default: false },
+  clear: { type: Boolean, default: true },
 })
 
 const emit = defineEmits(['update:modelValue', 'search'])
@@ -227,7 +228,7 @@ defineExpose({
             <div v-if="search.trim() && !filteredOptions.length" class="select__empty">
               Ничего не найдено
             </div>
-            <div v-if="selectedOptions.length" class="select__option select__option--clear">
+            <div v-if="selectedOptions.length && clear" class="select__option select__option--clear">
               <button @click="clearSelection(close)">Сбросить</button>
             </div>
           </div>
