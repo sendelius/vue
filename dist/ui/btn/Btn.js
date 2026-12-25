@@ -97,5 +97,5 @@ var f = ["href"], p = /*#__PURE__*/ d({
 			}, null, 8, ["show", "label"]), d.progressShow ? n("", !0) : s(e.$slots, "default", {}, void 0, !0, 0)], 2));
 		};
 	}
-}, [["__scopeId", "data-v-7642875f"]]);
+}, [["__scopeId", "data-v-1b205579"]]);
 export { p as default };
