@@ -1,4 +1,4 @@
-import {getConfig} from "../config/config.js"
+import {getConfig} from "../config/config"
 
 export function setTitle(pageTitle, mainTitle, sep) {
     mainTitle = mainTitle ?? getConfig().title.default

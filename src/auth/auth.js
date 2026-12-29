@@ -1,6 +1,6 @@
 import {defineStore} from 'pinia'
-import {useApi} from '../api/requests.js'
-import {getConfig} from "../config/config.js"
+import {useApi} from '../api/requests'
+import {getConfig} from "../config/config"
 
 const { get, post, remove } = useApi('auth')
 

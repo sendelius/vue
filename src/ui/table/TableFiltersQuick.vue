@@ -1,4 +1,3 @@
-
 <script setup>
 import Btn from "../btn/Btn.vue"
 
@@ -19,7 +18,7 @@ const applyQuickFilter = (filter) => {
     return
   }
 
-  emit('update:filters', {...filter.values})
+  emit('update:filters', { ...filter.values })
 }
 </script>
 

@@ -1,3 +1,3 @@
 export {
     useCaptcha
-} from './store.js'
+} from './store'

@@ -1,12 +1,12 @@
 export {
     initApi,
     getClient
-} from './api.js'
+} from './api'
 
 export {
     useApi
-} from './requests.js'
+} from './requests'
 
 export {
     ApiError
-} from './errors.js'
+} from './errors'

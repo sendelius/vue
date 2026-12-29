@@ -84,15 +84,15 @@ function selectTab(item) {
     font-size: 0.733rem;
     font-weight: 600;
     background: var(--snd-notice-bg);
-    &-green{
+    &-green {
       background: var(--snd-notice-green);
       color: var(--snd-text-white);
     }
-    &-red{
+    &-red {
       background: var(--snd-notice-red);
       color: var(--snd-text-white);
     }
-    &-blue{
+    &-blue {
       background: var(--snd-accent-primary);
       color: var(--snd-text-white);
     }

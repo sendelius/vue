@@ -6,7 +6,7 @@ const props = defineProps({
   offset: { type: Number, default: 0 },
   maxHeight: { type: Number, default: 320 },
   matchWidth: { type: Boolean, default: false },
-  disabled: { type: Boolean, default: false},
+  disabled: { type: Boolean, default: false },
   manual: { type: Boolean, default: false },
 })
 

@@ -1,5 +1,5 @@
 import axios from 'axios'
-import {getConfig} from "../config/config.js"
+import {getConfig} from "../config/config"
 
 const clients = {}
 

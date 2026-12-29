@@ -1,6 +1,6 @@
 import {ref} from 'vue'
 import {defineStore} from 'pinia'
-import {captcha as createCaptcha} from './captcha.js'
+import {captcha as createCaptcha} from './captcha'
 
 const useCaptchaStore = defineStore('captcha', () => {
     const token = ref('')

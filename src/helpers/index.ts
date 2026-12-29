@@ -1,13 +1,24 @@
 export {
     declension,
     ucfirst
-} from './strings.js'
+} from './strings'
 
 export {
     setTitle,
     setDescription
-} from './seo.js'
+} from './seo'
 
 export {
     isEmpty
-} from './objects.js'
+} from './objects'
+
+export {
+    formatDateTime,
+    formatDate,
+    formatDateToApi
+} from './date'
+
+export {
+    formatCompactNumber,
+    formatPrice
+} from './number'

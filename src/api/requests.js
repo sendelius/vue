@@ -1,6 +1,6 @@
-import {getClient} from './api.js'
-import {getConfig} from '../config/config.js'
-import {ApiError} from './errors.js'
+import {getClient} from './api'
+import {getConfig} from '../config/config'
+import {ApiError} from './errors'
 
 async function request(method, url, data = {}, config = {}, client = 'default') {
     const api = getClient(client)

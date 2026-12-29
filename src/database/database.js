@@ -53,13 +53,15 @@ export function applyFilters(items, filters, config) {
                         return false
                     }
                     break
-                case 'number': {
+                case 'number':
+                case 'range': {
                     const number = Number(itemValue)
-                    if (value.from !== '' && number < Number(value.from)) {
-                        return false
-                    }
-                    if (value.to !== '' && number > Number(value.to)) {
-                        return false
+                    const from = value.from !== '' && value.from != null ? Number(value.from) : null
+                    const to = value.to !== '' && value.to != null ? Number(value.to) : null
+                    if (from !== null || to !== null) {
+                        if (!Number.isFinite(number)) return false
+                        if (from !== null && Number.isFinite(from) && number < from) return false
+                        if (to !== null && Number.isFinite(to) && number > to) return false
                     }
                     break
                 }

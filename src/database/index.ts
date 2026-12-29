@@ -2,4 +2,4 @@ export {
     applyFilters,
     applySort,
     pagination
-} from './database.js'
+} from './database'

@@ -43,6 +43,18 @@ const getColumnStyle = (column) => {
   }
 }
 
+const getRangeValue = (column, key) => {
+  return props.filters[getFilterKey(column)]?.[key] ?? ''
+}
+
+const updateRangeFilter = (column, key, value) => {
+  const filterKey = getFilterKey(column)
+  updateFilter(column, {
+    ...props.filters[filterKey],
+    [key]: value,
+  })
+}
+
 const updateFilter = (column, value) => {
   emit('update:filters', { ...props.filters, [getFilterKey(column)]: value })
 }
@@ -66,6 +78,18 @@ const updateFilter = (column, value) => {
               @search="$emit('search', getFilterKey(col), $event)"
               @update:model-value="updateFilter(col, $event)">
           </Select>
+          <div v-else-if="getFilter(col).type === 'range'" class="table-filter-range">
+            <Input
+                type="number"
+                :model-value="getRangeValue(col, 'from')"
+                placeholder="от"
+                @update:model-value="updateRangeFilter(col, 'from', $event)"/>
+            <Input
+                type="number"
+                :model-value="getRangeValue(col, 'to')"
+                placeholder="до"
+                @update:model-value="updateRangeFilter(col, 'to', $event)"/>
+          </div>
           <InputDate v-else-if="getFilter(col).type === 'date'"
                      :type="getFilter(col).type || 'text'"
                      :model-value="getValue(col)"
@@ -133,18 +157,32 @@ const updateFilter = (column, value) => {
         margin-left: auto;
         right: 0;
       }
+      .table-filter-range {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+        width: 100%;
+        min-width: 0;
+        :deep(.input) {
+          min-width: 0;
+        }
+        :deep(input) {
+          padding: 0 5px;
+          font-size: 0.8rem;
+        }
+      }
     }
-    :deep(.select){
+    :deep(.select) {
       --snd-select-height: 30px;
     }
-    :deep(.select__trigger){
+    :deep(.select__trigger) {
       color: var(--snd-text-secondary);
       background: var(--snd-filters);
       font-size: 0.867rem;
       width: 100%;
       border: none;
     }
-    :deep(.select__placeholder){
+    :deep(.select__placeholder) {
       color: var(--snd-text-secondary);
       opacity: 1;
     }

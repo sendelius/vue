@@ -1,6 +1,5 @@
-
 <script setup>
-import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import {nextTick, onBeforeUnmount, ref, watch} from 'vue'
 
 import Input from './Input.vue'
 import Progress from '../progress/Progress.vue'
@@ -219,11 +218,11 @@ defineExpose({
           @keydown="keydown"
       >
         <template #before>
-          <slot name="before" />
+          <slot name="before"/>
         </template>
 
         <template #after>
-          <Progress :show="progress" />
+          <Progress :show="progress"/>
         </template>
       </Input>
     </template>
@@ -237,7 +236,7 @@ defineExpose({
             :class="{ 'autocomplete__option--active': index === activeIndex }"
             @mousedown.prevent="select(item)"
         >
-          <slot :item="item" :index="index" />
+          <slot :item="item" :index="index"/>
         </div>
 
         <div v-if="empty" class="autocomplete__empty">

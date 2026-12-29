@@ -257,10 +257,10 @@ onMounted(() => {
     border-color: transparent;
     filter: drop-shadow(0 0 3px var(--snd-dropdown-shadow));
   }
-  :global(.dp--menu:focus){
+  :global(.dp--menu:focus) {
     border-color: transparent;
   }
-  :global(.dp--arrow-top){
+  :global(.dp--arrow-top) {
     width: 10px;
     height: 10px;
   }

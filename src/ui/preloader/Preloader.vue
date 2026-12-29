@@ -1,6 +1,6 @@
 <script setup>
 import {onMounted} from 'vue'
-import {preloaderState} from './index.js'
+import {preloaderState} from './index'
 
 onMounted(() => {
   document.getElementById('preloader')?.remove()

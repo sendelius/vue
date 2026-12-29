@@ -1,4 +1,4 @@
-import {useApi} from '../api/requests.js'
+import {useApi} from '../api/requests'
 import {getConfig} from "../config/index.ts"
 
 const { get, post } = useApi('auth')

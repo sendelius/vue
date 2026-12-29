@@ -1,3 +1,3 @@
 export {
     useAuth
-} from './auth.js'
+} from './auth'

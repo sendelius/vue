@@ -317,7 +317,9 @@ defineExpose({
   }
   &__search {
     position: sticky;
-    top: 0;
+    top: -8px;
+    padding: 8px 0 5px 0;
+    margin-top: -8px;
     background: var(--snd-dropdown);
     z-index: 1;
     font-size: 0.9231rem;

@@ -85,10 +85,10 @@ defineExpose({
     z-index: 3;
     position: relative;
     resize: vertical;
-    &.resize__horizontal{
+    &.resize__horizontal {
       resize: horizontal;
     }
-    &.resize__none{
+    &.resize__none {
       resize: none;
     }
     &:focus {
