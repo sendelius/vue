@@ -1,1 +1,1 @@
-export { useCaptcha } from './store.js';
+export { useCaptcha } from './store';

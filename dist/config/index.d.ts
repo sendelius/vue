@@ -1,1 +1,1 @@
-export { configure, getConfig } from '../config/config.js';
+export { configure, getConfig } from '../config/config';

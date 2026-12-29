@@ -15,7 +15,7 @@ declare function __VLS_template(): {
 };
 declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
     modelValue: {
-        type: (StringConstructor | NumberConstructor)[];
+        type: (NumberConstructor | StringConstructor)[];
         default: string;
     };
     autocomplete: {
@@ -62,7 +62,7 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
     select: (...args: any[]) => void;
 }, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
     modelValue: {
-        type: (StringConstructor | NumberConstructor)[];
+        type: (NumberConstructor | StringConstructor)[];
         default: string;
     };
     autocomplete: {

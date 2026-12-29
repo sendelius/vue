@@ -1,1 +1,1 @@
-export { useAuth } from './auth.js';
+export { useAuth } from './auth';

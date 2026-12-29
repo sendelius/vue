@@ -1,6 +1,6 @@
 declare const component: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
     modelValue: {
-        type: (StringConstructor | NumberConstructor)[];
+        type: (NumberConstructor | StringConstructor)[];
         default: any;
     };
     items: {
@@ -12,7 +12,7 @@ declare const component: import('vue').DefineComponent<import('vue').ExtractProp
     change: (...args: any[]) => void;
 }, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
     modelValue: {
-        type: (StringConstructor | NumberConstructor)[];
+        type: (NumberConstructor | StringConstructor)[];
         default: any;
     };
     items: {

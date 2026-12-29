@@ -1,1 +1,1 @@
-export { applyFilters, applySort, pagination } from './database.js';
+export { applyFilters, applySort, pagination } from './database';

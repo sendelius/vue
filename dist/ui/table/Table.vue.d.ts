@@ -55,11 +55,11 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         default: () => any[];
     };
     bulkWidth: {
-        type: (StringConstructor | NumberConstructor)[];
+        type: (NumberConstructor | StringConstructor)[];
         default: number;
     };
     actionsWidth: {
-        type: (StringConstructor | NumberConstructor)[];
+        type: (NumberConstructor | StringConstructor)[];
         default: any;
     };
     filters: {
@@ -100,11 +100,11 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         default: () => any[];
     };
     bulkWidth: {
-        type: (StringConstructor | NumberConstructor)[];
+        type: (NumberConstructor | StringConstructor)[];
         default: number;
     };
     actionsWidth: {
-        type: (StringConstructor | NumberConstructor)[];
+        type: (NumberConstructor | StringConstructor)[];
         default: any;
     };
     filters: {

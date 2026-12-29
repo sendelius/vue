@@ -31,5 +31,5 @@ var d = {
 			_: 2
 		}, 1032, ["variant", "onClick"]))), 128))])) : n("", !0);
 	}
-}, [["__scopeId", "data-v-023e7fc8"]]);
+}, [["__scopeId", "data-v-51f9bc28"]]);
 export { f as default };

@@ -46,5 +46,5 @@ var l = {
 			}])
 		}, s(e.badge), 3)) : t("", !0)], 10, u))), 128))]));
 	}
-}, [["__scopeId", "data-v-a57567d9"]]);
+}, [["__scopeId", "data-v-ffb516d9"]]);
 export { d as default };

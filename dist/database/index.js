@@ -30,9 +30,10 @@ function n(n, r, i) {
 				case "date":
 					if (!t(s, o)) return !1;
 					break;
-				case "number": {
-					let e = Number(s);
-					if (o.from !== "" && e < Number(o.from) || o.to !== "" && e > Number(o.to)) return !1;
+				case "number":
+				case "range": {
+					let e = Number(s), t = o.from !== "" && o.from != null ? Number(o.from) : null, n = o.to !== "" && o.to != null ? Number(o.to) : null;
+					if ((t !== null || n !== null) && (!Number.isFinite(e) || t !== null && Number.isFinite(t) && e < t || n !== null && Number.isFinite(n) && e > n)) return !1;
 					break;
 				}
 				case "boolean": if (!!s != !!o) return !1;

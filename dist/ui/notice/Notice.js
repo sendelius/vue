@@ -70,5 +70,5 @@ var h = { class: "notice" }, g = { class: "notice-item" }, _ = { class: "notice-
 			_: 1
 		}, 8, ["variant"])])) : e("", !0)]));
 	}
-}, [["__scopeId", "data-v-6344b1f0"]]);
+}, [["__scopeId", "data-v-8afac402"]]);
 export { x as default };
