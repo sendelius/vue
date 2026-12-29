@@ -88,6 +88,10 @@ var S = [
 		remote: {
 			type: Boolean,
 			default: !1
+		},
+		clear: {
+			type: Boolean,
+			default: !0
 		}
 	},
 	emits: ["update:modelValue", "search"],
@@ -252,7 +256,7 @@ var S = [
 						selected: X(e)
 					}, () => [o(m(e.title), 1)], !0)])], 42, T))), 128)),
 					B.value.trim() && !J.value.length ? (u(), i("div", D, " Ничего не найдено ")) : r("", !0),
-					K.value.length ? (u(), i("div", O, [a("button", { onClick: (e) => le(d) }, "Сбросить", 8, k)])) : r("", !0)
+					K.value.length && x.clear ? (u(), i("div", O, [a("button", { onClick: (e) => le(d) }, "Сбросить", 8, k)])) : r("", !0)
 				], 8, w)) : r("", !0)])]),
 				_: 3
 			}, 8, ["disabled", "max-height"]),
@@ -279,5 +283,5 @@ var S = [
 			p(t.$slots, "after", {}, void 0, !0)
 		], 2));
 	}
-}, [["__scopeId", "data-v-883951bb"]]);
+}, [["__scopeId", "data-v-e190a416"]]);
 export { N as default };

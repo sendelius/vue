@@ -60,6 +60,10 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: BooleanConstructor;
         default: boolean;
     };
+    clear: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
 }>, {
     focus: () => any;
     blur: () => any;
@@ -118,10 +122,15 @@ declare const __VLS_base: import('vue').DefineComponent<import('vue').ExtractPro
         type: BooleanConstructor;
         default: boolean;
     };
+    clear: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
 }>> & Readonly<{
     onSearch?: (...args: any[]) => any;
     "onUpdate:modelValue"?: (...args: any[]) => any;
 }>, {
+    clear: boolean;
     label: string;
     required: boolean;
     modelValue: string | unknown[];
